@@ -22,3 +22,26 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Debug/utility scripts
+backend/analyze_matches.js
+backend/assign-manager.js
+backend/check-manager.js
+backend/check.ts
+backend/check_db.js
+backend/check_matches_db.js
+backend/debug-team.js
+backend/simulate_gen.js
+backend/test-signin.js
+backend/verify-user.ts
+promote-admin.js
+promote-admin.ts
+
+# Local documents
+meciuri/
+Future plans/
+
+# Screenshot tool
+screenshots/package.json
+screenshots/package-lock.json
+screenshots/take-screenshots.mjs

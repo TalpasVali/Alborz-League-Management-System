@@ -40,6 +40,11 @@ promote-admin.ts
 # Local documents
 meciuri/
 Future plans/
+Regulament.pdf
+Regulament.txt
+
+# Design files
+frontend/stitch/
 
 # Screenshot tool
 screenshots/package.json

@@ -1,0 +1,89 @@
+<div class="max-w-4xl mx-auto px-6 py-10 space-y-8">
+
+    <!-- Back Navigation -->
+    <a routerLink="/fan/home"
+        class="inline-flex items-center gap-2 text-slate-400 hover:text-primary transition-colors cursor-pointer group">
+        <span
+            class="material-symbols-outlined text-[20px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+        <span class="text-sm font-bold uppercase tracking-wider">Back to Hub</span>
+    </a>
+
+    @if (vm().newsDetailLoading) {
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-10 animate-pulse h-96"></div>
+    } @else if (vm().selectedNews) {
+    <article class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl shadow-black/50">
+
+        <!-- Hero Image -->
+        @if (vm().selectedNews.imageUrl) {
+        <div class="w-full h-80 md:h-[400px] relative">
+            <img [src]="vm().selectedNews.imageUrl" [alt]="vm().selectedNews.title" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <span
+                        class="bg-primary/10 text-primary border border-primary/20 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full">
+                        Official News
+                    </span>
+                    <span class="text-slate-300 text-xs font-bold flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                        {{ vm().selectedNews.publishedAt | date:'longDate' }}
+                    </span>
+                </div>
+                <h1
+                    class="text-white font-black text-4xl md:text-6xl leading-[1.1] text-balance glow-text tracking-tighter italic">
+                    {{
+                    vm().selectedNews.title }}</h1>
+            </div>
+        </div>
+        } @else {
+        <!-- Header without Image -->
+        <div class="p-10 md:p-16 pb-0">
+            <div class="flex items-center gap-4 mb-6">
+                <span
+                    class="bg-primary/10 text-primary border border-primary/20 text-[10px] font-black uppercase tracking-[0.2em] px-4 py-2 rounded-full">
+                    Official Bulletin
+                </span>
+                <span class="text-slate-400 text-xs font-bold flex items-center gap-2 tracking-wide uppercase">
+                    <span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+                    {{ vm().selectedNews.publishedAt | date:'longDate' }}
+                </span>
+            </div>
+            <h1
+                class="text-white font-black text-4xl md:text-6xl leading-[1.1] mb-10 tracking-tighter italic underline decoration-primary/30 decoration-8 underline-offset-[12px]">
+                {{ vm().selectedNews.title }}</h1>
+            <hr class="border-white/5">
+        </div>
+        }
+
+        <!-- Content Body -->
+        <div class="p-10 md:p-16 pt-10">
+            <div class="prose prose-invert prose-emerald max-w-none">
+                <!-- We render the HTML or plain text content securely -->
+                <p
+                    class="text-slate-200 text-lg md:text-xl leading-[1.8] whitespace-pre-wrap font-medium font-serif italic opacity-90 first-letter:text-6xl first-letter:font-black first-letter:text-primary first-letter:mr-3 first-letter:float-left">
+                    {{ vm().selectedNews.content }}
+                </p>
+
+                @if(vm().selectedNews.author) {
+                <div class="mt-12 pt-8 border-t border-slate-800 flex items-center gap-4">
+                    <div class="size-10 bg-slate-800 rounded-full flex items-center justify-center">
+                        <span class="material-symbols-outlined text-slate-400">person</span>
+                    </div>
+                    <div>
+                        <p class="text-white text-sm font-black uppercase tracking-wider">Posted By Admin</p>
+                        <p class="text-slate-500 text-xs font-bold">{{ vm().selectedNews.author.email }}</p>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </article>
+    } @else if (vm().error) {
+    <div class="bg-red-500/10 border border-red-500/20 rounded-3xl p-8 text-center">
+        <span class="material-symbols-outlined text-red-500 text-4xl mb-4">error</span>
+        <h3 class="text-red-500 font-bold text-lg mb-2">Error Loading Article</h3>
+        <p class="text-slate-400 text-sm">{{ vm().error }}</p>
+    </div>
+    }
+</div>

@@ -1,0 +1,50 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @if (isLoading) {
+    <div class="col-span-full py-20 text-center text-slate-400">Loading sponsors...</div>
+    } @else {
+    @for (sponsor of sponsors; track sponsor.id) {
+    <div
+        class="bg-white dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-primary/10 overflow-hidden shadow-sm hover:shadow-md transition-all group">
+        <div
+            class="aspect-video bg-slate-100 dark:bg-slate-800 flex items-center justify-center p-8 group-hover:bg-primary/5 transition-colors relative overflow-hidden">
+            @if (sponsor.logoUrl) {
+            <img [src]="sponsor.logoUrl" [alt]="sponsor.name"
+                class="max-h-full max-w-full object-contain filter dark:brightness-200 transition-transform group-hover:scale-105" />
+            } @else {
+            <span class="material-symbols-outlined text-4xl text-slate-300">image</span>
+            }
+        </div>
+        <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-black text-lg tracking-tight uppercase">{{ sponsor.name }}</h3>
+                <span
+                    [class]="sponsor.isActive ? 'bg-emerald-500/10 text-emerald-500' : 'bg-slate-500/10 text-slate-500'"
+                    class="px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest">
+                    {{ sponsor.isActive ? 'Active' : 'Inactive' }}
+                </span>
+            </div>
+            <p class="text-xs text-slate-500 mb-6 truncate font-medium">{{ sponsor.website || 'No website provided' }}
+            </p>
+
+            <div class="flex gap-3">
+                <button (click)="onEdit(sponsor)"
+                    class="flex-1 px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-black text-[10px] tracking-widest rounded-xl hover:bg-primary hover:text-slate-900 transition-all uppercase">
+                    Edit
+                </button>
+                <button (click)="onRemove(sponsor.id)"
+                    class="flex-1 px-4 py-2 border border-red-500/20 text-red-500 font-black text-[10px] tracking-widest rounded-xl hover:bg-red-500 hover:text-white transition-all uppercase">
+                    Remove
+                </button>
+            </div>
+        </div>
+    </div>
+    } @empty {
+    <div
+        class="col-span-full py-20 text-center text-slate-400 bg-white dark:bg-slate-900/50 rounded-2xl border-2 border-dashed border-slate-200 dark:border-primary/10">
+        <span class="material-symbols-outlined text-6xl mb-4 block opacity-10">handshake</span>
+        <p class="text-lg font-bold">No sponsors added yet</p>
+        <p class="text-sm">Partner up and build the league's strength.</p>
+    </div>
+    }
+    }
+</div>

@@ -1,0 +1,293 @@
+<div class="max-w-6xl mx-auto px-6 py-10 space-y-10">
+
+    <!-- Loading State -->
+    @if (vm().teamLoading) {
+    <div class="animate-pulse space-y-8">
+        <div class="h-48 bg-slate-900 rounded-[2.5rem] w-full"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="h-32 bg-slate-900 rounded-3xl"></div>
+            <div class="h-32 bg-slate-900 rounded-3xl"></div>
+            <div class="h-32 bg-slate-900 rounded-3xl"></div>
+        </div>
+        <div class="h-96 bg-slate-900 rounded-[2rem] w-full"></div>
+    </div>
+    }
+
+    <!-- Team Profile -->
+    @if (!vm().teamLoading && vm().selectedTeam; as team) {
+
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2">
+        <a class="hover:text-primary transition-colors cursor-pointer" routerLink="/fan/home">Home</a>
+        <span class="material-symbols-outlined text-xs">chevron_right</span>
+        <a class="hover:text-primary transition-colors cursor-pointer" routerLink="/fan/standings">Standings</a>
+        <span class="material-symbols-outlined text-xs">chevron_right</span>
+        <span class="text-slate-300">{{ team.name }}</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative group">
+        <!-- Glow Effect -->
+        <div
+            class="absolute -inset-1 bg-gradient-to-r from-primary/20 via-transparent to-primary/20 rounded-[2.5rem] blur-xl opacity-50 group-hover:opacity-100 transition duration-1000">
+        </div>
+
+        <div
+            class="relative bg-card-dark border border-white/5 rounded-[2.5rem] p-10 overflow-hidden flex flex-col md:flex-row items-center gap-10 backdrop-blur-xl">
+            <!-- Team Logo -->
+            <div class="relative shrink-0">
+                <div
+                    class="size-40 rounded-[2rem] bg-background-dark border-2 border-border-dark flex items-center justify-center p-4 shadow-2xl overflow-hidden">
+                    <app-avatar [imageUrl]="team.logoUrl" [name]="team.name" fontSize="3rem" objectFit="contain" />
+                </div>
+                <!-- Standing Rank Badge -->
+                @if (team.standing) {
+                <div
+                    class="absolute -top-4 -right-4 size-14 bg-primary text-slate-950 rounded-2xl flex flex-col items-center justify-center border-4 border-background-dark shadow-xl rotate-12">
+                    <span class="text-[10px] font-black leading-none">RANK</span>
+                    <span class="text-xl font-black leading-tight">#{{ team.standing.rank }}</span>
+                </div>
+                }
+            </div>
+
+            <!-- Header Info -->
+            <div class="flex-1 text-center md:text-left">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-widest mb-4">
+                    <span class="size-1.5 rounded-full bg-primary animate-pulse"></span>
+                    {{ team.series?.name }} • {{ team.series?.season?.name }}
+                </div>
+
+                <h1 class="text-5xl font-black text-white tracking-tighter mb-4">{{ team.name }}</h1>
+
+                <div
+                    class="flex flex-wrap items-center justify-center md:justify-start gap-6 text-slate-400 font-bold text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">diversity_3</span>
+                        <span>{{ team.players?.length || 0 }} Players Registered</span>
+                    </div>
+                    @if (team.equipmentColor) {
+                    <div class="flex items-center gap-2">
+                        <div class="size-3 rounded-full border border-white/20"
+                            [style.background-color]="team.equipmentColor"></div>
+                        <span>Kit: {{ team.equipmentColor }}</span>
+                    </div>
+                    }
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">verified</span>
+                        <span>Official Entry</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="shrink-0 flex gap-4 md:flex-col items-center">
+                <div
+                    class="text-center bg-white/5 border border-white/10 rounded-2xl p-4 min-w-[100px] backdrop-blur-md">
+                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Points</p>
+                    <p class="text-3xl font-black text-primary leading-none">{{ team.standing?.points || 0 }}</p>
+                </div>
+                <div
+                    class="text-center bg-white/5 border border-white/10 rounded-2xl p-4 min-w-[100px] backdrop-blur-md">
+                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Played</p>
+                    <p class="text-3xl font-black text-white leading-none">{{ team.standing?.played || 0 }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Stats Grid -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+            class="bg-card-dark border border-white/5 rounded-3xl p-6 flex flex-col items-center justify-center group hover:border-primary/30 transition-all duration-500">
+            <span class="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Wins</span>
+            <span class="text-4xl font-black text-white">{{ team.standing?.won || 0 }}</span>
+            <div class="w-full bg-slate-800 h-1 rounded-full mt-4 overflow-hidden">
+                <div class="bg-primary h-full rounded-full"
+                    [style.width.%]="team.standing?.played ? (team.standing?.won! / team.standing?.played! * 100) : 0">
+                </div>
+            </div>
+        </div>
+        <div
+            class="bg-card-dark border border-white/5 rounded-3xl p-6 flex flex-col items-center justify-center group hover:border-yellow-500/30 transition-all duration-500">
+            <span class="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Draws</span>
+            <span class="text-4xl font-black text-white">{{ team.standing?.drawn || 0 }}</span>
+            <div class="w-full bg-slate-800 h-1 rounded-full mt-4 overflow-hidden">
+                <div class="bg-yellow-500 h-full rounded-full"
+                    [style.width.%]="team.standing?.played ? (team.standing?.drawn! / team.standing?.played! * 100) : 0">
+                </div>
+            </div>
+        </div>
+        <div
+            class="bg-card-dark border border-white/5 rounded-3xl p-6 flex flex-col items-center justify-center group hover:border-red-500/30 transition-all duration-500">
+            <span class="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Losses</span>
+            <span class="text-4xl font-black text-white">{{ team.standing?.lost || 0 }}</span>
+            <div class="w-full bg-slate-800 h-1 rounded-full mt-4 overflow-hidden">
+                <div class="bg-red-500 h-full rounded-full"
+                    [style.width.%]="team.standing?.played ? (team.standing?.lost! / team.standing?.played! * 100) : 0">
+                </div>
+            </div>
+        </div>
+        <div
+            class="bg-card-dark border border-white/5 rounded-3xl p-6 flex flex-col items-center justify-center group hover:border-blue-500/30 transition-all duration-500">
+            <span class="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">G. Difference</span>
+            <span class="text-4xl font-black text-white">{{ (team.standing?.goalsFor || 0) -
+                (team.standing?.goalsAgainst || 0) }}</span>
+            <p class="text-[10px] font-bold text-slate-600 mt-2">{{ team.standing?.goalsFor }} GF • {{
+                team.standing?.goalsAgainst }} GA</p>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+        <!-- Squad List (Left Column) -->
+        <section class="lg:col-span-2 space-y-6">
+            <div class="flex items-center justify-between px-2">
+                <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-3">
+                    <span class="size-2 rounded-full bg-primary shadow-[0_0_10px_rgba(34,197,94,0.5)]"></span>
+                    Team Squad
+                </h2>
+                <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                    {{ team.players?.length || 0 }} Total
+                </span>
+            </div>
+
+            <div class="bg-card-dark border border-white/5 rounded-[2rem] overflow-hidden backdrop-blur-sm">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="text-left border-b border-white/5">
+                            <th class="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest">#</th>
+                            <th class="px-4 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest">Name
+                            </th>
+                            <th class="px-4 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                                Position</th>
+                            <th
+                                class="px-8 py-5 text-right text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                                Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5">
+                        @for (player of team.players; track player.id) {
+                        <tr class="group hover:bg-white/[0.02] transition-colors cursor-pointer"
+                            [routerLink]="['/fan/teams', team.id, 'players', player.id]">
+                            <td class="px-8 py-5">
+                                <span
+                                    class="text-lg font-black text-slate-500 group-hover:text-primary transition-colors">
+                                    {{ player.jerseyNumber || '-' }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-5">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="size-10 rounded-xl bg-slate-800 overflow-hidden border border-white/10 shrink-0">
+                                        <app-avatar [imageUrl]="player.photoUrl" [name]="player.firstName + ' ' + player.lastName" fontSize="0.75rem" />
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-black text-white leading-tight">{{ player.firstName }} {{
+                                            player.lastName }}</p>
+                                        <p class="text-[10px] font-bold text-slate-500 mt-0.5">ID: {{
+                                            player.registrationNumber || 'N/A' }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-4 py-5">
+                                <span class="text-xs font-bold text-slate-400">{{ player.position || 'Player' }}</span>
+                            </td>
+                            <td class="px-8 py-5 text-right">
+                                @if (player.isSuspended) {
+                                <span
+                                    class="px-2 py-1 bg-red-500/10 text-red-500 text-[9px] font-black uppercase tracking-widest border border-red-500/20 rounded-md">Suspended</span>
+                                } @else {
+                                <span
+                                    class="px-2 py-1 bg-primary/10 text-primary text-[9px] font-black uppercase tracking-widest border border-primary/20 rounded-md">Active</span>
+                                }
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+                @if (!team.players || team.players.length === 0) {
+                <div class="p-12 text-center">
+                    <span
+                        class="material-symbols-outlined text-6xl text-slate-700 mb-4 flex justify-center">group_off</span>
+                    <p class="text-slate-500 font-bold">No players registered in the squad yet.</p>
+                </div>
+                }
+            </div>
+        </section>
+
+        <!-- Sidebar (Right Column) -->
+        <section class="space-y-8">
+            <!-- Club Info Card -->
+            <div class="bg-card-dark border border-white/5 rounded-[2rem] p-8 space-y-6">
+                <h3 class="text-lg font-black text-white tracking-tight flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">info</span>
+                    Club Details
+                </h3>
+
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center py-3 border-b border-white/5">
+                        <span class="text-xs font-bold text-slate-500">League Level</span>
+                        <span class="text-xs font-black text-white uppercase">Level {{ team.series?.level }}</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-white/5">
+                        <span class="text-xs font-bold text-slate-500">Season</span>
+                        <span class="text-xs font-black text-white">{{ team.series?.season?.name }}</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-white/5">
+                        <span class="text-xs font-bold text-slate-500">Registration Date</span>
+                        <span class="text-xs font-black text-white">{{ team.createdAt | date:'dd MMM yyyy' }}</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3">
+                        <span class="text-xs font-bold text-slate-500">Status</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="size-1.5 rounded-full bg-primary"></span>
+                            <span class="text-xs font-black text-primary uppercase">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button
+                    class="w-full py-4 bg-slate-800 border border-white/5 rounded-2xl text-[10px] font-black uppercase tracking-widest text-slate-400 hover:bg-slate-700 hover:text-white transition-all">
+                    View Match History
+                </button>
+            </div>
+
+            <!-- Promotion/Relegation Rules -->
+            <div class="bg-primary/5 border border-primary/10 rounded-[2rem] p-8 space-y-4">
+                <div class="flex items-center gap-3 text-primary">
+                    <span class="material-symbols-outlined">military_tech</span>
+                    <h3 class="text-sm font-black uppercase tracking-widest">Promotion Context</h3>
+                </div>
+                <p class="text-xs font-medium text-slate-400 leading-relaxed">
+                    This division allows for <span class="text-primary font-black">{{ team.series?.promotionCount }}
+                        teams</span> to promote directly to the upper league level.
+                </p>
+                <div class="bg-background-dark/50 rounded-xl p-3 border border-white/5">
+                    <div class="flex items-center justify-between text-[10px] uppercase font-black">
+                        <span class="text-slate-500">Target</span>
+                        <span class="text-white">Pos 1 - {{ team.series?.promotionCount }}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    } @else if (!vm().teamLoading && !vm().selectedTeam) {
+    <!-- Team Not Found -->
+    <div
+        class="bg-card-dark border border-white/5 rounded-[2.5rem] p-16 text-center flex flex-col items-center justify-center min-h-[50vh]">
+        <span class="material-symbols-outlined text-8xl text-slate-800 mb-6">shield_with_heart</span>
+        <h2 class="text-3xl font-black text-white mb-2 tracking-tighter">Team Not Found</h2>
+        <p class="text-slate-400 font-bold max-w-md mx-auto mb-10 text-lg">We couldn't find the team you're looking for.
+            They might have been moved to another series or withdrawn from the competition.</p>
+        <button routerLink="/fan/standings"
+            class="px-10 py-4 bg-primary text-slate-900 font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-primary/30">
+            Back to Standings
+        </button>
+    </div>
+    }
+
+</div>

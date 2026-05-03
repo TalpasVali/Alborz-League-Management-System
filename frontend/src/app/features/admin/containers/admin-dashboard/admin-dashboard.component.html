@@ -1,0 +1,124 @@
+<!-- Main Content Container with background and text styles -->
+<div
+    class="flex h-screen overflow-hidden bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+
+    <!-- Sidebar Navigation -->
+    <aside
+        class="w-20 lg:w-64 border-r border-slate-200 dark:border-primary/10 flex flex-col bg-white dark:bg-background-dark transition-all duration-300">
+        <div class="p-6 flex items-center gap-3">
+            <div class="bg-primary p-2 rounded-lg">
+                <span class="material-symbols-outlined text-background-dark font-bold">rocket_launch</span>
+            </div>
+            <h1 class="hidden lg:block text-xl font-black tracking-tighter text-slate-900 dark:text-white">ALBORZ LEAGUE
+            </h1>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-4">
+            <a routerLink="/admin/dashboard" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="hidden lg:block">Dashboard</span>
+            </a>
+            <a routerLink="/admin/competition" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">emoji_events</span>
+                <span class="hidden lg:block">Competition</span>
+            </a>
+            <a routerLink="/admin/fields" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">stadium</span>
+                <span class="hidden lg:block">Fields</span>
+            </a>
+            <a routerLink="/admin/teams" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">groups</span>
+                <span class="hidden lg:block">Teams</span>
+            </a>
+            <a routerLink="/admin/matches" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">sports_soccer</span>
+                <span class="hidden lg:block">Matches</span>
+            </a>
+            <a routerLink="/admin/standings" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">leaderboard</span>
+                <span class="hidden lg:block">Standings</span>
+            </a>
+            <a routerLink="/admin/sanctions" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">gavel</span>
+                <span class="hidden lg:block">Sanctions</span>
+            </a>
+            <a routerLink="/admin/transfers" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">sync_alt</span>
+                <span class="hidden lg:block">Transfers</span>
+            </a>
+            <a routerLink="/admin/users" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">manage_accounts</span>
+                <span class="hidden lg:block">Users</span>
+            </a>
+            <a routerLink="/admin/sponsors" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">handshake</span>
+                <span class="hidden lg:block">Sponsors</span>
+            </a>
+            <a routerLink="/admin/news" routerLinkActive="bg-primary/10 text-primary"
+                class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium">
+                <span class="material-symbols-outlined">newspaper</span>
+                <span class="hidden lg:block">News</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-100 dark:hover:bg-primary/5 dark:text-slate-400 dark:hover:text-primary rounded-xl transition-colors font-medium"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="hidden lg:block">Settings</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-200 dark:border-primary/10">
+            <div class="flex items-center gap-3 p-2 bg-slate-100 dark:bg-slate-800/50 rounded-xl">
+                <div class="size-10 rounded-full overflow-hidden">
+                    <app-avatar name="Alex Morgan" fontSize="0.75rem" />
+                </div>
+                <div class="hidden lg:block overflow-hidden">
+                    <p class="text-xs font-bold truncate">Alex Morgan</p>
+                    <p class="text-[10px] text-slate-500">League Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-background-dark/50 overflow-y-auto custom-scrollbar">
+        <!-- Header -->
+        <header
+            class="sticky top-0 z-30 flex items-center justify-between px-8 py-4 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-primary/10">
+            <div class="flex-1 max-w-md">
+                <div class="relative group">
+                    <span
+                        class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 group-focus-within:text-primary transition-colors">
+                        <span class="material-symbols-outlined text-xl">search</span>
+                    </span>
+                    <input (input)="onSearch($event)"
+                        class="w-full bg-slate-100 dark:bg-slate-900 border-none rounded-xl py-2.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 text-slate-700 dark:text-slate-200 placeholder:text-slate-500"
+                        placeholder="Search matches, teams or players..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="relative p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 rounded-full transition-all">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span
+                        class="absolute top-1.5 right-1.5 size-2 bg-primary rounded-full border-2 border-white dark:border-background-dark"></span>
+                </button>
+                <button (click)="openNewMatchDialog()"
+                    class="flex items-center gap-2 px-4 py-2 bg-primary text-slate-900 font-bold text-sm rounded-xl hover:shadow-[0_0_15px_rgba(13,242,89,0.4)] transition-all">
+                    <span class="material-symbols-outlined text-sm">add</span>
+                    New Match
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content from Child Routes -->
+        <router-outlet></router-outlet>
+    </main>
+</div>

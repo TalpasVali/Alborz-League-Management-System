@@ -1,0 +1,357 @@
+<div class="p-1 m-5">
+  @if (loading()) {
+    <div class="flex justify-center p-10">
+      <div
+        class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"
+      ></div>
+    </div>
+  } @else {
+    <!-- Scoreboard Header -->
+    <div
+      class="glass-panel p-6 rounded-2xl mb-6 bg-gradient-to-r from-surface to-surface-accent border-primary/20"
+    >
+      <div class="grid grid-cols-3 items-center text-center">
+        <div>
+          <span class="text-xs text-slate-500 uppercase font-black block mb-2"
+            >Home</span
+          >
+          <h3 class="text-xl font-bold text-slate-100">
+            {{ match.homeTeam.name }}
+          </h3>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="text-5xl font-black text-primary tracking-tighter mb-1">
+            {{ homeScore() }} : {{ awayScore() }}
+          </div>
+          <span
+            class="px-2 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-bold uppercase"
+            >{{ match.status }}</span
+          >
+        </div>
+        <div>
+          <span class="text-xs text-slate-500 uppercase font-black block mb-2"
+            >Away</span
+          >
+          <h3 class="text-xl font-bold text-slate-100">
+            {{ match.awayTeam.name }}
+          </h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex gap-1 mb-6 bg-surface-accent rounded-xl p-1">
+      <button
+        (click)="setTab('lineup')"
+        class="flex-1 py-2 text-xs font-black uppercase tracking-widest rounded-lg transition-all"
+        [class]="
+          activeTab() === 'lineup'
+            ? 'bg-primary text-background-dark'
+            : 'text-slate-400 hover:text-slate-200'
+        "
+      >
+        <span class="material-symbols-outlined text-sm align-middle mr-1"
+          >group</span
+        >Lineup
+      </button>
+      <button
+        (click)="setTab('events')"
+        class="flex-1 py-2 text-xs font-black uppercase tracking-widest rounded-lg transition-all"
+        [class]="
+          activeTab() === 'events'
+            ? 'bg-primary text-background-dark'
+            : 'text-slate-400 hover:text-slate-200'
+        "
+      >
+        <span class="material-symbols-outlined text-sm align-middle mr-1"
+          >add_circle</span
+        >Events
+      </button>
+      <button
+        (click)="setTab('timeline')"
+        class="flex-1 py-2 text-xs font-black uppercase tracking-widest rounded-lg transition-all"
+        [class]="
+          activeTab() === 'timeline'
+            ? 'bg-primary text-background-dark'
+            : 'text-slate-400 hover:text-slate-200'
+        "
+      >
+        <span class="material-symbols-outlined text-sm align-middle mr-1"
+          >timeline</span
+        >Timeline
+        @if (events().length > 0) {
+          <span
+            class="ml-1 bg-primary/20 text-primary text-[9px] px-1.5 py-0.5 rounded-full font-black"
+            >{{ events().length }}</span
+          >
+        }
+      </button>
+    </div>
+
+    <!-- Tab: Lineup -->
+    <div
+      [hidden]="activeTab() !== 'lineup'"
+      class="glass-panel rounded-2xl overflow-hidden border-primary/10"
+    >
+      <div
+        class="px-6 py-4 border-b border-primary/10 bg-surface/50 flex items-center justify-between"
+      >
+        <span class="text-xs text-slate-500 uppercase font-black"
+          >Select Players</span
+        >
+        <span class="text-xs text-slate-500"
+          >{{ selectedPlayerIds().size }} selected</span
+        >
+      </div>
+      <div class="grid grid-cols-2 divide-x divide-primary/5">
+        <div>
+          <div
+            class="px-4 py-2 text-[10px] font-black uppercase text-primary tracking-widest border-b border-primary/10"
+          >
+            {{ match.homeTeam.name }}
+          </div>
+          <div class="max-h-[300px] overflow-y-auto">
+            @for (player of homePlayers(); track player.id) {
+              <div
+                (click)="togglePlayer(player.id)"
+                class="flex items-center gap-3 px-4 py-2.5 cursor-pointer hover:bg-primary/5 transition-colors"
+                [ngClass]="{ 'bg-primary/10': isSelected(player.id) }"
+              >
+                <div
+                  class="w-4 h-4 rounded border-2 flex items-center justify-center shrink-0 transition-colors"
+                  [class]="
+                    isSelected(player.id)
+                      ? 'bg-primary border-primary'
+                      : 'border-slate-600'
+                  "
+                >
+                  @if (isSelected(player.id)) {
+                    <span
+                      class="material-symbols-outlined text-[10px] text-background-dark font-black"
+                      >check</span
+                    >
+                  }
+                </div>
+                <span class="text-xs text-slate-500 font-black w-6 shrink-0"
+                  >#{{ player.jerseyNumber ?? "-" }}</span
+                >
+                <span class="text-sm text-slate-200 font-medium"
+                  >{{ player.firstName }} {{ player.lastName }}</span
+                >
+              </div>
+            }
+          </div>
+        </div>
+        <div>
+          <div
+            class="px-4 py-2 text-[10px] font-black uppercase text-primary tracking-widest border-b border-primary/10"
+          >
+            {{ match.awayTeam.name }}
+          </div>
+          <div class="max-h-[300px] overflow-y-auto">
+            @for (player of awayPlayers(); track player.id) {
+              <div
+                (click)="togglePlayer(player.id)"
+                class="flex items-center gap-3 px-4 py-2.5 cursor-pointer hover:bg-primary/5 transition-colors"
+                [ngClass]="{ 'bg-primary/10': isSelected(player.id) }"
+              >
+                <div
+                  class="w-4 h-4 rounded border-2 flex items-center justify-center shrink-0 transition-colors"
+                  [class]="
+                    isSelected(player.id)
+                      ? 'bg-primary border-primary'
+                      : 'border-slate-600'
+                  "
+                >
+                  @if (isSelected(player.id)) {
+                    <span
+                      class="material-symbols-outlined text-[10px] text-background-dark font-black"
+                      >check</span
+                    >
+                  }
+                </div>
+                <span class="text-xs text-slate-500 font-black w-6 shrink-0"
+                  >#{{ player.jerseyNumber ?? "-" }}</span
+                >
+                <span class="text-sm text-slate-200 font-medium"
+                  >{{ player.firstName }} {{ player.lastName }}</span
+                >
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Events -->
+    <div
+      [hidden]="activeTab() !== 'events'"
+      class="glass-panel p-6 rounded-2xl border-primary/30"
+    >
+      <div class="grid grid-cols-12 gap-4 items-end">
+        <div class="col-span-4">
+          <label
+            class="block text-[10px] text-slate-500 uppercase font-bold mb-1.5 ml-1"
+            >Player</label
+          >
+          <select
+            [ngModel]="selectedPlayerId()"
+            (ngModelChange)="selectedPlayerId.set($event)"
+            class="w-full bg-surface-accent border border-primary/10 rounded-xl px-4 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-primary/50 appearance-none"
+          >
+            <option [ngValue]="null">Select Player...</option>
+            <optgroup [label]="match.homeTeam.name">
+              @for (p of homePlayers(); track p.id) {
+                <option [ngValue]="p.id">
+                  {{ p.firstName }} {{ p.lastName }} (#{{ p.jerseyNumber }})
+                </option>
+              }
+            </optgroup>
+            <optgroup [label]="match.awayTeam.name">
+              @for (p of awayPlayers(); track p.id) {
+                <option [ngValue]="p.id">
+                  {{ p.firstName }} {{ p.lastName }} (#{{ p.jerseyNumber }})
+                </option>
+              }
+            </optgroup>
+          </select>
+        </div>
+        <div class="col-span-3">
+          <label
+            class="block text-[10px] text-slate-500 uppercase font-bold mb-1.5 ml-1"
+            >Type</label
+          >
+          <select
+            [ngModel]="selectedType()"
+            (ngModelChange)="selectedType.set($event)"
+            class="w-full bg-surface-accent border border-primary/10 rounded-xl px-4 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-primary/50 appearance-none"
+          >
+            <option value="GOAL">Goal</option>
+            <option value="OWN_GOAL">Own Goal</option>
+            <option value="YELLOW_CARD">Yellow Card</option>
+            <option value="RED_CARD">Red Card</option>
+          </select>
+        </div>
+        <div class="col-span-2">
+          <label
+            class="block text-[10px] text-slate-500 uppercase font-bold mb-1.5 ml-1"
+            >Minute</label
+          >
+          <input
+            [ngModel]="selectedMinute()"
+            (ngModelChange)="selectedMinute.set($event)"
+            type="number"
+            min="0"
+            max="150"
+            class="w-full bg-surface-accent border border-primary/10 rounded-xl px-4 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-primary/50"
+          />
+        </div>
+        <div class="col-span-3">
+          <button
+            (click)="addEvent()"
+            [disabled]="!selectedPlayerId()"
+            class="w-full bg-primary text-background-dark font-bold py-2.5 rounded-xl hover:scale-[1.02] transition-transform active:scale-95 disabled:opacity-50 disabled:scale-100 neon-glow"
+          >
+            Add Event
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Timeline -->
+    <div
+      [hidden]="activeTab() !== 'timeline'"
+      class="glass-panel rounded-2xl overflow-hidden border-primary/10 bg-surface/30"
+    >
+      <div class="min-h-[200px] max-h-[360px] overflow-y-auto">
+        @if (events().length === 0) {
+          <div
+            class="flex flex-col items-center justify-center p-12 text-slate-600"
+          >
+            <span class="material-symbols-outlined text-4xl mb-2"
+              >sports_soccer</span
+            >
+            <span class="text-sm font-medium">No events recorded yet</span>
+          </div>
+        }
+        @if (events().length > 0) {
+          <table class="w-full text-left">
+            <tbody class="divide-y divide-primary/5">
+              @for (event of events(); track event.id) {
+                <tr class="hover:bg-primary/5 transition-colors group">
+                  <td class="px-6 py-3 w-16">
+                    <span class="text-primary font-black text-sm"
+                      >{{ event.minute }}'</span
+                    >
+                  </td>
+                  <td class="px-6 py-3">
+                    <div class="flex items-center gap-3">
+                      @if (event.type === "GOAL") {
+                        <span
+                          class="material-symbols-outlined text-primary text-xl"
+                          >sports_soccer</span
+                        >
+                      }
+                      @if (event.type === "YELLOW_CARD") {
+                        <div
+                          class="w-3 h-4 bg-yellow-400 rounded-sm shadow-[0_0_8px_rgba(250,204,21,0.4)]"
+                        ></div>
+                      }
+                      @if (event.type === "RED_CARD") {
+                        <div
+                          class="w-3 h-4 bg-red-600 rounded-sm shadow-[0_0_8px_rgba(220,38,38,0.4)]"
+                        ></div>
+                      }
+                      @if (event.type === "OWN_GOAL") {
+                        <span
+                          class="material-symbols-outlined text-red-400 text-xl"
+                          >person_off</span
+                        >
+                      }
+                      <div>
+                        <span class="block text-sm font-bold text-slate-200"
+                          >{{ event.player?.firstName }}
+                          {{ event.player?.lastName }}</span
+                        >
+                        <span
+                          class="block text-[10px] text-slate-500 font-bold uppercase tracking-widest"
+                          >{{ event.type.replace("_", " ") }}</span
+                        >
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-3 text-right">
+                    <button
+                      (click)="removeEvent(event.id)"
+                      class="p-2 text-slate-600 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >delete</span
+                      >
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-6 flex justify-end gap-3">
+      <button
+        (click)="cancel()"
+        class="bg-surface-accent border border-primary/20 px-8 py-3 rounded-xl text-slate-300 font-bold hover:bg-surface transition-all"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="saveAndClose()"
+        class="bg-primary text-background-dark font-black px-10 py-3 rounded-xl neon-glow hover:scale-[1.02] transition-transform active:scale-95"
+      >
+        Save Report
+      </button>
+    </div>
+  }
+</div>

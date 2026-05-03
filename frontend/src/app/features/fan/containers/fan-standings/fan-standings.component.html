@@ -1,0 +1,149 @@
+<div class="max-w-5xl mx-auto px-6 py-10">
+    <!-- Header -->
+    <div class="mb-10">
+        <div class="flex items-center gap-3 mb-2">
+            <div class="size-10 bg-primary/10 rounded-2xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary">format_list_numbered</span>
+            </div>
+            <h1 class="text-3xl font-black text-white tracking-tight">League Table</h1>
+        </div>
+        <p class="text-slate-500 text-sm font-medium ml-[52px]">Current standings for Season 2025–2026.</p>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div>
+        <!-- Leagues Row -->
+        <div class="flex gap-2 overflow-x-auto pb-2 mb-2 scrollbar-hide border-b border-slate-800">
+            @for (group of vm().seriesGroups; track group.level) {
+            <button (click)="facade.selectSeriesGroup(group.level)"
+                class="px-6 py-3 text-sm font-bold uppercase tracking-tighter transition-colors" [ngClass]="{
+                    'border-b-2 border-primary text-white bg-primary/10 rounded-t-lg': vm().selectedSeriesGroupId === group.level,
+                    'text-slate-500 hover:text-white': vm().selectedSeriesGroupId !== group.level
+                }">
+                {{ group.name }}
+            </button>
+            }
+        </div>
+
+        <!-- Series Row -->
+        <div class="flex gap-2 overflow-x-auto pb-2 mb-6 scrollbar-hide">
+            @for (series of vm().series; track series.id) {
+            <button (click)="facade.selectSeries(series.id)"
+                class="px-4 py-2 text-xs font-bold uppercase tracking-tighter transition-all rounded-lg" [ngClass]="{
+                    'bg-slate-800 border-2 border-primary text-primary': vm().selectedSeriesId === series.id,
+                    'bg-slate-900 border-2 border-transparent text-slate-500 hover:text-white': vm().selectedSeriesId !== series.id
+                }">
+                {{ series.name }}
+            </button>
+            }
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="flex items-center gap-6 mb-4">
+        <div class="flex items-center gap-2">
+            <div class="w-3 h-4 bg-primary rounded-sm"></div>
+            <span class="text-slate-400 text-xs font-bold">Promotion Zone</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <div class="w-3 h-4 bg-red-500/70 rounded-sm"></div>
+            <span class="text-slate-400 text-xs font-bold">Relegation Zone</span>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden">
+        <table class="w-full">
+            <thead>
+                <tr class="border-b border-slate-800">
+                    <th class="text-[9px] font-black text-slate-500 uppercase tracking-wider text-left px-6 py-4 w-12">#
+                    </th>
+                    <th class="text-[9px] font-black text-slate-500 uppercase tracking-wider text-left px-3 py-4">Team
+                    </th>
+                    <th class="text-[9px] font-black text-slate-500 uppercase tracking-wider text-center px-3 py-4">GP
+                    </th>
+                    <th class="text-[9px] font-black text-slate-500 uppercase tracking-wider text-center px-3 py-4">W
+                    </th>
+                    <th class="text-[9px] font-black text-slate-500 uppercase tracking-wider text-center px-3 py-4">D
+                    </th>
+                    <th class="text-[9px] font-black text-slate-500 uppercase tracking-wider text-center px-3 py-4">L
+                    </th>
+                    <th class="text-[9px] font-black text-slate-500 uppercase tracking-wider text-center px-3 py-4">GF
+                    </th>
+                    <th class="text-[9px] font-black text-slate-500 uppercase tracking-wider text-center px-3 py-4">GA
+                    </th>
+                    <th class="text-[9px] font-black text-slate-500 uppercase tracking-wider text-center px-3 py-4">GD
+                    </th>
+                    <th class="text-[9px] font-black text-slate-500 uppercase tracking-wider text-center px-6 py-4">Pts
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (vm().isLoading) {
+                @for (i of [1,2,3,4,5,6,7,8]; track i) {
+                <tr class="border-b border-slate-800/50">
+                    <td colspan="10" class="px-6 py-4">
+                        <div class="h-5 bg-slate-800 rounded animate-pulse"></div>
+                    </td>
+                </tr>
+                }
+                } @else {
+                @for (standing of vm().standings; track standing.id; let i = $index) {
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/20 transition-colors relative"
+                    [class.border-l-2]="isPromotion(i + 1) || isRelegation(i + 1, vm().standings.length)"
+                    [class.border-l-primary]="isPromotion(i + 1)"
+                    [class.border-l-red-500]="isRelegation(i + 1, vm().standings.length)">
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-2">
+                            @if (isPromotion(i + 1)) {
+                            <div class="w-1 h-5 bg-primary rounded-full"></div>
+                            } @else if (isRelegation(i + 1, vm().standings.length)) {
+                            <div class="w-1 h-5 bg-red-500 rounded-full"></div>
+                            } @else {
+                            <div class="w-1 h-5 bg-transparent"></div>
+                            }
+                            <span class="text-primary font-black text-sm">{{ (i + 1).toString().padStart(2, '0')
+                                }}</span>
+                        </div>
+                    </td>
+                    <td class="px-3 py-4">
+                        <a [routerLink]="['/fan/teams', standing.teamId]"
+                            class="flex items-center gap-3 group/team cursor-pointer">
+                            <div
+                                class="size-8 bg-slate-800 rounded-xl flex items-center justify-center shrink-0 group-hover/team:border-primary border border-transparent transition-all">
+                                <span class="text-primary font-black text-[9px]">
+                                    {{ getTeamInitials(standing.team?.name ?? '?') }}
+                                </span>
+                            </div>
+                            <p class="text-white font-bold text-sm group-hover/team:text-primary transition-colors">{{
+                                standing.team?.name ?? 'Unknown' }}</p>
+                        </a>
+                    </td>
+                    <td class="px-3 py-4 text-center text-slate-400 font-bold text-sm">{{ standing.played }}</td>
+                    <td class="px-3 py-4 text-center text-slate-400 font-bold text-sm">{{ standing.won }}</td>
+                    <td class="px-3 py-4 text-center text-slate-400 font-bold text-sm">{{ standing.drawn }}</td>
+                    <td class="px-3 py-4 text-center text-slate-400 font-bold text-sm">{{ standing.lost }}</td>
+                    <td class="px-3 py-4 text-center text-slate-400 font-bold text-sm">{{ standing.goalsFor }}</td>
+                    <td class="px-3 py-4 text-center text-slate-400 font-bold text-sm">{{ standing.goalsAgainst }}</td>
+                    <td class="px-3 py-4 text-center font-bold text-sm"
+                        [class.text-primary]="standing.goalsFor >= standing.goalsAgainst"
+                        [class.text-red-400]="standing.goalsFor < standing.goalsAgainst">
+                        {{ getGoalDiff(standing) }}
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="text-white font-black text-base">{{ standing.points }}</span>
+                    </td>
+                </tr>
+                }
+                }
+            </tbody>
+        </table>
+
+        @if (vm().standings.length === 0 && !vm().isLoading) {
+        <div class="text-center py-16 text-slate-600">
+            <span class="material-symbols-outlined text-4xl block mb-2">format_list_numbered</span>
+            <p class="font-bold text-sm">Standings will appear once matches are played</p>
+        </div>
+        }
+    </div>
+</div>

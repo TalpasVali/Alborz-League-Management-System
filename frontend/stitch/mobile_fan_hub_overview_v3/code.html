@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mobile Fan Hub Overview V3</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0df259",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .live-glow {
+            box-shadow: 0 0 15px rgba(13, 242, 89, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-[480px] mx-auto min-h-screen flex flex-col relative border-x border-slate-200 dark:border-slate-800 bg-background-light dark:bg-background-dark shadow-2xl">
+<header class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-4">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-2 rounded-lg">
+<span class="material-symbols-outlined text-background-dark font-bold">sports_soccer</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">Alborz Hub</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200/50 dark:bg-white/10 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile picture of a young fan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJRMPF41c6DVC1VOeaBbU-8UWl-m0ex7-3FOVWjUDk_DU-9zWaPJujAwTsZqO3_4vhaIG_Eoj-RwOOQd4D9paEtYrUZv_EFK68I4My5wqsuUOjzOx2ZaQgqB1hw285dc-0Qk2-IyaWlQtO9IirWKU13DdN2bMhWC9fMZw7Bs4x4ChGBXVmbGI_rGu-9j4TSV8hWbkLWr9rT-qANUhwc_9wr-z0y29VmIan1ABNq_doAbDsrD3na3OokXzXzQd8Df1Soh-g-GeaFFdR"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto">
+<div class="flex justify-center py-4 opacity-40">
+<span class="material-symbols-outlined animate-bounce">expand_more</span>
+</div>
+<section class="mt-2">
+<div class="px-4 flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Live Matches</h2>
+<span class="flex items-center gap-1 text-primary text-xs font-bold uppercase tracking-wider">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                        Live Now
+                    </span>
+</div>
+<div class="flex overflow-x-auto gap-4 px-4 pb-6 hide-scrollbar">
+<div class="min-w-[280px] flex-shrink-0 bg-slate-100 dark:bg-slate-800/50 rounded-xl p-4 border border-primary/20 live-glow relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-primary px-3 py-1 rounded-bl-xl">
+<span class="text-[10px] font-black text-background-dark uppercase">85'</span>
+</div>
+<div class="flex justify-between items-center gap-4 mb-4 mt-2">
+<div class="text-center flex-1">
+<div class="w-12 h-12 bg-white dark:bg-slate-700 rounded-full mx-auto mb-2 flex items-center justify-center p-2 shadow-sm">
+<img class="w-full" data-alt="Caspian FC team logo emblem" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_yAS7ZydOAE3peq9cNweEVdlAwNpgoJBmmjRGdHh4xE62-F7qhjnuBZQKgBE5LbN92l6-MLrGQNH-RqOut6B2hfivfFYutsXDzbFz1KypJrKGxWEiP6pttJaaHQgBz2lU3OfAVEokMbPgM9WuGSklRnINQIAsUGkPDi_Ffn1mNsUWfiKKdUfv5T0982AdT89BwdTW3na-ile1TFXx95wJ1OThxueaCI-PAWs52Q_4ihTPMjyc5e0ptAROyoQcTgZkao4gSxqTm3__"/>
+</div>
+<p class="text-xs font-bold truncate">Alborz</p>
+</div>
+<div class="text-2xl font-black tracking-widest flex items-center gap-2">
+<span>2</span>
+<span class="text-slate-400 dark:text-slate-600 text-sm font-normal">-</span>
+<span>1</span>
+</div>
+<div class="text-center flex-1">
+<div class="w-12 h-12 bg-white dark:bg-slate-700 rounded-full mx-auto mb-2 flex items-center justify-center p-2 shadow-sm">
+<img class="w-full" data-alt="Caspian FC team logo emblem" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR20oN_pr8b4hV3cZzFC1Xct6TrcKCt8sqF0ASFNl5Z_d5g3ybFpSAgm_Y6xrwjNeAJQp2_msFfXCRWwJF-5tqDcnHKn-2fG81NSpfIr9o9tv4PVj91LndO_wCh8PcTWpmkn3W7qskUOVZBGM0CwNNSwebyni5bsc6pZ2hp5jdVEsC3g4WvM3B-52xjiaSANduZcRujFRYuydGgr-PF-Wy6gMKrqo5Fy6onwCvt3Sh36hEqaSG8-oTvHOIhCbaUhNPupfAJXU1WPgc"/>
+</div>
+<p class="text-xs font-bold truncate">Caspian</p>
+</div>
+</div>
+<button class="w-full bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">visibility</span> Watch Stream
+                        </button>
+</div>
+<div class="min-w-[280px] flex-shrink-0 bg-slate-100 dark:bg-slate-800/50 rounded-xl p-4 border border-white/10 relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-slate-500 px-3 py-1 rounded-bl-xl">
+<span class="text-[10px] font-black text-white uppercase">42'</span>
+</div>
+<div class="flex justify-between items-center gap-4 mb-4 mt-2">
+<div class="text-center flex-1">
+<div class="w-12 h-12 bg-white dark:bg-slate-700 rounded-full mx-auto mb-2 flex items-center justify-center p-2 shadow-sm">
+<img class="w-full" data-alt="Tehran City team logo emblem" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXG9NfvQdk83ahWkQvg2ipe_xV8XMLWym1SinqITmuk5xxEsyv0QllUoGKbZApyeUOMXhy-the8lyDqfd69MTrbnzbmz2u7dOf2fWfZ1Vrc7YOGxJVtgdY9_6iN9aM-Di9EpeKcD_URdS-VYB6dDN8jQ5n3KnvV9MR4bJA9nDVftBfYipEuij6idn01JWQS-zr0CVol8Lco5WthJI01zJ3MdvBQUUdTC8HS8C7HMa3tplaCJgE0QNITtmtsYStUKDN86WkVTRtjufb"/>
+</div>
+<p class="text-xs font-bold truncate">Tehran</p>
+</div>
+<div class="text-2xl font-black tracking-widest flex items-center gap-2">
+<span>0</span>
+<span class="text-slate-400 dark:text-slate-600 text-sm font-normal">-</span>
+<span>0</span>
+</div>
+<div class="text-center flex-1">
+<div class="w-12 h-12 bg-white dark:bg-slate-700 rounded-full mx-auto mb-2 flex items-center justify-center p-2 shadow-sm">
+<img class="w-full" data-alt="Karaj United team logo emblem" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzUaakScmK2bTy9EBjv50qOXbI3oQg6N97XaceCCtgBdrj53MQpvWAl37DOAD-d1i1VedRRHAp4TRzfDvgxycD0hsaqBxDHK1QA2r5mM_69O1NIbdhiN_icCu9NA-ohbpEbBETR5PVz9pOadd8SQE5W3UlGEPFSaTLjECVTdPGcuQK8CIit4ovG2kFn2uWb-FyEsbhibGw2bEEENPo0BC3y0aDe3sIqb2qLhIy5cOGeO3j0mZljhJeJkTZruM2pefNbLGPDi_dWuTj"/>
+</div>
+<p class="text-xs font-bold truncate">Karaj</p>
+</div>
+</div>
+<button class="w-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-2">
+                            Match Details
+                        </button>
+</div>
+</div>
+</section>
+<section class="sticky top-[73px] z-40 bg-background-light dark:bg-background-dark py-2 px-4 border-b border-slate-200 dark:border-slate-800">
+<div class="bg-slate-200 dark:bg-slate-800/50 p-1 rounded-xl flex">
+<button class="flex-1 py-3 text-sm font-bold bg-background-light dark:bg-background-dark shadow-sm rounded-lg text-primary min-h-[48px]">Group A</button>
+<button class="flex-1 py-3 text-sm font-bold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 min-h-[48px]">Group B</button>
+</div>
+</section>
+<section class="p-4 pb-24">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-lg font-bold">Participating Teams</h2>
+<button class="text-primary text-sm font-bold">View Ranking</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-slate-100 dark:bg-slate-800/30 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 text-center hover:border-primary/50 transition-all cursor-pointer group">
+<div class="w-20 h-20 bg-white dark:bg-slate-700 rounded-full mx-auto mb-4 flex items-center justify-center p-4 shadow-lg group-hover:scale-110 transition-transform">
+<img class="w-full" data-alt="Alborz Lions official team crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBnbmXud78SvzYSFnNq5848OclMGlKSGpAJtpVP0z9Hhn3KIkFT7ULACjymB5yUQK5PB5EVPptBkiZzu6hZb-bYXIdCJKyfSxPDzEBWnXY54FnhNohDQ_K5B9LUS7f10Bdag-_Zr9TO_Me5zxGM01ejhNIXWKgxicQzkmW4iyEoylmjhws8J6hucPtbXnhf5iEs-d1ZppbArNCEV-Ctakb2HJ7jibmx3fxC7S3jMlW3khkwwjidtIPN6ufCSap8JCAF6GTOuFAXkGM"/>
+</div>
+<h3 class="font-bold text-base mb-1">Alborz Lions</h3>
+<p class="text-xs text-slate-500 font-medium">1st Place • 18pts</p>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800/30 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 text-center hover:border-primary/50 transition-all cursor-pointer group">
+<div class="w-20 h-20 bg-white dark:bg-slate-700 rounded-full mx-auto mb-4 flex items-center justify-center p-4 shadow-lg group-hover:scale-110 transition-transform">
+<img class="w-full" data-alt="Damavand Eagles official team crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl0oSuZXb1LNVugiCJdzlvwLaIXX9sjDBZlCNHCdczC9TvfdZkerBH_IXeoccWq0nI3uycUJ3YS4pfsNZn04o7vuImwwqwe9fetm48m35j_3E1O1oEHqqTD9KpFBiTvny5qPteQtw786eH2hA6WMFSA-NFFLvJLuWGzAvnpJX9FG4ht7JbBQdlJ4gtikNN7FTaqYCDNJ4Nem98zQLbR8fHgnB6nmGaLLOkfpNDrK05KLoGJvkI8J0sH_abRPC2i4Zvyl2M4E8uTxEX"/>
+</div>
+<h3 class="font-bold text-base mb-1">Damavand</h3>
+<p class="text-xs text-slate-500 font-medium">2nd Place • 15pts</p>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800/30 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 text-center hover:border-primary/50 transition-all cursor-pointer group">
+<div class="w-20 h-20 bg-white dark:bg-slate-700 rounded-full mx-auto mb-4 flex items-center justify-center p-4 shadow-lg group-hover:scale-110 transition-transform">
+<img class="w-full" data-alt="Caspian Titans official team crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDNAsdQAIkhy13P-Ouk2pxag1cTXt58HUO_9wYprXOOav-N1sXZ-96Nld4uzIbLjRayRsQS4wGZ35gzSFhrQW0YupdfkQ8ZRBRIlU5VyW6CCO0hIrV5DAYKLPooOD80fahu3ND0vbK7Am63ABKPFbczQz-Fo9U_00OW6K7QwrremoWhsj-HWppHacGvSdimSt-AAGvQfZmVTYMWJQ30Ya8jPL5g8NpeBFxYN4AZWwgsXEKtfhwq5oJ6CyJA6j0X1CkSX-oY4P75Vd8"/>
+</div>
+<h3 class="font-bold text-base mb-1">Caspian FC</h3>
+<p class="text-xs text-slate-500 font-medium">3rd Place • 14pts</p>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800/30 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 text-center hover:border-primary/50 transition-all cursor-pointer group">
+<div class="w-20 h-20 bg-white dark:bg-slate-700 rounded-full mx-auto mb-4 flex items-center justify-center p-4 shadow-lg group-hover:scale-110 transition-transform">
+<img class="w-full" data-alt="Ray United official team crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD2gCCDBwANRnMzsLMsCG-MiBNTgd6HtLptibiC5tut67GJZieO6In3scnkMQCCa-hDgbujzXV3198ePK_D1RWNUH5Ppkka0ukuOeGR7VZHr8EDW5ij20h16lYBhJ0awnwqqfeWTaKjT0bctAohv8CbTFNuMNF0wuY8gxEhWGBraM1y3Acw_rwDeLvPSaMEY7SIaIpm88h0uxgMaAeUw1hUvvafhKzI_NDXc4rBeXrlwISrYz3Q01KoAK33GD-JAuQpHo7yCyN24TB"/>
+</div>
+<h3 class="font-bold text-base mb-1">Ray United</h3>
+<p class="text-xs text-slate-500 font-medium">4th Place • 10pts</p>
+</div>
+</div>
+<div class="mt-8 bg-primary/10 rounded-2xl p-6 border border-primary/20 flex items-center justify-between">
+<div>
+<h4 class="font-bold text-lg leading-tight">Fan Leaderboard</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400">Support your team!</p>
+</div>
+<button class="bg-primary text-background-dark font-black px-6 py-3 rounded-xl min-h-[48px] shadow-lg shadow-primary/20">JOIN NOW</button>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined font-bold">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-bold">Discover</span>
+</button>
+<button class="w-14 h-14 -mt-8 bg-primary rounded-full flex items-center justify-center shadow-xl shadow-primary/40 border-4 border-background-light dark:border-background-dark transform transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-background-dark font-black text-3xl">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="text-[10px] font-bold">Stats</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</nav>
+</div>
+</body></html>

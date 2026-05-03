@@ -1,0 +1,294 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  email         String   @unique
+  password      String
+  role          Role     @default(SPECTATOR)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  news          News[]
+  playerProfile Player?
+  managedTeam   Team?    @relation("TeamManager")
+}
+
+model League {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  seasons     Season[]
+}
+
+model Season {
+  id                  Int              @id @default(autoincrement())
+  name                String
+  isActive            Boolean          @default(true)
+  yellowCardThresholds Int[]
+  maxSquadSize        Int              @default(25)
+  leagueId            Int
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  league              League           @relation(fields: [leagueId], references: [id])
+  series              Series[]
+  suspensions         Suspension[]
+  transferWindows     TransferWindow[]
+}
+
+model StageTemplate {
+  id                  Int       @id @default(autoincrement())
+  mode                StageMode @default(SINGLE_FIELD)
+  fieldsAllowed       String
+  startHour           Int       @default(17)
+  slotDurationMinutes Int       @default(60)
+  excludedDates       String?
+  seriesId            Int       @unique
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  series              Series    @relation(fields: [seriesId], references: [id])
+}
+
+model Series {
+  id              Int            @id @default(autoincrement())
+  name            String
+  level           Int            @default(1)
+  promotionCount  Int            @default(0)
+  relegationCount Int            @default(0)
+  playoffCount    Int            @default(0)
+  totalRounds     Int            @default(0)
+  seasonId        Int
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  matches         Match[]
+  season          Season         @relation(fields: [seasonId], references: [id])
+  stageTemplate   StageTemplate?
+  standings       Standing[]
+  teams           Team[]
+}
+
+model Field {
+  id       Int     @id @default(autoincrement())
+  name     String  @unique
+  location String?
+  matches  Match[]
+}
+
+model Team {
+  id                Int               @id @default(autoincrement())
+  name              String            @unique
+  logoUrl           String?
+  equipmentColor    String?
+  seriesId          Int
+  status            TeamStatus        @default(ACTIVE)
+  disqualifiedRound Int?
+  managerId         Int?              @unique
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  awayMatches       Match[]           @relation("AwayMatches")
+  homeMatches       Match[]           @relation("HomeMatches")
+  players           Player[]
+  standing          Standing?
+  manager           User?             @relation("TeamManager", fields: [managerId], references: [id])
+  series            Series            @relation(fields: [seriesId], references: [id])
+  outgoingTransfers TransferRequest[] @relation("FromTeam")
+  incomingTransfers TransferRequest[] @relation("ToTeam")
+}
+
+model Player {
+  id                 Int               @id @default(autoincrement())
+  firstName          String
+  lastName           String
+  registrationNumber String?           @unique
+  jerseyNumber       Int?
+  position           String?
+  photoUrl           String?
+  isSuspended        Boolean           @default(false)
+  teamId             Int
+  userId             Int?              @unique
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  matchEvents        MatchEvent[]
+  appearances        Appearance[]
+  team               Team              @relation(fields: [teamId], references: [id])
+  user               User?             @relation(fields: [userId], references: [id])
+  suspensions        Suspension[]
+  transferRequests   TransferRequest[]
+}
+
+model Match {
+  id              Int          @id @default(autoincrement())
+  round           Int
+  status          MatchStatus  @default(SCHEDULED)
+  matchDate       DateTime?
+  isForfeit       Boolean      @default(false)
+  forfeitWinnerId Int?
+  fieldId         Int?
+  seriesId        Int
+  homeTeamId      Int
+  homeTeamScore   Int?
+  awayTeamId      Int
+  awayTeamScore   Int?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  awayTeam        Team         @relation("AwayMatches", fields: [awayTeamId], references: [id])
+  field           Field?       @relation(fields: [fieldId], references: [id])
+  homeTeam        Team         @relation("HomeMatches", fields: [homeTeamId], references: [id])
+  series          Series       @relation(fields: [seriesId], references: [id])
+  events          MatchEvent[]
+  appearances     Appearance[]
+  suspensions     Suspension[]
+}
+
+model MatchEvent {
+  id        Int       @id @default(autoincrement())
+  type      EventType
+  minute    Int?
+  matchId   Int
+  playerId  Int
+  createdAt DateTime  @default(now())
+  match     Match     @relation(fields: [matchId], references: [id])
+  player    Player    @relation(fields: [playerId], references: [id])
+}
+
+model Appearance {
+  id        Int      @id @default(autoincrement())
+  matchId   Int
+  playerId  Int
+  createdAt DateTime @default(now())
+  match     Match    @relation(fields: [matchId], references: [id])
+  player    Player   @relation(fields: [playerId], references: [id])
+
+  @@unique([matchId, playerId])
+}
+
+model Standing {
+  id           Int      @id @default(autoincrement())
+  seriesId     Int
+  teamId       Int      @unique
+  played       Int      @default(0)
+  won          Int      @default(0)
+  drawn        Int      @default(0)
+  lost         Int      @default(0)
+  goalsFor     Int      @default(0)
+  goalsAgainst Int      @default(0)
+  points       Int      @default(0)
+  rank         Int      @default(0)
+  updatedAt    DateTime @updatedAt
+  series       Series   @relation(fields: [seriesId], references: [id])
+  team         Team     @relation(fields: [teamId], references: [id])
+}
+
+model Sponsor {
+  id        Int      @id @default(autoincrement())
+  name      String
+  logoUrl   String
+  website   String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Suspension {
+  id           Int       @id @default(autoincrement())
+  playerId     Int
+  matchId      Int?
+  seasonId     Int?
+  reason       String
+  matchesCount Int       @default(1)
+  isServed     Boolean   @default(false)
+  startDate    DateTime  @default(now())
+  endDate      DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  match        Match?    @relation(fields: [matchId], references: [id])
+  player       Player    @relation(fields: [playerId], references: [id])
+  season       Season?   @relation(fields: [seasonId], references: [id])
+}
+
+model TransferWindow {
+  id        Int      @id @default(autoincrement())
+  name      String
+  startDate DateTime
+  endDate   DateTime
+  seasonId  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  season    Season   @relation(fields: [seasonId], references: [id])
+}
+
+model TransferRequest {
+  id            Int           @id @default(autoincrement())
+  status        RequestStatus @default(PENDING)
+  playerId      Int
+  fromTeamId    Int
+  toTeamId      Int
+  requestedDate DateTime      @default(now())
+  processedDate DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  fromTeam      Team          @relation("FromTeam", fields: [fromTeamId], references: [id])
+  player        Player        @relation(fields: [playerId], references: [id])
+  toTeam        Team          @relation("ToTeam", fields: [toTeamId], references: [id])
+}
+
+model News {
+  id          Int      @id @default(autoincrement())
+  title       String
+  excerpt     String?
+  content     String
+  imageUrl    String?
+  publishedAt DateTime @default(now())
+  isPublished Boolean  @default(true)
+  authorId    Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  author      User?    @relation(fields: [authorId], references: [id])
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  PLAYER
+  SPECTATOR
+}
+
+enum MatchStatus {
+  SCHEDULED
+  LIVE
+  PLAYED
+  VALIDATED
+  CANCELED
+}
+
+enum EventType {
+  GOAL
+  YELLOW_CARD
+  RED_CARD
+  OWN_GOAL
+}
+
+enum RequestStatus {
+  PENDING
+  WAITING_FOR_ADMIN
+  APPROVED
+  REJECTED
+}
+
+enum TeamStatus {
+  ACTIVE
+  EXCLUDED
+  WITHDRAWN
+}
+
+enum StageMode {
+  SINGLE_FIELD
+  PARALLEL_FIELDS
+}

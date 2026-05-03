@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>League Structure Overview | Alborz League</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0df259",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#102216",
+                        "surface-dark": "#1a2e21",
+                        "border-dark": "#22492f",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #102216;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #22492f;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="border-b border-border-dark bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-1.5 rounded-lg text-background-dark">
+<span class="material-symbols-outlined block text-2xl" data-icon="sports_soccer">sports_soccer</span>
+</div>
+<h1 class="text-xl font-extrabold tracking-tight">ALBORZ <span class="text-primary">LEAGUE</span></h1>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Leagues</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors border-b-2 border-primary pb-1 mt-1" href="#">Matches</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Teams</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Stats</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary/60 text-xl" data-icon="search">search</span>
+<input class="bg-surface-dark border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-primary w-64 placeholder:text-primary/40" placeholder="Search leagues..." type="text"/>
+</div>
+<button class="bg-primary text-background-dark px-5 py-2 rounded-xl text-sm font-bold hover:bg-primary/90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="login">login</span>
+                        Sign In
+                    </button>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-sm font-medium text-primary/60 mb-6">
+<a class="hover:text-primary transition-colors" href="#">Pro League</a>
+<span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Season 2023/24</a>
+<span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+<span class="text-slate-100">League Structure</span>
+</nav>
+<!-- Hero Header -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+                        Live Season
+                    </span>
+</div>
+<h2 class="text-4xl md:text-5xl font-black tracking-tight mb-3">Alborz Pro League</h2>
+<p class="text-primary/70 text-lg max-w-2xl leading-relaxed">
+                    Explore the hierarchical structure of the premier football division. Managing over 32 professional clubs across dynamic seasonal cycles.
+                </p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-dark text-white border border-border-dark px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-border-dark transition-all">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+                    Schedule
+                </button>
+<button class="bg-primary text-background-dark px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                    Full Regulations
+                </button>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<div class="border-b border-border-dark mb-8 overflow-x-auto">
+<div class="flex gap-10 min-w-max">
+<a class="pb-4 text-sm font-bold border-b-2 border-transparent text-primary/60 hover:text-primary transition-all" href="#">Overview</a>
+<a class="pb-4 text-sm font-bold border-b-2 border-transparent text-primary/60 hover:text-primary transition-all" href="#">Seasons</a>
+<a class="pb-4 text-sm font-bold border-b-2 border-primary text-white relative" href="#">
+                    Groups
+                    <span class="absolute -top-1 -right-4 bg-primary text-background-dark text-[10px] px-1.5 rounded-full">8</span>
+</a>
+<a class="pb-4 text-sm font-bold border-b-2 border-transparent text-primary/60 hover:text-primary transition-all" href="#">Playoffs</a>
+<a class="pb-4 text-sm font-bold border-b-2 border-transparent text-primary/60 hover:text-primary transition-all" href="#">Awards</a>
+</div>
+</div>
+<!-- Hierarchy Section: Seasons Accordion-like Display -->
+<section class="space-y-6">
+<div class="bg-surface-dark/50 border border-border-dark rounded-2xl overflow-hidden">
+<div class="p-6 flex items-center justify-between cursor-pointer group hover:bg-surface-dark transition-all">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-border-dark flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="calendar_month">calendar_month</span>
+</div>
+<div>
+<h3 class="text-xl font-bold">Season 2023/24</h3>
+<p class="text-sm text-primary/60">Current Active Season • August 2023 - May 2024</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-y-1 transition-transform" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+<!-- Group Cards Grid -->
+<div class="p-6 pt-0 border-t border-border-dark/30">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+<!-- Group Card 1 -->
+<div class="bg-background-dark border border-border-dark hover:border-primary/50 rounded-xl p-5 transition-all group/card">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-lg font-bold text-primary">Group A</h4>
+<span class="text-[10px] font-bold bg-primary/10 text-primary px-2 py-0.5 rounded uppercase">Matchday 6/6</span>
+</div>
+<div class="space-y-3">
+<table class="w-full text-sm">
+<thead class="text-primary/40 text-[10px] uppercase font-bold text-left">
+<tr>
+<th class="pb-2">#</th>
+<th class="pb-2">Team</th>
+<th class="pb-2 text-right">Pts</th>
+</tr>
+</thead>
+<tbody class="font-medium">
+<tr class="text-white border-b border-border-dark/30">
+<td class="py-2 text-primary">1</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Alpha" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB36dQRsxN8RjWfeb60oQ8ZiBQ6p1pkxLRm43SGFaZVgM4c3fvA6Lhk6fNhcJ53BFsIdAeu_NAnFu-yXLeNo9Ac-BDA4UoM9A1cgMFip3KgjPTOMwet6g5Wovwe19RrVBQj3es_fVVS6saJpipKAOXc5ygycUioqj7qGov7UzFkklLHZg2x6_C_-1SB8M4fubw9r3wEIrMWZmUsVVNj8WrD7GVL1a0AzQZGwbrrBvf6e0NF8ka3FW_IAVtH0dB-H-nOKwvWXPQW68zN'); background-size: cover;"></div>
+                                                Alpha FC
+                                            </td>
+<td class="py-2 text-right font-bold">16</td>
+</tr>
+<tr class="text-slate-300 border-b border-border-dark/30">
+<td class="py-2">2</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Bravo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD450pEha5z793ShiWvevdhFEy0hKw9gpfulmMutzOJD0Nhuhv5frwUmed8RCKRsXVsjk1PRiipLk8VJ30aSvF6d9lT9dULDR2UZx_XPrYda92OgHhkRRBUKPVnlQmWLDeZkMBZfzt4dNTUpiJBTMMXN92pxY1g-NIC1UDwnj2XCyiNnmkakxhPbeD-W21h_JoBP0favDZpuKErprNcggFR_6IhcW5WxcdQ38us4epC-sG9L11zgYYkQzRBABhjARMzd_bGpN0A34xe'); background-size: cover;"></div>
+                                                Bravo United
+                                            </td>
+<td class="py-2 text-right font-bold">12</td>
+</tr>
+<tr class="text-slate-400 border-b border-border-dark/30">
+<td class="py-2">3</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Charlie" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMaXKW-StnfnPZX0bcJc2WnpYY6UPxXsKhU4HXvAfc1DyjFSlsiK-L48ZO1U482hrHA7KYA4wCrq4a7fICr_BXwxVNX95rHj7GsAdsZCRCM6p9nErjYSqiwMkLM3pHTO3ty-t78ldQemS08uoJZjyFpueCTevZ0xV7XWSBoQHh4V9-F1SiKjLQseFIKUPsc-iWYnfI0tApg5sfjVWoSZI2M7fz2V8OSbdtaoJVE_WXYBVNnOy4tVGHMfpYXNe46lAiOHyPNv9W90CA'); background-size: cover;"></div>
+                                                Charlie SC
+                                            </td>
+<td class="py-2 text-right font-bold">7</td>
+</tr>
+<tr class="text-slate-500">
+<td class="py-2">4</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Delta" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPzmwUq9FQIXf95LfSOdcBqkkfx448-1DS2_16k40np4N2nRNt8tp58-fqWDO0og-784TXi_4zdDMI-YyAxy58WF9TS0yxQIQkxA1ysJsr6Gs-EmN0tj3MiPYVGjL6V5hS6wRukEGqj_2F_HmrvtZn6IVHA26YQo-dRaB8qUDhMGq2OYSoZKjF5ITxYjIw1lcZdnAXx_BPyeVwcKMFFtS8logFVpQziN-bUvLxO2ldVI9B2adLOkMX1lDwHqGUE0DtLnuQ6UcSM_7A'); background-size: cover;"></div>
+                                                Delta City
+                                            </td>
+<td class="py-2 text-right font-bold">4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="w-full mt-4 py-2 text-xs font-bold text-primary/60 hover:text-primary bg-primary/5 hover:bg-primary/10 rounded-lg transition-all flex items-center justify-center gap-1">
+                                Full Standing
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Group Card 2 -->
+<div class="bg-background-dark border border-border-dark hover:border-primary/50 rounded-xl p-5 transition-all group/card">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-lg font-bold text-primary">Group B</h4>
+<span class="text-[10px] font-bold bg-primary/10 text-primary px-2 py-0.5 rounded uppercase">Matchday 6/6</span>
+</div>
+<div class="space-y-3">
+<table class="w-full text-sm">
+<thead class="text-primary/40 text-[10px] uppercase font-bold text-left">
+<tr>
+<th class="pb-2">#</th>
+<th class="pb-2">Team</th>
+<th class="pb-2 text-right">Pts</th>
+</tr>
+</thead>
+<tbody class="font-medium">
+<tr class="text-white border-b border-border-dark/30">
+<td class="py-2 text-primary">1</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Echo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPFFQ5CWTM2m7k_ahJo7wGGBQMD5U1Ddxps-hWrwI9-v2B14Fxmp8KoOO2b9i9VViUxRD1ryHNo_z4CxhkehbkOPXvwDlU_vXyU78Uq-KCs-KDcXf7RAB9IdVYES2pfRvz90pY4bPbb-WNW1Cofuhcw62OM7-pu7BhGu8e5cvuTkmAGprXqCtH3bHMERR2UhV53pf6ohc9TTunl_xCa33tsGl0vv5LtN0kc97aMFLkWw4Vn-KhG1IlUy03eDgV4VMGxqZCH042bn09'); background-size: cover;"></div>
+                                                Echo Warriors
+                                            </td>
+<td class="py-2 text-right font-bold">15</td>
+</tr>
+<tr class="text-slate-300 border-b border-border-dark/30">
+<td class="py-2">2</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Foxtrot" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXYrOVfZrJ0fRDHRSN_PRWkulZLQmLJIEtqkCsjtgFHN7tS9NcYSgTuwHRbfqXaq9Odzonp99HSBNMLHZ1N3wUFt1ozepAsq0rmiE-ci7hDc244yWNBgjWY82lagvfUjdGrFCga7uXrq4Uacobgj0wfGxV3M9zn7Ippxfw0NLetUBHJoLJAEg2K505yYdlSWsem_YlsaauvlGhO6rWWE_4FD2Lg-VOyNauLIIKtFmjXHpfgSfkeevsFXFrXdIvdfoZa8Q2J8_b2Fbc'); background-size: cover;"></div>
+                                                Foxtrot FC
+                                            </td>
+<td class="py-2 text-right font-bold">13</td>
+</tr>
+<tr class="text-slate-400 border-b border-border-dark/30">
+<td class="py-2">3</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Golf" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqwV6d6c8ZXrfBUllanANLM9OWCSbdmYyLzvk2ilSeoyBsBNpUVAnoYGhWe2RaqEqxXfqD-5vXIo0tbRnMQWwKC2-Fy0QW8kiSmSxaIH2_95wSbLaQakwvzr8U3CPCJavHhCVi9TS4j-XOdS1AnPOLZJB8c3vehi7XPmdCUQ42jdxYs0KXOj_Sm00e7A95jaeCMU-pPZ4LQPYZsTfY0uh4NWcamiJyhfr6fHqS43jPIrN8NWgWVoeghXr1lv6XbULKymPRVNDpAZb8'); background-size: cover;"></div>
+                                                Golf Rangers
+                                            </td>
+<td class="py-2 text-right font-bold">6</td>
+</tr>
+<tr class="text-slate-500">
+<td class="py-2">4</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Hotel" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCdRRD7QkAVfpgK7ucg06yTBhBoUi8SQHRzrwui0Dv_5yy5s2EAvVnRXBOQoEG8YkYDXnRvSD0wubueenbP5irYteKR5PAJg5IwTOy6crRMKoMvxlmQIkTdqdKu4iaiTNY5AnGQkSYxLvNqm2khLhMpHn2YidO9BBZ0Gz0ZRx612W1qKm-BjkKpaRvrhgTsKPVKjs7NCMRZom-h1g_mukJsZtutNauzvC8DIyGMEasimgiU0Q3EpnHxQMFQXQ5xFbpiIq6Xx4jXc8ri'); background-size: cover;"></div>
+                                                Hotel Rovers
+                                            </td>
+<td class="py-2 text-right font-bold">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="w-full mt-4 py-2 text-xs font-bold text-primary/60 hover:text-primary bg-primary/5 hover:bg-primary/10 rounded-lg transition-all flex items-center justify-center gap-1">
+                                Full Standing
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Group Card 3 -->
+<div class="bg-background-dark border border-border-dark hover:border-primary/50 rounded-xl p-5 transition-all group/card">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-lg font-bold text-primary">Group C</h4>
+<span class="text-[10px] font-bold bg-primary/10 text-primary px-2 py-0.5 rounded uppercase">Matchday 6/6</span>
+</div>
+<div class="space-y-3">
+<table class="w-full text-sm">
+<thead class="text-primary/40 text-[10px] uppercase font-bold text-left">
+<tr>
+<th class="pb-2">#</th>
+<th class="pb-2">Team</th>
+<th class="pb-2 text-right">Pts</th>
+</tr>
+</thead>
+<tbody class="font-medium">
+<tr class="text-white border-b border-border-dark/30">
+<td class="py-2 text-primary">1</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkJDWSE068kwwswipxZImHGeZ2SPMNYAGb0JK87lQJxQ36qpaMDPo_IGuAIHs7o9EaQR7jg06N0nfkCJP5DbAGdVdzAnm27sFZsQij2B2JEyMMf0p_KE21onP4N4LFOCbkduudOTu2N3jjb1n8WmbvRAdF_8YVdl0xbXbksx1q2tnDOeikEaqPrRiAzGhaZDAhA-97kVI4r7HlIZ_a8V8sSov1c5w9sxKQl_pNf-CBQLaPyK4yNz4lHGR9yiVOysziOSZ0lOItyHAj'); background-size: cover;"></div>
+                                                India Stars
+                                            </td>
+<td class="py-2 text-right font-bold">18</td>
+</tr>
+<tr class="text-slate-300 border-b border-border-dark/30">
+<td class="py-2">2</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Juliet" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXoY3EbJoGOCYWGSQ0MRjDM-vueTYKMbdzkH-IKp1gYKBaD15JM9ZurvumBFhDG7NdQ6j1oVf8PjM-bAQF5VHwVudzKR0ACZpxlC9SyVGQj9FuWRKnugXIIFqrXUdjN_2HB-zznbhdE0KX4zu3rC8knOKOsG53v2l_21Yo4PW7PjGjkB1HAFN8uOZjUACLVMrDlzVKAGcf0-AVowa8FtFqsXvmq05HbL41TPRCQuMByM8Rz6bPlTjNHv32NcNAGl0dWMh_Qr9Xftdj'); background-size: cover;"></div>
+                                                Juliet Ath
+                                            </td>
+<td class="py-2 text-right font-bold">9</td>
+</tr>
+<tr class="text-slate-400 border-b border-border-dark/30">
+<td class="py-2">3</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Kilo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4Gr7lSWkX75dz_cnhNgU4Qz7ialrLJnrvuGb7wZIRGEr8XaCrTHgwR56QDc2LKyNjio_cYPUSk1krJUvWV-vI1Heik0Zf1G2oHQ806j0qLn55LhTKk88WxsXdHSHmaD2iU2ls3zYT6QLt2MujUh8nz6vfd3lCEwjlNyvvh-2euYx1o9yrucxRD_5A02exs0D8g6ipkXjhSNa28mHUd3IUc8OZTwJmEpH-sHBbL1OT2fdBHGeTj_hJqzrd7Zwi2Zdqyi7hNvKztySi'); background-size: cover;"></div>
+                                                Kilo FC
+                                            </td>
+<td class="py-2 text-right font-bold">6</td>
+</tr>
+<tr class="text-slate-500">
+<td class="py-2">4</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Lima" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDITUTGjuR9Ic57qRDRZn-4dU0eSuso7wAgReI9VqKEx-WQu5SNsSwKlTiogmbtobQwJx86esg7ctI06kl3PBqTs00j99to3GKAP8SgSz1E2SLJTlTh-N7Od2w_XIwV9bzgaYsfi0ZZ1qlcwd4qAU-kAv8qSf9Lerd-2RY6ONa9dxN9wtsoRqiaekIi4diIx-1qloh8AS7W-WrsEY_eOOmX8pJfLpycaa2BtxQZwZtvpJ6uTrRxbj2dfvrzSJpn19lasVLN7yN6auIA'); background-size: cover;"></div>
+                                                Lima Kings
+                                            </td>
+<td class="py-2 text-right font-bold">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="w-full mt-4 py-2 text-xs font-bold text-primary/60 hover:text-primary bg-primary/5 hover:bg-primary/10 rounded-lg transition-all flex items-center justify-center gap-1">
+                                Full Standing
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Group Card 4 -->
+<div class="bg-background-dark border border-border-dark hover:border-primary/50 rounded-xl p-5 transition-all group/card">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-lg font-bold text-primary">Group D</h4>
+<span class="text-[10px] font-bold bg-primary/10 text-primary px-2 py-0.5 rounded uppercase">Matchday 6/6</span>
+</div>
+<div class="space-y-3">
+<table class="w-full text-sm">
+<thead class="text-primary/40 text-[10px] uppercase font-bold text-left">
+<tr>
+<th class="pb-2">#</th>
+<th class="pb-2">Team</th>
+<th class="pb-2 text-right">Pts</th>
+</tr>
+</thead>
+<tbody class="font-medium">
+<tr class="text-white border-b border-border-dark/30">
+<td class="py-2 text-primary">1</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Mike" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQixHo8c8iiT9qj0rSZgB1y_5tEZiCbMalGZFIONefYbGBDB6NaMJTAqKL037EnPS5wIN1P6qwtM74_lhxpbhM3cGoZXylZtmjmtiyk_EJuCM6gE0uByWo7_jZLSkRha5d95aJZIHqx8jnGTC1Oiqxj32ShKT9C-FzuOw4k-AFmQ46qHSsWBV5lzuyAgNcTmk16eLhUeRogPo0IdcjYMF8pwRjcP2OJnJXY8NF0iO--egTkJMcjdenbc0f2bu9DwiZMMgTylOgILd_'); background-size: cover;"></div>
+                                                Mike Dynamo
+                                            </td>
+<td class="py-2 text-right font-bold">14</td>
+</tr>
+<tr class="text-slate-300 border-b border-border-dark/30">
+<td class="py-2">2</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest November" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCGc4O5EX_YEYi9UxRCtwAk1pboCAp_2KWDJ7ovxfXJtl048NHz8wlIzTuG02u4ZBPYSjSMRtZVqVDl7Ue6hj-7nzX0x8FB4G1skciLWHuw5HO0z0XLN7wkI1GUsGQPr2g_hfuVmSfb3u5hCi9DLEWZk4j_mTwA53GSET2oWl88NAYBl0VNQlWTUOhp6zVe0fECdv7hl3LO4MFFtKJevkRV8jtKEy8F4LJn34pTCaXxtF8ZNHOLVlNNTbozMybXHHBR8P_CscWY9VBi'); background-size: cover;"></div>
+                                                Nov. United
+                                            </td>
+<td class="py-2 text-right font-bold">11</td>
+</tr>
+<tr class="text-slate-400 border-b border-border-dark/30">
+<td class="py-2">3</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Oscar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBuS2rf5vd1AcTmtd2ZLHTjdYH4YvujYkLJ-1_yFFJr1t8FmLgXlXO-E4RwXMIIny_tj_Z4iSHbk05gloORy4GU6cHm-1-IEPiedz5956b1JJHmRjWMktvla0fByFcKnsQH-7CDdQAeV1GJYrgmz77dnhrIHW9vPa_k-WRuQJApGZ64UJ6Vi5jz8mGk6E97JIPMCB9Liza73Bsq5qgg7wdBJ89cdYhYElZXOhGnSOrLQd_PuxLHVNCxqA9AYNN_bsF3qI9hcPmeNqf'); background-size: cover;"></div>
+                                                Oscar Club
+                                            </td>
+<td class="py-2 text-right font-bold">8</td>
+</tr>
+<tr class="text-slate-500">
+<td class="py-2">4</td>
+<td class="py-2 flex items-center gap-2">
+<div class="size-5 rounded-full bg-slate-800" data-alt="Team Crest Papa" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAB887XyTotzAKlxiAkez6XL5rTjkYDyZzsocdhdZ-34iQ-2dvJMRWwHxN94B0sZa68_A8W0Rl7npJGKquaWSF7l1f3PkcRXyrLJ8P83e5eDJURdMDZ0DBm57SxOAPzZb08Vdz0FXdjfiFN-y36eGOw2ad33EkyX_vtvNLA68DVg2E6JldhmwTpA-Fj57KSBG9zEO17sGb_7glUectiENTBW8RomQqZwD3wFuQycLzVCtS4MX-ZfVfKkCIYR7EIzfUJJo3T_T3y0JfB'); background-size: cover;"></div>
+                                                Papa FC
+                                            </td>
+<td class="py-2 text-right font-bold">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="w-full mt-4 py-2 text-xs font-bold text-primary/60 hover:text-primary bg-primary/5 hover:bg-primary/10 rounded-lg transition-all flex items-center justify-center gap-1">
+                                Full Standing
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-border-dark/30 flex justify-center">
+<button class="text-primary font-bold text-sm flex items-center gap-2 hover:underline">
+                            View Groups E-H
+                            <span class="material-symbols-outlined" data-icon="arrow_downward">arrow_downward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Previous Season (Collapsed State) -->
+<div class="bg-surface-dark/30 border border-border-dark rounded-2xl overflow-hidden opacity-60 hover:opacity-100 transition-opacity">
+<div class="p-6 flex items-center justify-between cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-border-dark flex items-center justify-center text-primary/60">
+<span class="material-symbols-outlined text-3xl" data-icon="history">history</span>
+</div>
+<div>
+<h3 class="text-xl font-bold">Season 2022/23</h3>
+<p class="text-sm text-primary/40">Concluded • Winner: Alpha FC</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary/60 group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Old Season (Collapsed State) -->
+<div class="bg-surface-dark/30 border border-border-dark rounded-2xl overflow-hidden opacity-40 hover:opacity-100 transition-opacity">
+<div class="p-6 flex items-center justify-between cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-border-dark flex items-center justify-center text-primary/60">
+<span class="material-symbols-outlined text-3xl" data-icon="history">history</span>
+</div>
+<div>
+<h3 class="text-xl font-bold">Season 2021/22</h3>
+<p class="text-sm text-primary/40">Concluded • Winner: Delta City</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary/60 group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Stats Grid / Summary Section -->
+<section class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-dark/40 p-6 rounded-2xl border border-border-dark">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="groups">groups</span>
+<h4 class="font-bold">Total Teams</h4>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-black">32</span>
+<span class="text-primary text-sm font-bold mb-1">+4 from 2022</span>
+</div>
+<div class="mt-4 w-full bg-border-dark h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+<p class="mt-3 text-xs text-primary/40 font-medium">Capacity utilized at 85% of league limits.</p>
+</div>
+<div class="bg-surface-dark/40 p-6 rounded-2xl border border-border-dark">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="stadium">stadium</span>
+<h4 class="font-bold">Venues</h4>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-black">12</span>
+<span class="text-primary text-sm font-bold mb-1">Standard FIFA</span>
+</div>
+<div class="mt-4 flex gap-1">
+<div class="h-2 w-full bg-primary rounded-full"></div>
+<div class="h-2 w-full bg-primary rounded-full"></div>
+<div class="h-2 w-full bg-primary rounded-full"></div>
+<div class="h-2 w-full bg-primary/20 rounded-full"></div>
+</div>
+<p class="mt-3 text-xs text-primary/40 font-medium">9 of 12 venues passed current season inspection.</p>
+</div>
+<div class="bg-surface-dark/40 p-6 rounded-2xl border border-border-dark">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="rewarded_ads">rewarded_ads</span>
+<h4 class="font-bold">Prize Pool</h4>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-black">$2.5M</span>
+<span class="text-primary text-sm font-bold mb-1">Total Fund</span>
+</div>
+<div class="mt-4 flex justify-between items-center text-xs font-bold">
+<span class="text-white">Winner Gets</span>
+<span class="text-primary">$1.2M</span>
+</div>
+<div class="mt-2 w-full bg-primary/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[48%]"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="mt-20 border-t border-border-dark py-12 bg-background-dark">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-primary p-1.5 rounded-lg text-background-dark">
+<span class="material-symbols-outlined block text-xl" data-icon="sports_soccer">sports_soccer</span>
+</div>
+<h2 class="text-lg font-extrabold tracking-tight">ALBORZ</h2>
+</div>
+<p class="text-sm text-primary/60 leading-relaxed mb-6">
+                        The ultimate digital management system for professional football leagues, empowering clubs and fans worldwide.
+                    </p>
+<div class="flex gap-4">
+<a class="size-8 rounded-full border border-border-dark flex items-center justify-center text-primary/60 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="public">public</span>
+</a>
+<a class="size-8 rounded-full border border-border-dark flex items-center justify-center text-primary/60 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold mb-6">Quick Links</h4>
+<ul class="space-y-4 text-sm text-primary/60 font-medium">
+<li><a class="hover:text-primary transition-colors" href="#">Season Calendar</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Referee Board</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Transfer Center</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Live Scoreboard</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">Governance</h4>
+<ul class="space-y-4 text-sm text-primary/60 font-medium">
+<li><a class="hover:text-primary transition-colors" href="#">Disciplinary Committee</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Code of Conduct</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">FA Regulations</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Integrity Unit</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">Newsletter</h4>
+<p class="text-xs text-primary/60 mb-4 leading-relaxed">Subscribe for official league announcements and key match updates.</p>
+<div class="flex gap-2">
+<input class="bg-surface-dark border-none rounded-lg text-xs w-full focus:ring-1 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-background-dark p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-border-dark flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-primary/40 font-medium">© 2024 Alborz Football League Management. All rights reserved.</p>
+<div class="flex gap-6 text-xs text-primary/40 font-medium">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Cookie Settings</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

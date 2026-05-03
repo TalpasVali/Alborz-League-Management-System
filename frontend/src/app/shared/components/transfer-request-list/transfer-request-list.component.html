@@ -1,0 +1,85 @@
+<div
+    class="bg-white dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-primary/10 overflow-hidden shadow-sm">
+    <div
+        class="p-6 border-b border-slate-100 dark:border-primary/5 flex items-center justify-between bg-slate-50 dark:bg-slate-900/80">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">sync_alt</span>
+            <h3 class="font-bold text-sm tracking-widest uppercase text-slate-600 dark:text-slate-300">Pending Requests
+            </h3>
+        </div>
+        @if (requests.length > 0) {
+        <span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black rounded-full">
+            {{ requests.length }} PENDING
+        </span>
+        }
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+            <thead class="text-[10px] uppercase font-black text-slate-500 bg-slate-50/50 dark:bg-slate-900/40">
+                <tr>
+                    <th class="px-6 py-4">Player</th>
+                    <th class="px-6 py-4">From Team</th>
+                    <th class="px-6 py-4 text-center"><span
+                            class="material-symbols-outlined text-xs">arrow_forward</span></th>
+                    <th class="px-6 py-4">To Team</th>
+                    <th class="px-6 py-4">Date</th>
+                    <th class="px-6 py-4 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-primary/5">
+                @if (isLoading) {
+                <tr>
+                    <td colspan="6" class="px-6 py-12 text-center text-slate-400 font-medium italic">Loading requests...
+                    </td>
+                </tr>
+                } @else if (requests.length === 0) {
+                <tr>
+                    <td colspan="6" class="px-6 py-12 text-center text-slate-400">
+                        <span class="material-symbols-outlined text-4xl mb-2 block opacity-20">hourglass_empty</span>
+                        No pending transfer requests.
+                    </td>
+                </tr>
+                } @else {
+                @for (req of requests; track req.id) {
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-primary/5 transition-colors group">
+                    <td class="px-6 py-4">
+                        <div class="font-black text-slate-700 dark:text-slate-200">{{ req.player?.firstName }} {{
+                            req.player?.lastName }}</div>
+                        <div class="text-[10px] text-slate-400 font-medium">#{{ req.player?.registrationNumber }}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span
+                            class="px-2 py-1 bg-red-50 dark:bg-red-500/10 text-red-500 rounded text-[10px] font-black uppercase">
+                            {{ req.fromTeam?.name }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="material-symbols-outlined text-slate-300 text-sm">trending_flat</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span
+                            class="px-2 py-1 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-500 rounded text-[10px] font-black uppercase">
+                            {{ req.toTeam?.name }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-slate-400 font-medium">{{ req.requestedDate | date:'shortDate' }}</td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex gap-2 justify-end">
+                            <button (click)="onApprove(req.id)"
+                                class="px-4 py-1.5 bg-emerald-500 text-white rounded-lg text-[10px] font-black tracking-widest hover:shadow-[0_0_15px_rgba(16,185,129,0.4)] transition-all uppercase">
+                                Approve
+                            </button>
+                            <button (click)="onReject(req.id)"
+                                class="px-4 py-1.5 bg-red-500 text-white rounded-lg text-[10px] font-black tracking-widest hover:shadow-[0_0_15px_rgba(239,68,68,0.4)] transition-all uppercase">
+                                Reject
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0df259",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .glow-border:focus-within {
+            box-shadow: 0 0 0 2px rgba(13, 242, 89, 0.2);
+        }
+        .bg-glass {
+            background: rgba(16, 34, 22, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center p-6 antialiased">
+<!-- Modal Container -->
+<div class="max-w-3xl w-full bg-slate-900/50 dark:bg-background-dark border border-primary/20 rounded-xl overflow-hidden shadow-2xl relative">
+<!-- Top Navigation / Decorative Bar -->
+<header class="flex items-center justify-between border-b border-primary/10 px-8 py-4 bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<div>
+<h2 class="text-xl font-bold tracking-tight text-slate-100 uppercase">Disciplinary Decision</h2>
+<p class="text-xs text-primary/70 font-medium uppercase tracking-widest">Alborz League | Official Sanction Panel</p>
+</div>
+</div>
+<button class="text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<div class="p-8 space-y-8">
+<!-- Player Info Section -->
+<div class="flex flex-col md:flex-row md:items-center gap-6 p-6 rounded-xl bg-primary/5 border border-primary/10">
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/50 to-transparent rounded-full blur opacity-25"></div>
+<div class="relative bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24 border-2 border-primary/20" data-alt="Professional football player portrait in jersey" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCXTLDk0rGdXMAhMPOqXcpJIBBtp5fT3u1SMNqZWFz4vjAN7yQpK556z399PmwgpAoLCZTVG0f8MubfNNWN9Jfp_tXfKZqEC5Lz--xncErVI-VfhZVOsUI1rmz9fsMw5U3IDd1iFc7mFvuzqP6HsneCY-29sWfaB0ggMgXCU2_zzv_XXh4IPRpJTvH_CLNmlhMC8dNk7TNg_ws_-ipDbUOIDb7SGAg5f3il0n5WGRwoKQxUN6msz64u_MK3KmxaLdz6LBBWtSCGbHZ8");'>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h3 class="text-2xl font-bold text-slate-100">Amir Hossein</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-background-dark uppercase">Active Case</span>
+</div>
+<p class="text-slate-400 text-sm mt-1">ID: #AL-9923 • Persepolis FC • Forward</p>
+<div class="flex items-center gap-3 mt-4">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-semibold">
+<span class="material-symbols-outlined text-sm">warning</span>
+                            VIOLENT CONDUCT
+                        </div>
+<div class="text-slate-500 text-xs italic">Incident date: Oct 24, 2023</div>
+</div>
+</div>
+</div>
+<!-- Sanction Controls -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Suspension Duration -->
+<div class="space-y-3">
+<label class="flex items-center gap-2 text-sm font-semibold text-slate-300 uppercase tracking-wider">
+<span class="material-symbols-outlined text-primary text-sm">timer</span>
+                        Suspension Duration
+                    </label>
+<div class="relative">
+<select class="w-full h-14 bg-background-dark border border-primary/20 rounded-lg px-4 text-slate-100 appearance-none focus:ring-1 focus:ring-primary focus:border-primary transition-all">
+<option value="0">No Match Suspension</option>
+<option value="1">1 Match</option>
+<option value="2">2 Matches</option>
+<option selected="" value="3">3 Matches</option>
+<option value="5">5 Matches</option>
+<option value="10">Season Ban</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">unfold_more</span>
+</div>
+</div>
+<!-- Points Deduction Toggle -->
+<div class="space-y-3">
+<label class="flex items-center gap-2 text-sm font-semibold text-slate-300 uppercase tracking-wider">
+<span class="material-symbols-outlined text-primary text-sm">format_list_numbered</span>
+                        Team Points Deduction
+                    </label>
+<div class="flex items-center justify-between h-14 bg-background-dark border border-primary/20 rounded-lg px-4">
+<span class="text-sm text-slate-400">Deduct 3 points from Team?</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Notes Section -->
+<div class="space-y-3">
+<label class="flex items-center gap-2 text-sm font-semibold text-slate-300 uppercase tracking-wider">
+<span class="material-symbols-outlined text-primary text-sm">edit_note</span>
+                    Official Case Notes
+                </label>
+<div class="glow-border transition-all duration-300">
+<textarea class="w-full bg-background-dark border border-primary/20 rounded-lg p-4 text-slate-100 placeholder:text-slate-600 focus:ring-1 focus:ring-primary focus:border-primary min-h-[120px]" placeholder="Detail the justification for this sanction according to league regulations..."></textarea>
+</div>
+<p class="text-[10px] text-slate-500 italic">This note will be visible to the team management and league officials.</p>
+</div>
+<!-- Footer Actions -->
+<div class="flex flex-col-reverse md:flex-row items-center justify-between gap-4 pt-4 border-t border-primary/10">
+<button class="w-full md:w-auto px-8 py-3.5 rounded-lg border border-red-500/50 text-red-500 font-bold text-sm hover:bg-red-500/10 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">cancel</span>
+                    CANCEL SANCTION
+                </button>
+<div class="flex flex-col md:flex-row w-full md:w-auto gap-4">
+<button class="w-full md:w-auto px-10 py-3.5 rounded-lg bg-primary text-background-dark font-black text-sm hover:brightness-110 shadow-[0_0_20px_rgba(13,242,89,0.3)] transition-all flex items-center justify-center gap-2 uppercase tracking-tight">
+<span class="material-symbols-outlined text-base">check_circle</span>
+                        Confirm Sanction
+                    </button>
+</div>
+</div>
+</div>
+<!-- Decorative Bottom Element -->
+<div class="h-1 w-full bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+</div>
+</body></html>

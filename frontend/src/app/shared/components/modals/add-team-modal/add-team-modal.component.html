@@ -1,0 +1,81 @@
+<div class="p-6">
+  <div class="mb-6">
+    <h2 class="text-xl font-black text-slate-800 dark:text-white uppercase tracking-tight">Add Team</h2>
+    <p class="text-slate-500 font-bold text-sm tracking-wide mt-1">Register a new team in the competition.</p>
+  </div>
+
+  <form [formGroup]="teamForm" (ngSubmit)="onSubmit()" class="space-y-4">
+
+    <!-- Logo upload -->
+    <div class="space-y-1.5">
+      <label class="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]">image</span> Logo (Optional)
+      </label>
+      <label class="flex items-center gap-4 px-4 py-3 bg-primary/5 border border-primary/20 rounded-xl cursor-pointer hover:border-primary transition-all">
+        <div class="size-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center overflow-hidden shrink-0">
+          @if (previewUrl()) {
+            <img [src]="previewUrl()" class="w-full h-full object-cover" />
+          } @else {
+            <span class="material-symbols-outlined text-slate-500 text-xl">sports_soccer</span>
+          }
+        </div>
+        <div>
+          <p class="text-sm font-bold text-slate-300">{{ selectedFile()?.name ?? 'Click to upload logo' }}</p>
+          <p class="text-[10px] text-slate-500 mt-0.5">PNG, JPG up to 2MB</p>
+        </div>
+        <input type="file" accept="image/*" class="hidden" (change)="onFileChange($event)" />
+      </label>
+    </div>
+
+    <!-- Name -->
+    <div class="space-y-1.5">
+      <label class="text-[10px] font-black uppercase tracking-widest text-slate-500">Team Name</label>
+      <input type="text" formControlName="name" placeholder="Ex: FC Alborz"
+        class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-border-dark rounded-xl font-bold text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
+      @if (teamForm.get('name')?.touched && teamForm.get('name')?.invalid) {
+        <span class="text-[10px] text-red-500 font-bold">Team name is required.</span>
+      }
+    </div>
+
+    <!-- Series -->
+    <div class="space-y-1.5">
+      <label class="text-[10px] font-black uppercase tracking-widest text-slate-500">Series</label>
+      <select formControlName="seriesId"
+        class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-border-dark rounded-xl font-bold text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all appearance-none cursor-pointer">
+        <option [ngValue]="null" disabled>Select series...</option>
+        <option *ngFor="let s of series" [ngValue]="s.id">{{ s.name }}</option>
+      </select>
+      @if (teamForm.get('seriesId')?.touched && teamForm.get('seriesId')?.invalid) {
+        <span class="text-[10px] text-red-500 font-bold">Series is required.</span>
+      }
+    </div>
+
+    <!-- Equipment color -->
+    <div class="space-y-1.5">
+      <label class="text-[10px] font-black uppercase tracking-widest text-slate-500">Equipment Color</label>
+      <div class="flex items-center gap-3 px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-border-dark rounded-xl focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+        <input type="color" formControlName="equipmentColor"
+          class="w-7 h-7 rounded cursor-pointer border-none bg-transparent p-0" />
+        <span class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+          {{ teamForm.get('equipmentColor')?.value || 'Pick color' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="flex gap-4 pt-6">
+      <button type="button" (click)="onCancel()"
+        class="flex-1 px-4 py-3.5 rounded-xl border border-slate-200 dark:border-border-dark font-black text-[11px] uppercase tracking-widest text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+        Cancel
+      </button>
+      <button type="submit" [disabled]="isSubmitting"
+        class="flex-[2] px-4 py-3.5 bg-primary text-slate-900 font-black text-[11px] uppercase tracking-widest rounded-xl hover:brightness-105 active:scale-[0.98] transition-all shadow-xl shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+        @if (isSubmitting) {
+          <span class="material-symbols-outlined animate-spin text-[16px]">refresh</span>
+          <span>Saving...</span>
+        } @else {
+          <span>Add Team</span>
+        }
+      </button>
+    </div>
+  </form>
+</div>

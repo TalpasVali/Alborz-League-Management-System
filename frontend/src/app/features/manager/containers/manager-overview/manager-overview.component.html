@@ -1,0 +1,176 @@
+<div class="max-w-7xl mx-auto space-y-10">
+    <!-- Welcome Header -->
+    <header class="flex justify-between items-end border-l-4 border-primary pl-6">
+        <div>
+            <h1 class="text-4xl lg:text-5xl font-black text-slate-100 uppercase tracking-tighter leading-none mb-2">
+                Manager <span class="text-primary">Command</span>
+            </h1>
+            <p class="text-slate-400 font-medium">Strategic overview of your team's performance and operations.</p>
+        </div>
+        <div class="hidden md:block text-right">
+            <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Status</p>
+            <div class="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+                <div class="size-1.5 bg-primary rounded-full animate-pulse"></div>
+                <span class="text-[10px] font-black text-primary uppercase tracking-widest">Season Active</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Top Stats Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-panel p-8 rounded-3xl relative overflow-hidden group">
+            <span
+                class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl text-primary/5 group-hover:text-primary/10 transition-colors">groups</span>
+            <h3 class="text-xs font-black uppercase tracking-widest text-slate-500 mb-6">Squad Depth</h3>
+            <div class="flex items-end gap-3">
+                <span class="text-5xl font-black text-white leading-none">{{ stats().totalPlayers }}</span>
+                <div class="flex flex-col mb-1 text-[10px] font-black uppercase tracking-tighter">
+                    <span class="text-primary">{{ stats().activePlayers }} Active</span>
+                    <span class="text-red-500">{{ stats().suspendedPlayers }} Suspended</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel p-8 rounded-3xl relative overflow-hidden group">
+            <span
+                class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl text-primary/5 group-hover:text-primary/10 transition-colors">event_upcoming</span>
+            <h3 class="text-xs font-black uppercase tracking-widest text-slate-500 mb-6">Upcoming Fixtures</h3>
+            <div class="flex items-end gap-3">
+                <span class="text-5xl font-black text-white leading-none">
+                    {{ upcomingMatchesCount() }}
+                </span>
+                <div class="flex flex-col mb-1 text-[10px] font-black uppercase tracking-tighter text-slate-500">
+                    <span>Matches</span>
+                    <span>Remaining</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Registration Card -->
+        <div class="bg-primary p-8 rounded-3xl flex flex-col justify-between hover:scale-[1.01] transition-transform cursor-pointer"
+            routerLink="/manager/squad">
+            <div>
+                <h3 class="text-xs font-black uppercase tracking-widest text-background-dark/60 mb-2">Operations</h3>
+                <p class="text-background-dark font-black text-2xl uppercase italic tracking-tighter">Register New
+                    Player</p>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+                <span class="text-[10px] font-black text-background-dark/80 uppercase tracking-widest">Squad Limit: {{
+                    stats().totalPlayers }}/25</span>
+                <span class="material-symbols-outlined text-background-dark font-black">arrow_forward</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Next Match Focus -->
+        <div class="lg:col-span-12 xl:col-span-7 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-xl">stadium</span>
+                <h2 class="text-white font-black text-lg uppercase tracking-tight">Next Immediate Fixture</h2>
+            </div>
+
+            @if (nextMatch()) {
+            <div class="glass-panel rounded-[2rem] p-8 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none">
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-between gap-10 relative z-10">
+                    <!-- Home Team -->
+                    <div class="flex flex-col items-center md:items-end text-center md:text-right flex-1 gap-4">
+                        <div
+                            class="size-20 rounded-2xl bg-surface border border-primary/20 overflow-hidden">
+                            <app-avatar [imageUrl]="nextMatch()?.homeTeam?.logoUrl" [name]="nextMatch()?.homeTeam?.name || ''" fontSize="1.5rem" objectFit="contain" />
+                        </div>
+                        <h4 class="text-xl font-black text-white uppercase">{{ nextMatch()?.homeTeam?.name }}</h4>
+                    </div>
+
+                    <!-- VS Divider -->
+                    <div class="flex flex-col items-center">
+                        <span
+                            class="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-2">VERSUS</span>
+                        <div class="px-6 py-2 bg-background-dark border border-primary/30 rounded-xl">
+                            <span class="text-primary font-black text-2xl italic tracking-widest">VS</span>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400 mt-4">{{ nextMatch()?.matchDate | date:'EEEE, MMM
+                            dd' }}</span>
+                        <span class="text-2xl font-black text-white tracking-tighter mt-1">{{ nextMatch()?.matchDate |
+                            date:'HH:mm' }}</span>
+                    </div>
+
+                    <!-- Away Team -->
+                    <div class="flex flex-col items-center md:items-start text-center md:text-left flex-1 gap-4">
+                        <div
+                            class="size-20 rounded-2xl bg-surface border border-primary/20 overflow-hidden">
+                            <app-avatar [imageUrl]="nextMatch()?.awayTeam?.logoUrl" [name]="nextMatch()?.awayTeam?.name || ''" fontSize="1.5rem" objectFit="contain" />
+                        </div>
+                        <h4 class="text-xl font-black text-white uppercase">{{ nextMatch()?.awayTeam?.name }}</h4>
+                    </div>
+                </div>
+
+                <div
+                    class="mt-10 pt-8 border-t border-primary/10 flex flex-wrap gap-6 items-center justify-center md:justify-between text-[10px] font-black uppercase tracking-widest">
+                    <div class="flex items-center gap-2 text-slate-400">
+                        <span class="material-symbols-outlined text-sm">location_on</span>
+                        <span>Arena: <span class="text-white font-bold ml-1">{{ nextMatch()?.field?.name || 'TBA'
+                                }}</span></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-slate-400">
+                        <span class="material-symbols-outlined text-sm">format_list_numbered</span>
+                        <span>Competition: <span class="text-primary font-bold ml-1">Season 2025</span></span>
+                    </div>
+                    <button routerLink="/manager/fixtures" class="text-primary hover:underline">Full Schedule</button>
+                </div>
+            </div>
+            } @else {
+            <div class="glass-panel rounded-3xl p-12 text-center text-slate-500 italic font-medium">
+                No upcoming matches scheduled.
+            </div>
+            }
+        </div>
+
+        <!-- Recent Form & Activity -->
+        <div class="lg:col-span-12 xl:col-span-5 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-xl">history</span>
+                <h2 class="text-white font-black text-lg uppercase tracking-tight">Recent Performance</h2>
+            </div>
+
+            <div class="glass-panel rounded-[2rem] p-6 space-y-4">
+                @for (match of recentResults(); track match.id) {
+                <div
+                    class="flex items-center justify-between p-4 bg-surface-accent/20 rounded-2xl border border-primary/5 hover:bg-surface-accent/40 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <span class="text-[10px] font-black text-slate-500 uppercase">Match RD {{ match.round }}</span>
+                        <div class="font-bold text-sm tracking-tight">
+                            {{ match.homeTeam.name }} <span class="text-primary px-1">vs</span> {{ match.awayTeam.name
+                            }}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        @if (match.status === 'VALIDATED') {
+                        <div
+                            class="px-3 py-1 bg-surface-accent rounded-lg border border-primary/20 text-xs font-black text-primary italic">
+                            {{ match.homeTeamScore }} - {{ match.awayTeamScore }}
+                        </div>
+                        }
+                        <span [class]="'px-2 py-0.5 rounded text-[8px] font-black uppercase ' + getResultClass(match)">
+                            {{ match.status }}
+                        </span>
+                    </div>
+                </div>
+                } @empty {
+                <div class="py-12 text-center text-slate-600 font-bold uppercase tracking-widest text-[10px]">
+                    No activity recorded yet
+                </div>
+                }
+
+                <button routerLink="/manager/fixtures"
+                    class="w-full py-3 mt-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors">
+                    View Complete Match History
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

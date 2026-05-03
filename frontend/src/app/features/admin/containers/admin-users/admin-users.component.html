@@ -1,0 +1,107 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+        Users Management
+      </h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Manage system access and assign roles to platform accounts.
+      </p>
+    </div>
+    <button
+      (click)="openCreateModal()"
+      class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl font-bold hover:bg-primary/90 transition-colors"
+    >
+      <span class="material-symbols-outlined text-sm">person_add</span>
+      Add User
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <div class="grid gap-4">
+      @for (i of [1, 2, 3]; track i) {
+        <div class="h-16 bg-slate-100 dark:bg-slate-800/50 rounded-xl animate-pulse"></div>
+      }
+    </div>
+  } @else {
+    <!-- Users Table -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+              <th class="px-6 py-4 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</th>
+              <th class="px-6 py-4 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Role</th>
+              <th class="px-6 py-4 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Joined Date</th>
+              <th class="px-6 py-4 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Managed Team</th>
+              <th class="px-6 py-4 text-right text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            @if (users().length === 0) {
+              <tr>
+                <td colspan="5" class="px-6 py-12 text-center">
+                  <div class="inline-flex items-center justify-center size-12 rounded-full bg-slate-100 dark:bg-slate-800 mb-4">
+                    <span class="material-symbols-outlined text-slate-400">group_off</span>
+                  </div>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">No users found</h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">Get started by creating a new user.</p>
+                </td>
+              </tr>
+            } @else {
+              @for (user of users(); track user.id) {
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/25 transition-colors group">
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="size-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 font-bold text-xs uppercase">
+                        {{ user.email[0] }}
+                      </div>
+                      <span class="font-medium text-slate-900 dark:text-white">{{ user.email }}</span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="inline-flex px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase {{ getRoleBadgeClass(user.role) }}">
+                      {{ user.role }}
+                    </span>
+                  </td>
+                  <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">
+                    {{ user.createdAt | date:'mediumDate' }}
+                  </td>
+                  <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">
+                    @if (user.managedTeam) {
+                      <span class="font-medium text-slate-700 dark:text-slate-300">{{ user.managedTeam.name }}</span>
+                    } @else {
+                      <span class="text-slate-400 dark:text-slate-600">-</span>
+                    }
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button
+                        (click)="openEditModal(user)"
+                        class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors"
+                        title="Edit User"
+                      >
+                        <span class="material-symbols-outlined text-[20px]">edit</span>
+                      </button>
+                      <button
+                        (click)="deleteUser(user.id)"
+                        class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors"
+                        title="Delete User"
+                      >
+                        <span class="material-symbols-outlined text-[20px]">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>
+
+

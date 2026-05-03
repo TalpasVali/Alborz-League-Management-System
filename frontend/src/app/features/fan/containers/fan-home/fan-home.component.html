@@ -1,0 +1,278 @@
+<div class="max-w-7xl mx-auto px-6 py-10 space-y-14">
+
+    <!-- LATEST NEWS Section -->
+    <section>
+        <div class="flex items-center gap-3 mb-6">
+            <span class="material-symbols-outlined text-primary text-2xl">campaign</span>
+            <h2 class="text-white font-black text-xl uppercase tracking-wider">Latest News</h2>
+        </div>
+
+        @if (vm().newsLoading) {
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            @for (i of [1,2,3]; track i) {
+            <div class="bg-slate-900 rounded-3xl h-64 animate-pulse"></div>
+            }
+        </div>
+        } @else if (vm().news && vm().news.length > 0) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @for (article of vm().news; track article.id) {
+            <a [routerLink]="['../news', article.id]"
+                class="group flex flex-col bg-slate-900/40 backdrop-blur-sm border border-white/5 rounded-[2rem] overflow-hidden hover:border-primary/40 hover:bg-slate-900/60 transition-all duration-500 cursor-pointer shadow-xl hover:shadow-primary/5">
+                @if (article.imageUrl) {
+                <div class="w-full h-56 bg-slate-800 relative overflow-hidden">
+                    <img [src]="article.imageUrl" [alt]="article.title"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute top-4 left-4">
+                        <span
+                            class="px-3 py-1 bg-primary text-slate-950 text-[9px] font-black uppercase tracking-tighter rounded-full shadow-lg shadow-primary/20">
+                            Breaking
+                        </span>
+                    </div>
+                </div>
+                }
+                <div class="p-8 flex-1 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-primary text-[10px] font-black uppercase tracking-[0.2em] opacity-80">Official
+                            Bulletin</span>
+                        <span class="text-slate-500 text-[10px] font-bold tracking-wider">{{ article.publishedAt |
+                            date:'mediumDate' }}</span>
+                    </div>
+                    <h3
+                        class="text-white font-black text-xl mb-3 leading-tight group-hover:text-primary transition-colors line-clamp-2">
+                        {{ article.title }}
+                    </h3>
+                    <p
+                        class="text-slate-400 text-sm font-medium line-clamp-3 mb-6 flex-1 leading-relaxed italic opacity-80 group-hover:opacity-100 transition-opacity">
+                        {{ article.excerpt || article.content }}
+                    </p>
+
+                    <div
+                        class="flex items-center gap-3 text-primary text-xs font-black mt-auto pt-4 border-t border-white/5 uppercase tracking-widest">
+                        <span>Full Article</span>
+                        <div
+                            class="size-6 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary group-hover:text-slate-950 transition-all duration-300">
+                            <span
+                                class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            }
+        </div>
+        } @else {
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center">
+            <p class="text-slate-500 font-bold text-sm">No official announcements currently available.</p>
+        </div>
+        }
+    </section>
+
+    <!-- LIVE NOW section -->
+    @if (vm().hasLiveMatches) {
+    <section>
+        <div class="flex items-center gap-3 mb-6">
+            <div class="size-2.5 bg-red-500 rounded-full animate-pulse"></div>
+            <h2 class="text-white font-black text-xl uppercase tracking-wider">Live Now</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            @for (match of vm().liveMatches; track match.id) {
+            <div class="bg-slate-900 border border-primary/20 rounded-3xl p-6 hover:border-primary/50 transition-all">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-[10px] font-black uppercase text-slate-500 tracking-widest">{{ match.series?.name
+                        ?? 'League' }}</span>
+                    <span
+                        class="bg-red-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">LIVE</span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                    <div class="text-center flex-1">
+                        <div class="size-12 bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-2">
+                            <span class="text-primary font-black text-xs">{{ getTeamInitials(match.homeTeam.name ||
+                                '?') }}</span>
+                        </div>
+                        <p class="text-white font-black text-sm leading-tight">{{ match.homeTeam.name || 'TBD' }}</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-primary font-black text-3xl tracking-tight">
+                            {{ match.homeTeamScore ?? 0 }} : {{ match.awayTeamScore ?? 0 }}
+                        </p>
+                    </div>
+                    <div class="text-center flex-1">
+                        <div class="size-12 bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-2">
+                            <span class="text-primary font-black text-xs">{{ getTeamInitials(match.awayTeam.name ||
+                                '?') }}</span>
+                        </div>
+                        <p class="text-white font-black text-sm leading-tight">{{ match.awayTeam.name || 'TBD' }}</p>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+    }
+
+    <!-- Main grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Left: Upcoming Fixtures + Recent Results -->
+        <div class="lg:col-span-2 space-y-10">
+
+            <!-- Upcoming Fixtures -->
+            <section>
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-white font-black text-xl">Upcoming Fixtures</h2>
+                    <a routerLink="../matches"
+                        class="text-primary text-xs font-black uppercase tracking-wider hover:underline">View All</a>
+                </div>
+                @if (vm().isLoading) {
+                <div class="space-y-3">
+                    @for (i of [1,2,3]; track i) {
+                    <div class="bg-slate-900 rounded-2xl h-20 animate-pulse"></div>
+                    }
+                </div>
+                } @else if (vm().upcomingMatches.length === 0) {
+                <div class="text-center py-12 text-slate-600">
+                    <span class="material-symbols-outlined text-4xl block mb-2">calendar_today</span>
+                    <p class="font-bold text-sm">No upcoming fixtures scheduled</p>
+                </div>
+                } @else {
+                <div class="space-y-3">
+                    @for (match of vm().upcomingMatches; track match.id) {
+                    <div
+                        class="bg-slate-900 border border-slate-800 rounded-2xl px-5 py-4 flex items-center justify-between hover:border-primary/20 transition-all">
+                        <div class="flex items-center gap-4 flex-1">
+                            <div class="size-9 bg-slate-800 rounded-xl flex items-center justify-center shrink-0">
+                                <span class="text-primary font-black text-[10px]">{{
+                                    getTeamInitials(match.homeTeam.name || '?') }}</span>
+                            </div>
+                            <div>
+                                <p class="text-white font-black text-sm">{{ match.homeTeam.name || 'TBD' }}</p>
+                                <p class="text-slate-500 text-[10px] font-bold uppercase tracking-wider">Home</p>
+                            </div>
+                        </div>
+                        <div class="text-center px-4">
+                            <p class="text-primary font-black text-sm">VS</p>
+                            <p class="text-slate-500 text-[10px] font-bold">{{ match.matchDate ?
+                                formatDate(match.matchDate) : 'TBD' }}</p>
+                        </div>
+                        <div class="flex items-center gap-4 flex-1 justify-end">
+                            <div class="text-right">
+                                <p class="text-white font-black text-sm">{{ match.awayTeam.name || 'TBD' }}</p>
+                                <p class="text-slate-500 text-[10px] font-bold uppercase tracking-wider">Away</p>
+                            </div>
+                            <div class="size-9 bg-slate-800 rounded-xl flex items-center justify-center shrink-0">
+                                <span class="text-primary font-black text-[10px]">{{
+                                    getTeamInitials(match.awayTeam.name || '?') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+            </section>
+
+            <!-- Recent Results -->
+            <section>
+                <h2 class="text-white font-black text-xl mb-6">Recent Results</h2>
+                @if (vm().recentMatches.length === 0 && !vm().isLoading) {
+                <div class="text-center py-12 text-slate-600">
+                    <span class="material-symbols-outlined text-4xl block mb-2">history</span>
+                    <p class="font-bold text-sm">No results yet this season</p>
+                </div>
+                } @else {
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    @for (match of vm().recentMatches; track match.id) {
+                    <div
+                        class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest">Round {{
+                                match.round }}</p>
+                            <span class="text-slate-600 text-[10px] font-black">FT</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-white font-black text-sm flex-1 truncate">{{ match.homeTeam.name || 'TBD' }}
+                            </p>
+                            <p class="text-white font-black text-xl tabular-nums">{{ match.homeTeamScore ?? 0 }}</p>
+                            <p class="text-slate-600 text-xs font-bold">:</p>
+                            <p class="text-white font-black text-xl tabular-nums">{{ match.awayTeamScore ?? 0 }}</p>
+                            <p class="text-white font-black text-sm flex-1 text-right truncate">{{ match.awayTeam.name
+                                || 'TBD' }}</p>
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+            </section>
+        </div>
+
+        <!-- Right: League Table -->
+        <div class="space-y-6">
+            <section class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden">
+                <div class="flex items-center justify-between px-6 py-5 border-b border-slate-800">
+                    <h3 class="text-white font-black uppercase tracking-wider text-sm">League Table</h3>
+                    <a routerLink="../standings"
+                        class="text-primary text-[10px] font-black uppercase tracking-widest hover:underline">Full
+                        Table</a>
+                </div>
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-slate-800">
+                            <th
+                                class="text-[9px] font-black text-slate-600 uppercase tracking-wider text-left px-6 py-3 w-8">
+                                Pos</th>
+                            <th
+                                class="text-[9px] font-black text-slate-600 uppercase tracking-wider text-left px-2 py-3">
+                                Team</th>
+                            <th
+                                class="text-[9px] font-black text-slate-600 uppercase tracking-wider text-center px-2 py-3">
+                                GP</th>
+                            <th
+                                class="text-[9px] font-black text-slate-600 uppercase tracking-wider text-center px-4 py-3">
+                                Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (standing of vm().topStandings; track standing.id; let i = $index) {
+                        <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                            <td class="px-6 py-4 text-center">
+                                <span class="text-primary font-black text-sm">{{ (i + 1).toString().padStart(2, '0')
+                                    }}</span>
+                            </td>
+                            <td class="px-2 py-4">
+                                <p class="text-white font-bold text-sm">{{ standing.team?.name ?? 'Unknown' }}</p>
+                            </td>
+                            <td class="px-2 py-4 text-center">
+                                <span class="text-slate-400 text-sm font-bold">{{ standing.played }}</span>
+                            </td>
+                            <td class="px-4 py-4 text-center">
+                                <span class="text-white font-black text-sm">{{ standing.points }}</span>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+                @if (vm().standings.length === 0 && !vm().isLoading) {
+                <div class="text-center py-8 text-slate-600">
+                    <p class="text-sm font-bold">No standings available yet</p>
+                </div>
+                }
+            </section>
+
+            <!-- Disciplinary shortcut -->
+            <a routerLink="../disciplinary"
+                class="block bg-slate-900 border border-slate-800 rounded-3xl p-5 hover:border-primary/30 transition-all group">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="size-9 bg-primary/10 rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-base">gavel</span>
+                    </div>
+                    <h3 class="text-white font-black text-sm">Disciplinary Log</h3>
+                </div>
+                <p class="text-slate-500 text-xs font-medium">View active suspensions and official decisions.</p>
+                <div class="flex items-center gap-1 mt-3 text-primary text-xs font-black">
+                    <span>View all</span>
+                    <span
+                        class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

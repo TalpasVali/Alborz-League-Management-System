@@ -1,0 +1,145 @@
+<div class="p-8 space-y-6">
+    <div class="grid grid-cols-1 gap-6">
+        <!-- Info Panel -->
+        <div class="flex items-center gap-6 p-6 bg-primary/5 rounded-2xl border border-primary/20">
+            <div
+                class="size-16 rounded-2xl bg-primary/10 flex items-center justify-center overflow-hidden border border-primary/20 shadow-inner">
+                <span class="material-symbols-outlined text-3xl text-primary animate-pulse">event_note</span>
+            </div>
+            <div class="flex-1">
+                <h4 class="text-xs font-black uppercase tracking-widest text-primary mb-1">Schedule Engine</h4>
+                <p class="text-[11px] font-bold text-slate-400 leading-relaxed">
+                    Generates a full Tur + Retur calendar using the Berger table algorithm — 1 round per week,
+                    alternating Saturday / Sunday. Blackout weeks are automatically skipped.
+                </p>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Series Selection -->
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-1">Target Series</label>
+                <div class="relative group">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-lg group-focus-within:text-primary transition-colors">folder_shared</span>
+                    <select [(ngModel)]="data.seriesId" (change)="onSeriesChange()"
+                        class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-12 pr-4 py-3.5 text-sm font-bold text-slate-200 focus:border-primary/50 transition-all outline-none appearance-none">
+                        <option value="null" disabled>Select a series...</option>
+                        @for (s of allSeries(); track s.id) {
+                        <option [value]="s.id">{{ s.displayName }}</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <!-- Scheduling Config Row -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Mode -->
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-1">Schedule Mode</label>
+                    <div class="flex p-1 bg-slate-900 border border-slate-800 rounded-xl">
+                        <button (click)="data.mode = 'SINGLE_FIELD'"
+                            class="flex-1 py-2 text-[10px] font-black uppercase tracking-tighter rounded-lg transition-all"
+                            [ngClass]="data.mode === 'SINGLE_FIELD' ? 'bg-primary text-slate-900' : 'text-slate-500 hover:text-slate-300'">
+                            Single
+                        </button>
+                        <button (click)="data.mode = 'PARALLEL_FIELDS'"
+                            class="flex-1 py-2 text-[10px] font-black uppercase tracking-tighter rounded-lg transition-all"
+                            [ngClass]="data.mode === 'PARALLEL_FIELDS' ? 'bg-primary text-slate-900' : 'text-slate-500 hover:text-slate-300'">
+                            Parallel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Start Hour -->
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-1">Slot 1 (24h)</label>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-lg group-focus-within:text-primary transition-colors">schedule</span>
+                        <input type="number" [(ngModel)]="data.startHour" min="0" max="23"
+                            class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-12 pr-4 py-3.5 text-sm font-bold text-slate-200 focus:border-primary/50 transition-all outline-none">
+                    </div>
+                </div>
+
+                <!-- Alternate Hour -->
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-1">Slot 2 (24h)</label>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary/40 group-focus-within:text-primary transition-colors">swap_vertical_circle</span>
+                        <input type="number" [(ngModel)]="data.alternateStartHour" min="0" max="23"
+                            class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-12 pr-4 py-3.5 text-sm font-bold text-slate-200 focus:border-primary/50 transition-all outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Date -->
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-1">Season Start Date
+                    <span class="text-primary">(Saturday)</span></label>
+                <div class="relative group">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-lg group-focus-within:text-primary transition-colors">calendar_month</span>
+                    <input type="date" [(ngModel)]="data.startDate"
+                        class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-12 pr-4 py-3.5 text-sm font-bold text-slate-200 focus:border-primary/50 transition-all outline-none [color-scheme:dark]">
+                </div>
+            </div>
+
+            <!-- Blackout Dates -->
+            <div class="space-y-2">
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-1">Blackout Dates
+                    <span class="text-slate-600 normal-case font-semibold">(holidays, unavailable weekends)</span></label>
+
+                <!-- Add date row -->
+                <div class="flex gap-2">
+                    <div class="relative group flex-1">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-lg group-focus-within:text-primary transition-colors">block</span>
+                        <input type="date" [(ngModel)]="newBlackoutDate"
+                            class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-12 pr-4 py-3 text-sm font-bold text-slate-200 focus:border-primary/50 transition-all outline-none">
+                    </div>
+                    <button (click)="addBlackoutDate()" [disabled]="!newBlackoutDate"
+                        class="px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 font-black text-[11px] uppercase tracking-widest hover:bg-slate-700 hover:text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-base">add</span>
+                        Add
+                    </button>
+                </div>
+
+                <!-- Blackout date chips -->
+                @if (data.blackoutDates.length > 0) {
+                <div class="flex flex-wrap gap-2 p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+                    @for (date of data.blackoutDates; track date) {
+                    <div
+                        class="flex items-center gap-1.5 px-3 py-1.5 bg-red-500/10 border border-red-500/20 rounded-lg">
+                        <span class="material-symbols-outlined text-sm text-red-400">event_busy</span>
+                        <span class="text-[11px] font-bold text-red-300">{{ date }}</span>
+                        <button (click)="removeBlackoutDate(date)"
+                            class="ml-1 text-red-400/60 hover:text-red-300 transition-colors">
+                            <span class="material-symbols-outlined text-sm">close</span>
+                        </button>
+                    </div>
+                    }
+                </div>
+                }
+            </div>
+
+            <!-- Warning -->
+            <div class="p-4 bg-orange-500/10 border border-orange-500/20 rounded-xl flex gap-3">
+                <span class="material-symbols-outlined text-orange-500">warning</span>
+                <p class="text-[11px] font-semibold text-orange-200/80 leading-snug">
+                    Important: Generating fixtures will <strong>replace all existing matches</strong> for the selected
+                    series. Ensure the team list is finalised before proceeding.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="p-6 bg-slate-900/50 border-t border-slate-800 flex gap-4">
+    <button (click)="onCancel()"
+        class="flex-1 px-6 py-3.5 rounded-2xl border border-slate-800 font-black text-[11px] uppercase tracking-widest text-slate-500 hover:bg-slate-800 hover:text-slate-300 transition-all">
+        Back
+    </button>
+    <button (click)="onConfirm()" [disabled]="!data.seriesId || !data.startDate"
+        class="flex-[2] px-6 py-3.5 rounded-2xl bg-primary text-slate-900 font-black text-[11px] uppercase tracking-widest hover:brightness-105 active:scale-[0.98] transition-all shadow-xl shadow-primary/20 disabled:opacity-50 disabled:grayscale disabled:cursor-not-allowed">
+        Generate Fixtures
+    </button>
+</div>

@@ -1,0 +1,393 @@
+<div class="p-8">
+  <div class="mb-8 flex items-center justify-between">
+    <div>
+      <h2
+        class="text-3xl font-black text-slate-900 dark:text-white tracking-tight"
+      >
+        Competition Control
+      </h2>
+      <p class="text-slate-500 dark:text-primary/60 font-medium">
+        Manage the heat of the league from one dashboard.
+      </p>
+    </div>
+    <button
+      (click)="refreshDashboard()"
+      class="p-2 text-slate-400 hover:text-primary transition-colors"
+      title="Refresh Dashboard"
+    >
+      <span class="material-symbols-outlined">refresh</span>
+    </button>
+  </div>
+
+  <!-- Quick Action Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+    <div
+      (click)="generateMatches()"
+      class="group relative overflow-hidden p-6 rounded-2xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-primary/10 hover:border-primary transition-all cursor-pointer"
+    >
+      <div
+        class="absolute -right-4 -top-4 size-24 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-all blur-xl"
+      ></div>
+      <div class="relative z-10">
+        <div
+          class="size-12 bg-primary/20 text-primary rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"
+        >
+          <span class="material-symbols-outlined">calendar_add_on</span>
+        </div>
+        <h3 class="text-lg font-bold mb-1">Bulk Generate Matches</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+          Schedule upcoming fixtures for an entire series.
+        </p>
+      </div>
+      <div
+        class="mt-6 flex items-center text-primary text-xs font-bold gap-1 group-hover:translate-x-2 transition-transform"
+      >
+        GET STARTED
+        <span class="material-symbols-outlined text-xs">arrow_forward</span>
+      </div>
+    </div>
+
+    <div
+      (click)="recalculateStandings(1)"
+      class="group relative overflow-hidden p-6 rounded-2xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-primary/10 hover:border-primary transition-all cursor-pointer"
+    >
+      <div
+        class="absolute -right-4 -top-4 size-24 bg-blue-500/10 rounded-full group-hover:bg-blue-500/20 transition-all blur-xl"
+      ></div>
+      <div class="relative z-10">
+        <div
+          class="size-12 bg-blue-500/20 text-blue-400 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"
+        >
+          <span class="material-symbols-outlined">query_stats</span>
+        </div>
+        <h3 class="text-lg font-bold mb-1">Update Standings</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+          Recalculate league tables and point deductions.
+        </p>
+      </div>
+      <div
+        class="mt-6 flex items-center text-blue-400 text-xs font-bold gap-1 group-hover:translate-x-2 transition-transform"
+      >
+        RECALCULATE
+        <span class="material-symbols-outlined text-xs">arrow_forward</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leagues & Active Seasons -->
+  <div class="mb-10">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="font-bold text-lg tracking-tight dark:text-white">
+        Leagues & Active Seasons
+      </h3>
+      <span
+        class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black rounded-full uppercase"
+      >
+        {{ vm().leagues.length }} TOTAL LEAGUES
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+      @for (league of vm().leagues; track league.id) {
+        <div
+          class="bg-white dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-primary/10 overflow-hidden shadow-sm flex flex-col"
+        >
+          <div
+            class="p-6 flex items-center justify-between border-b border-slate-200 dark:border-primary/10"
+          >
+            <div>
+              <h4 class="font-black text-xl tracking-tighter uppercase">
+                {{ league.name }}
+              </h4>
+              <p class="text-xs text-slate-500">{{ league.description }}</p>
+            </div>
+            @if (league.seasons && league.seasons.length > 0) {
+              <span
+                class="px-2 py-1 bg-emerald-500/10 text-emerald-500 text-[10px] font-black rounded uppercase"
+              >
+                {{ league.seasons[0].name }} ACTIVE
+              </span>
+            }
+          </div>
+
+          <div class="p-6 flex-1 bg-slate-50/50 dark:bg-slate-900/20">
+            @for (season of league.seasons; track season.id) {
+              <div class="space-y-4 mb-8 last:mb-0">
+                <div
+                  class="flex items-center justify-between p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-primary/5 shadow-sm"
+                >
+                  <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-primary"
+                      >calendar_today</span
+                    >
+                    <div>
+                      <p class="text-sm font-bold">{{ season.name }}</p>
+                      <p class="text-[10px] text-slate-500">
+                        {{ season.series?.length || 0 }} Series | Threshold:
+                        {{ season.yellowCardThresholds?.join(', ') || 'Neconfigurat' }} | Max Squad:
+                        {{ season.maxSquadSize }}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button
+                      (click)="
+                        updateSeasonConfig(
+                          league.id,
+                          season.id,
+                          season.yellowCardThresholds,
+                          season.maxSquadSize
+                        )
+                      "
+                      class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all"
+                      title="Season Config"
+                    >
+                      <span class="material-symbols-outlined text-xl"
+                        >settings</span
+                      >
+                    </button>
+                    <button
+                      (click)="previewTransition(season.id)"
+                      class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all"
+                      title="Preview Transition"
+                    >
+                      <span class="material-symbols-outlined text-xl"
+                        >visibility</span
+                      >
+                    </button>
+                    <button
+                      (click)="transitionSeason(season.id)"
+                      class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all"
+                      title="Transition to Next Season"
+                    >
+                      <span class="material-symbols-outlined text-xl"
+                        >fast_forward</span
+                      >
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Series List for this Season -->
+                <div
+                  class="grid grid-cols-2 gap-3 pl-4 border-l-2 border-primary/10"
+                >
+                  @for (series of season.series; track series.id) {
+                    <div
+                      class="flex items-center justify-between px-3 py-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-primary/5 group"
+                    >
+                      <span
+                        class="text-[10px] font-black uppercase tracking-tight text-slate-600 dark:text-slate-400"
+                      >
+                        {{ series.name }} (L{{ series.level }})
+                      </span>
+                      <button
+                        (click)="updateSeriesConfig(series)"
+                        class="p-1 text-slate-300 hover:text-primary transition-colors"
+                      >
+                        <span class="material-symbols-outlined text-sm"
+                          >tune</span
+                        >
+                      </button>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Live Match Status -->
+    <div
+      class="bg-white dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-primary/10 overflow-hidden shadow-sm"
+    >
+      <div
+        class="p-6 border-b border-slate-200 dark:border-primary/10 flex items-center justify-between bg-slate-50 dark:bg-slate-900/80"
+      >
+        <div class="flex items-center gap-2">
+          <span class="size-3 bg-red-500 rounded-full animate-pulse"></span>
+          <h3
+            class="font-bold text-sm tracking-widest uppercase text-slate-600 dark:text-slate-300"
+          >
+            Live Match Status
+          </h3>
+        </div>
+        @if (vm().liveMatches.length > 0) {
+          <span class="text-xs font-medium text-slate-400"
+            >Match ID: #{{ vm().liveMatches[0].id }}</span
+          >
+        }
+      </div>
+
+      @if (vm().liveMatches.length > 0) {
+        <div class="p-8 flex flex-col items-center justify-center">
+          <div class="flex items-center justify-between w-full max-w-2xl gap-4">
+            <div class="flex flex-col items-center gap-4 flex-1">
+              <div
+                class="size-20 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-primary/20 p-2 shadow-inner"
+              >
+                <app-avatar [imageUrl]="vm().liveMatches[0].homeTeam.logoUrl" [name]="vm().liveMatches[0].homeTeam.name" fontSize="1.5rem" objectFit="contain" />
+              </div>
+              <p class="font-black text-xl text-center uppercase">
+                {{ vm().liveMatches[0].homeTeam.name }}
+              </p>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <div
+                class="flex items-baseline gap-4 font-black text-6xl tracking-tighter"
+              >
+                <span>{{ vm().liveMatches[0].homeTeamScore ?? 0 }}</span>
+                <span class="text-slate-300 dark:text-slate-700">:</span>
+                <span>{{ vm().liveMatches[0].awayTeamScore ?? 0 }}</span>
+              </div>
+              <div
+                class="px-4 py-1 bg-primary/20 text-primary text-[10px] font-black rounded-full uppercase tracking-widest"
+              >
+                LIVE
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-4 flex-1">
+              <div
+                class="size-20 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-primary/20 p-2 shadow-inner"
+              >
+                <app-avatar [imageUrl]="vm().liveMatches[0].awayTeam.logoUrl" [name]="vm().liveMatches[0].awayTeam.name" fontSize="1.5rem" />
+              </div>
+              <p class="font-black text-xl text-center uppercase">
+                {{ vm().liveMatches[0].awayTeam.name }}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="p-4 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200 dark:border-primary/10 grid grid-cols-3 gap-2"
+        >
+          <button
+            (click)="
+              logGoal(
+                vm().liveMatches[0].id || 0,
+                vm().liveMatches[0].homeTeamId || 0
+              )
+            "
+            class="flex items-center justify-center gap-2 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-primary/10 rounded-lg transition-colors"
+          >
+            <span class="material-symbols-outlined text-sm">edit</span> LOG
+            EVENT
+          </button>
+          <button
+            (click)="completeMatch(vm().liveMatches[0].id || 0)"
+            class="flex items-center justify-center gap-2 py-2 text-xs font-bold text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
+          >
+            <span class="material-symbols-outlined text-sm">stop_circle</span>
+            END MATCH
+          </button>
+          <button
+            class="flex items-center justify-center gap-2 py-2 text-xs font-bold text-primary hover:bg-primary/10 rounded-lg transition-colors"
+          >
+            <span class="material-symbols-outlined text-sm">fullscreen</span>
+            VIEW FULL
+          </button>
+        </div>
+      } @else {
+        <div
+          class="p-12 flex flex-col items-center justify-center text-slate-400"
+        >
+          <span class="material-symbols-outlined text-4xl mb-2"
+            >sports_soccer</span
+          >
+          <p class="font-bold">No matches currently live</p>
+        </div>
+      }
+    </div>
+
+    <!-- Upcoming Fixtures -->
+    <div
+      class="bg-white dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-primary/10 overflow-hidden shadow-sm"
+    >
+      <div
+        class="p-6 border-b border-slate-200 dark:border-primary/10 flex items-center justify-between"
+      >
+        <h3 class="font-bold text-lg">Upcoming Fixtures</h3>
+        <button
+          class="text-primary text-xs font-bold hover:underline tracking-widest"
+        >
+          VIEW ALL
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead
+            class="bg-slate-50 dark:bg-slate-900 text-[10px] uppercase tracking-wider text-slate-500 font-black"
+          >
+            <tr>
+              <th class="px-6 py-4">Etapa</th>
+              <th class="px-6 py-4">Teams</th>
+              <th class="px-6 py-4">Date & Time</th>
+              <th class="px-6 py-4">Venue</th>
+              <th class="px-6 py-4 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-primary/5">
+            @for (match of vm().matches; track match.id) {
+              <tr
+                class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors group"
+              >
+                <td class="px-6 py-4">
+                  <span
+                    class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-black rounded uppercase"
+                  >
+                    {{ match.round }}
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <div
+                    class="flex items-center gap-3 font-bold uppercase text-sm"
+                  >
+                    <span>{{ match.homeTeam.name }}</span>
+                    <span class="text-[10px] text-slate-400">VS</span>
+                    <span>{{ match.awayTeam.name }}</span>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-xs font-medium">
+                  {{ match.matchDate | date: "MMM d, HH:mm" }}
+                </td>
+                <td class="px-6 py-4 text-xs text-slate-500">
+                  {{ match.field?.name || "TBD" }}
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <button
+                    (click)="startMatch(match.id)"
+                    class="opacity-0 group-hover:opacity-100 bg-primary text-slate-900 px-4 py-1.5 rounded-lg text-[10px] font-black tracking-widest transition-all"
+                  >
+                    START
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              @if (!vm().isLoading) {
+                <tr>
+                  <td
+                    colspan="4"
+                    class="px-6 py-12 text-center text-slate-400 text-sm font-bold"
+                  >
+                    No upcoming fixtures scheduled.
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Disciplinary Section -->
+    <app-suspension-list
+      [suspensions]="vm().activeSuspensions"
+      [isLoading]="vm().isLoading"
+      (issueSanction)="issueSanction(null)"
+    >
+    </app-suspension-list>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="p-8 space-y-6">
+    <div class="grid grid-cols-1 gap-6">
+        <!-- Logo Preview -->
+        <div
+            class="flex items-center gap-6 p-6 bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-slate-100 dark:border-slate-800">
+            <div
+                class="size-24 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-700 flex items-center justify-center overflow-hidden shadow-sm">
+                @if (sponsorData.logoUrl) {
+                <img [src]="sponsorData.logoUrl" class="max-h-full max-w-full object-contain" />
+                } @else {
+                <span class="material-symbols-outlined text-3xl text-slate-300">image</span>
+                }
+            </div>
+            <div class="flex-1">
+                <h4 class="text-sm font-black uppercase tracking-widest text-slate-400 mb-1">Brand Identity</h4>
+                <p class="text-xs font-bold text-slate-500 leading-relaxed">Ensure the logo is in high resolution and
+                    optimized for both light and dark themes.</p>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-1">Partner Name</label>
+                <input type="text" [(ngModel)]="sponsorData.name" placeholder="e.g. Alborz Energy"
+                    class="w-full bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm font-bold focus:border-primary/50 transition-all outline-none">
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-1">Logo URL</label>
+                <input type="text" [(ngModel)]="sponsorData.logoUrl" placeholder="https://example.com/logo.png"
+                    class="w-full bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm font-bold focus:border-primary/50 transition-all outline-none">
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-500 pl-1">Website URL
+                    (Optional)</label>
+                <input type="text" [(ngModel)]="sponsorData.website" placeholder="https://example.com"
+                    class="w-full bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm font-bold focus:border-primary/50 transition-all outline-none">
+            </div>
+
+            <div class="pt-2">
+                <div
+                    class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 flex items-center justify-between">
+                    <span class="text-xs font-black uppercase tracking-widest text-slate-500">Active Partnership</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" [(ngModel)]="sponsorData.isActive" class="sr-only peer">
+                        <div
+                            class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="p-6 bg-slate-50 dark:bg-slate-800/20 border-t border-slate-100 dark:border-slate-800 flex gap-4">
+    <button (click)="onCancel()"
+        class="flex-1 px-6 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 font-black text-[11px] uppercase tracking-widest text-slate-500 hover:bg-white dark:hover:bg-slate-800 transition-all">
+        Cancel
+    </button>
+    <button (click)="onConfirm()"
+        class="flex-[2] px-6 py-3.5 rounded-2xl bg-primary text-slate-900 font-black text-[11px] uppercase tracking-widest hover:brightness-105 active:scale-[0.98] transition-all shadow-xl shadow-primary/20">
+        {{ isEdit ? 'Update Partner' : 'Save New Partner' }}
+    </button>
+</div>

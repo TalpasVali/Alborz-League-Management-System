@@ -1,0 +1,185 @@
+<div class="p-8 space-y-8">
+    <div class="flex items-center justify-between">
+        <div>
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Match Management</h2>
+            <p class="text-slate-500 dark:text-primary/60 font-medium text-sm">Schedule fixtures and review history.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <button (click)="onGenerateFixtures()"
+                class="flex items-center gap-2 px-6 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-primary/20 text-slate-600 dark:text-primary font-bold text-sm rounded-xl hover:bg-slate-200 dark:hover:bg-primary/10 transition-all">
+                <span class="material-symbols-outlined text-sm text-primary">auto_awesome</span>
+                Generate Fixtures
+            </button>
+            <button (click)="openNewMatchDialog()"
+                class="flex items-center gap-2 px-6 py-2 bg-primary text-slate-900 font-bold text-sm rounded-xl hover:shadow-[0_0_15px_rgba(13,242,89,0.4)] transition-all">
+                <span class="material-symbols-outlined text-sm">add</span>
+                Schedule Match
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="space-y-4">
+        <!-- Levels Row -->
+        <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide border-b border-slate-200 dark:border-primary/10">
+            @for (group of vm().seriesGroups; track group.level) {
+            <button (click)="selectGroup(group.level)"
+                class="px-6 py-3 text-sm font-bold uppercase tracking-widest transition-all" [ngClass]="{
+                    'border-b-2 border-primary text-primary bg-primary/5 rounded-t-lg': vm().selectedSeriesGroupId === group.level,
+                    'text-slate-500 hover:text-slate-900 dark:hover:text-white': vm().selectedSeriesGroupId !== group.level
+                }">
+                Grade {{ group.level }}
+            </button>
+            }
+        </div>
+
+        <!-- Series Row -->
+        <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide border-b border-slate-200 dark:border-primary/10">
+            @for (series of vm().series; track series.id) {
+            <button (click)="selectSeries(series.id)"
+                class="px-5 py-2 text-xs font-black uppercase tracking-widest transition-all rounded-xl border-2 shrink-0"
+                [ngClass]="{
+                    'bg-primary/10 border-primary text-primary shadow-[0_0_15px_rgba(13,242,89,0.1)]': vm().selectedSeriesId === series.id,
+                    'bg-slate-50 dark:bg-slate-900 border-transparent text-slate-500 hover:border-slate-300 dark:hover:border-primary/30': vm().selectedSeriesId !== series.id
+                }">
+                {{ series.name }}
+            </button>
+            }
+        </div>
+
+        <!-- Round Filter Row -->
+        <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide pt-2">
+            <button (click)="selectRound(null)"
+                class="px-4 py-1.5 text-[9px] font-black uppercase tracking-widest transition-all rounded-lg border shrink-0"
+                [ngClass]="{
+                    'bg-primary text-slate-900 border-primary': vm().selectedRound === null,
+                    'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-400': vm().selectedRound !== null
+                }">
+                All Rounds
+            </button>
+            @for (round of vm().allRounds; track round) {
+            <button (click)="selectRound(round)"
+                class="px-4 py-1.5 text-[9px] font-black uppercase tracking-widest transition-all rounded-lg border shrink-0"
+                [ngClass]="{
+                    'bg-primary text-slate-900 border-primary': vm().selectedRound === round,
+                    'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-400': vm().selectedRound !== round
+                }">
+                Etapa {{ round }}
+            </button>
+            }
+        </div>
+    </div>
+
+    <!-- Matches Grouped by Round -->
+    <div class="space-y-12">
+        @for (round of vm().rounds; track round) {
+        <section class="space-y-4">
+            <div class="flex items-center gap-4">
+                <div class="h-px flex-1 bg-slate-200 dark:bg-primary/10"></div>
+                <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-primary/60">Etapa {{ round }}</h3>
+                <div class="h-px flex-1 bg-slate-200 dark:bg-primary/10"></div>
+            </div>
+
+            <div
+                class="bg-white dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-primary/10 overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead
+                            class="bg-slate-50 dark:bg-slate-900/50 text-[9px] uppercase tracking-[0.2em] text-slate-400 font-black">
+                            <tr>
+                                <th class="px-6 py-4 w-1/3">Matchup</th>
+                                <th class="px-6 py-4">Timing</th>
+                                <th class="px-6 py-4">Venue</th>
+                                <th class="px-6 py-4">Status</th>
+                                <th class="px-6 py-4">Result</th>
+                                <th class="px-6 py-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-primary/5">
+                            @for (match of vm().groupedMatches[round]; track match.id) {
+                            <tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex flex-col items-center gap-1">
+                                            <span class="font-black text-sm uppercase tracking-tight">{{
+                                                match.homeTeam.name }}</span>
+                                            <span class="text-[9px] text-slate-400 font-black">HOME</span>
+                                        </div>
+                                        <span
+                                            class="text-[10px] bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded font-black text-primary/40">VS</span>
+                                        <div class="flex flex-col items-center gap-1">
+                                            <span class="font-black text-sm uppercase tracking-tight">{{
+                                                match.awayTeam.name }}</span>
+                                            <span class="text-[9px] text-slate-400 font-black">AWAY</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs font-black dark:text-white">{{ match.matchDate |
+                                            date:'EEEE, d MMM' }}</span>
+                                        <span class="text-[10px] font-bold text-primary">{{ match.matchDate |
+                                            date:'HH:mm' }}</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-1.5 text-slate-500">
+                                        <span class="material-symbols-outlined text-sm">stadium</span>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider">{{
+                                            match.field?.name || 'TBD' }}</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="px-3 py-1 text-[9px] font-black rounded-lg uppercase tracking-widest border"
+                                        [class]="match.status === 'LIVE' ? 'bg-red-500/10 border-red-500/20 text-red-500 animate-pulse' : 
+                                                   match.status === 'VALIDATED' ? 'bg-green-500/10 border-green-500/20 text-green-500' : 
+                                                   match.status === 'PLAYED' ? 'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-500' : 
+                                                   'bg-primary/10 border-primary/20 text-primary'">
+                                        {{ match.status }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 font-black tracking-tighter text-base">
+                                    @if (match.homeTeamScore !== null) {
+                                    {{ match.homeTeamScore }} : {{ match.awayTeamScore }}
+                                    } @else {
+                                    <span class="text-slate-300 dark:text-slate-700">-- : --</span>
+                                    }
+                                </td>
+                                <td class="px-6 py-4 text-right space-x-1">
+                                    @if (match.status !== 'VALIDATED') {
+                                    <button (click)="reportMatch(match)" title="Report Events"
+                                        class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-all">
+                                        <span class="material-symbols-outlined text-base">edit_note</span>
+                                    </button>
+                                    <button (click)="validateMatch(match.id)" title="Validate Result"
+                                        class="p-2 text-green-500 hover:bg-green-500/10 rounded-lg transition-all">
+                                        <span class="material-symbols-outlined text-base">verified</span>
+                                    </button>
+                                    }
+                                    <button (click)="editMatch(match)"
+                                        class="p-2 text-slate-400 hover:text-primary transition-colors">
+                                        <span class="material-symbols-outlined text-base">edit</span>
+                                    </button>
+                                    <button (click)="deleteMatch(match.id)"
+                                        class="p-2 text-slate-400 hover:text-red-400 transition-colors">
+                                        <span class="material-symbols-outlined text-base">delete</span>
+                                    </button>
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        } @empty {
+        <div
+            class="flex flex-col items-center justify-center py-32 text-slate-400 bg-slate-50 dark:bg-slate-900/20 rounded-3xl border-2 border-dashed border-slate-200 dark:border-primary/10">
+            <span class="material-symbols-outlined text-6xl mb-4 text-primary/20">event_busy</span>
+            <p class="font-black uppercase tracking-[0.2em] text-sm">No matches found for this series</p>
+            <p class="text-xs font-medium mt-1">Select another series or generate new fixtures.</p>
+        </div>
+        }
+    </div>
+</div>

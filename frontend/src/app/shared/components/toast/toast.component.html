@@ -1,0 +1,24 @@
+<!-- absolute container pinned to bottom right -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 overflow-visible pointer-events-none w-80">
+    @for (toast of toastStore.toasts(); track toast.id) {
+    <div [@toastAnimation]
+        class="bg-white dark:bg-slate-900 rounded-lg shadow-2xl border-l-4 p-4 flex items-center gap-4 pointer-events-auto transform transition-all duration-300"
+        [ngClass]="[getColorClass(toast.type).split(' ')[0]]">
+
+        <span class="material-symbols-outlined text-xl" [ngClass]="[getColorClass(toast.type).split(' ')[1]]">
+            {{ getIcon(toast.type) }}
+        </span>
+
+        <div class="flex-1 min-w-0">
+            <p class="text-[13px] font-bold text-slate-900 dark:text-white leading-tight mb-0.5 truncate">{{ toast.title
+                }}</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">{{ toast.message }}</p>
+        </div>
+
+        <button (click)="toastStore.removeToast(toast.id)"
+            class="material-symbols-outlined text-slate-300 hover:text-slate-500 dark:hover:text-slate-400 text-lg transition-colors cursor-pointer shrink-0">
+            close
+        </button>
+    </div>
+    }
+</div>

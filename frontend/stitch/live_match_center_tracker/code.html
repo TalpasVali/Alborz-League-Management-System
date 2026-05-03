@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alborz League - Match Center Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0df259",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(34, 73, 47, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(13, 242, 89, 0.1);
+        }
+        .stats-bar-bg {
+            background: rgba(34, 73, 47, 0.4);
+        }
+        .timeline-line {
+            background: linear-gradient(180deg, #0df259 0%, rgba(13, 242, 89, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-primary/10 px-6 py-4 lg:px-20 bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined font-bold">sports_soccer</span>
+</div>
+<h2 class="text-xl font-extrabold tracking-tight">ALBORZ LEAGUE</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary text-sm font-semibold border-b-2 border-primary pb-1" href="#">Match Center</a>
+<a class="text-slate-400 hover:text-white text-sm font-medium transition-colors" href="#">Fixtures</a>
+<a class="text-slate-400 hover:text-white text-sm font-medium transition-colors" href="#">Standings</a>
+<a class="text-slate-400 hover:text-white text-sm font-medium transition-colors" href="#">Teams</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-primary/10 rounded-xl px-3 py-1.5 gap-2 border border-primary/20">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-primary text-xs font-bold uppercase tracking-widest">Live Syncing</span>
+</div>
+<button class="flex items-center justify-center size-10 rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="size-10 rounded-full border-2 border-primary/30 p-0.5 overflow-hidden">
+<img class="w-full h-full object-cover rounded-full" data-alt="Admin user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFZ3EK8pdd1o4UfvX78SfsCRSSo9HhMgEix1jb8KbOcpJS7nCM1Ma4M8SB_ITwGH7PEGJsHZIz721D0ey1WS6Eq-K7ZLpx3K_f5GuZoFWoT-I46su_47K4bxSUwEWABWkylevCm6T_D6tVD4FEpKbDkCx3218QaSvp58ctl4NxDUNTpm_n7BADiZcLKK6Ahj7UWJRWEjgwh6sXaluLt_Nlk-E21DANNfltsnRBhZ4_mpUY-HkbYM-83OYk47LUz-2Z1IoYZ8NWa6q_"/>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 lg:px-20 py-8 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Match Details & Admin Controls -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Scoreboard Section -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#1a3d25] to-background-dark border border-primary/20 p-8 shadow-2xl">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-red-500/20 text-red-500 text-[10px] font-bold px-2 py-1 rounded border border-red-500/30 uppercase">Live 4K</span>
+</div>
+<div class="flex items-center justify-between relative z-10">
+<!-- Team A -->
+<div class="flex flex-col items-center gap-4 flex-1">
+<div class="size-24 bg-white/5 rounded-full p-4 border border-white/10 flex items-center justify-center shadow-inner">
+<img class="w-full h-full object-contain" data-alt="Team A Professional Football Crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAetupBQ4yzY5qnbexg9O1wLqFZ3pHbvpDvYtE4sbyGONmg9AYkkaJogljqgYUmr5JIXFG8QBTtUC87La5waBGcOtL8uBIcwbNRx9KXajKaesLgaEDs3b_ydEbcSKR3yuSAAGbznXNs84_0JxJSvnYfCq6E0N1kgvQJPfJyOIpNT3lJs-92x8ec7Ykje--QH8TZlv9dZHA82mCARJBbDI4ICnzubF9RTltI-CiU_5i7OcY6KA0vBxrphvjnJjWI1SPD99Dd5l5YGJgh"/>
+</div>
+<div class="text-center">
+<h3 class="text-2xl font-bold tracking-tight">Persian Tigers</h3>
+<p class="text-primary/60 text-sm font-medium">Home</p>
+</div>
+</div>
+<!-- Score & Timer -->
+<div class="flex flex-col items-center gap-2 px-8">
+<div class="text-primary text-sm font-bold tracking-widest uppercase mb-2">Second Half</div>
+<div class="flex items-center gap-6">
+<span class="text-6xl lg:text-8xl font-black text-white drop-shadow-lg">2</span>
+<span class="text-4xl lg:text-6xl font-light text-slate-500">:</span>
+<span class="text-6xl lg:text-8xl font-black text-white drop-shadow-lg">1</span>
+</div>
+<div class="mt-4 flex flex-col items-center">
+<div class="bg-primary text-background-dark font-black px-4 py-1 rounded-full text-xl flex items-center gap-2">
+                                    74'
+                                    <span class="material-symbols-outlined text-sm animate-pulse">timer</span>
+</div>
+<p class="text-slate-400 text-xs mt-2 font-medium tracking-wide">Stadium: Azadi Arena</p>
+</div>
+</div>
+<!-- Team B -->
+<div class="flex flex-col items-center gap-4 flex-1">
+<div class="size-24 bg-white/5 rounded-full p-4 border border-white/10 flex items-center justify-center shadow-inner">
+<img class="w-full h-full object-contain" data-alt="Team B Professional Football Crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSD7Hjd5VRkPhuMQOfgokW91ui3za6iuCIO0BJ6No9O6k1GV2d44ztdPaF1kB29UnU4AuDYRyMM_qER4aBjPrXFHS1VCV-eoauzQ3jBSrSc02QiexWg1U0GprDCR-xm0BZLrEcWDjrGB_t893I43gIpY_Y-pbC6RPcLGdOH49otPDinU0WurqIqeSxZIkrFbc-tyb76u1ABl8E-F6gXxkz4UsUwpUTdSFHQ1ICaw5IDJCdMANLsyRQmliKtulKOjTDvTcWPxiMY1eJ"/>
+</div>
+<div class="text-center">
+<h3 class="text-2xl font-bold tracking-tight">Tehran Eagles</h3>
+<p class="text-primary/60 text-sm font-medium">Away</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Admin Action Center -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<button class="group relative flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 text-background-dark font-bold py-6 rounded-xl transition-all shadow-lg active:scale-95">
+<span class="material-symbols-outlined font-black">sports_soccer</span>
+<span class="text-lg">ADD GOAL</span>
+</button>
+<button class="flex items-center justify-center gap-3 bg-yellow-400 hover:bg-yellow-500 text-background-dark font-bold py-6 rounded-xl transition-all shadow-lg active:scale-95">
+<span class="material-symbols-outlined font-black">style</span>
+<span class="text-lg">ADD CARD</span>
+</button>
+<button class="flex items-center justify-center gap-3 bg-white hover:bg-slate-200 text-background-dark font-bold py-6 rounded-xl transition-all shadow-lg active:scale-95">
+<span class="material-symbols-outlined font-black">sync_alt</span>
+<span class="text-lg">SUBSTITUTE</span>
+</button>
+</div>
+<!-- Live Match Timeline -->
+<div class="glass-panel rounded-xl p-6">
+<div class="flex items-center justify-between mb-8">
+<h4 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                            Match Timeline
+                        </h4>
+<button class="text-xs text-primary font-bold hover:underline">FILTER BY TEAM</button>
+</div>
+<div class="relative space-y-0">
+<!-- Timeline Vertical Bar -->
+<div class="absolute left-[20px] top-0 bottom-0 w-[2px] bg-primary/20 rounded-full"></div>
+<!-- Event: Goal -->
+<div class="relative pl-12 pb-8">
+<div class="absolute left-0 size-[42px] bg-primary rounded-full border-4 border-background-dark flex items-center justify-center z-10 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-background-dark text-xl font-bold">sports_soccer</span>
+</div>
+<div class="flex justify-between items-start bg-white/5 hover:bg-white/10 p-4 rounded-lg border border-white/5 transition-colors">
+<div>
+<p class="font-bold text-lg">Goal! - Amir Hosseini</p>
+<p class="text-slate-400 text-sm">Assist by Reza Karimi (Persian Tigers)</p>
+</div>
+<span class="text-primary font-black text-lg">68'</span>
+</div>
+</div>
+<!-- Event: Yellow Card -->
+<div class="relative pl-12 pb-8">
+<div class="absolute left-0 size-[42px] bg-yellow-400 rounded-full border-4 border-background-dark flex items-center justify-center z-10 shadow-lg shadow-yellow-400/20">
+<span class="material-symbols-outlined text-background-dark text-xl font-bold">style</span>
+</div>
+<div class="flex justify-between items-start bg-white/5 hover:bg-white/10 p-4 rounded-lg border border-white/5 transition-colors">
+<div>
+<p class="font-bold text-lg">Yellow Card - S. Maleki</p>
+<p class="text-slate-400 text-sm">Foul on Forward (Tehran Eagles)</p>
+</div>
+<span class="text-yellow-400 font-black text-lg">55'</span>
+</div>
+</div>
+<!-- Event: Goal -->
+<div class="relative pl-12">
+<div class="absolute left-0 size-[42px] bg-primary rounded-full border-4 border-background-dark flex items-center justify-center z-10 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-background-dark text-xl font-bold">sports_soccer</span>
+</div>
+<div class="flex justify-between items-start bg-white/5 hover:bg-white/10 p-4 rounded-lg border border-white/5 transition-colors">
+<div>
+<p class="font-bold text-lg">Goal! - Ali Daei Jr.</p>
+<p class="text-slate-400 text-sm">Penalty Shoot (Persian Tigers)</p>
+</div>
+<span class="text-primary font-black text-lg">12'</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Stats & Lineups -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Live Stats Bars -->
+<div class="glass-panel rounded-xl p-6">
+<h4 class="text-lg font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                        Match Statistics
+                    </h4>
+<div class="space-y-6">
+<!-- Possession -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+<span>Persian Tigers</span>
+<span>Possession</span>
+<span>Tehran Eagles</span>
+</div>
+<div class="flex justify-between items-center mb-1">
+<span class="text-xl font-black">58%</span>
+<span class="text-xl font-black">42%</span>
+</div>
+<div class="h-3 w-full stats-bar-bg rounded-full flex overflow-hidden">
+<div class="h-full bg-primary" style="width: 58%"></div>
+<div class="h-full bg-slate-600" style="width: 42%"></div>
+</div>
+</div>
+<!-- Shots -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+<span>14</span>
+<span>Total Shots</span>
+<span>9</span>
+</div>
+<div class="h-3 w-full stats-bar-bg rounded-full flex overflow-hidden">
+<div class="h-full bg-primary" style="width: 61%"></div>
+<div class="h-full bg-slate-600" style="width: 39%"></div>
+</div>
+</div>
+<!-- Fouls -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+<span>6</span>
+<span>Fouls</span>
+<span>11</span>
+</div>
+<div class="h-3 w-full stats-bar-bg rounded-full flex overflow-hidden">
+<div class="h-full bg-primary" style="width: 35%"></div>
+<div class="h-full bg-slate-600" style="width: 65%"></div>
+</div>
+</div>
+<!-- Corners -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+<span>8</span>
+<span>Corners</span>
+<span>3</span>
+</div>
+<div class="h-3 w-full stats-bar-bg rounded-full flex overflow-hidden">
+<div class="h-full bg-primary" style="width: 72%"></div>
+<div class="h-full bg-slate-600" style="width: 28%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Lineup Quick View -->
+<div class="glass-panel rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h4 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">groups</span>
+                            Active Lineup
+                        </h4>
+<div class="flex bg-background-dark rounded-lg p-1">
+<button class="px-3 py-1 bg-primary text-background-dark rounded text-[10px] font-bold">HOME</button>
+<button class="px-3 py-1 text-slate-400 rounded text-[10px] font-bold">AWAY</button>
+</div>
+</div>
+<div class="space-y-3">
+<!-- Player Row -->
+<div class="flex items-center justify-between bg-white/5 p-3 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<span class="text-slate-500 font-bold w-5">1</span>
+<div>
+<p class="font-bold text-sm">A. Beiranvand</p>
+<p class="text-[10px] text-slate-400 uppercase font-medium">Goalkeeper</p>
+</div>
+</div>
+<span class="size-2 rounded-full bg-primary"></span>
+</div>
+<!-- Player Row -->
+<div class="flex items-center justify-between bg-white/5 p-3 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<span class="text-slate-500 font-bold w-5">4</span>
+<div>
+<p class="font-bold text-sm">S. Khalili</p>
+<p class="text-[10px] text-slate-400 uppercase font-medium">Defender</p>
+</div>
+</div>
+<span class="size-2 rounded-full bg-primary"></span>
+</div>
+<!-- Player Row -->
+<div class="flex items-center justify-between bg-white/5 p-3 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<span class="text-slate-500 font-bold w-5">10</span>
+<div>
+<p class="font-bold text-sm">Amir Hosseini</p>
+<p class="text-[10px] text-slate-400 uppercase font-medium">Forward</p>
+</div>
+</div>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-primary text-xs">sports_soccer</span>
+<span class="size-2 rounded-full bg-primary"></span>
+</div>
+</div>
+<!-- Player Row -->
+<div class="flex items-center justify-between bg-white/5 p-3 rounded-lg border border-white/5 opacity-60">
+<div class="flex items-center gap-3">
+<span class="text-slate-500 font-bold w-5">22</span>
+<div>
+<p class="font-bold text-sm">M. Tarami</p>
+<p class="text-[10px] text-slate-400 uppercase font-medium">Midfielder</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-red-500 text-xs font-bold">arrow_downward</span>
+</div>
+</div>
+<button class="w-full mt-6 py-3 border border-primary/20 rounded-xl text-primary text-xs font-bold hover:bg-primary/5 transition-all">
+                        VIEW FULL TEAM SHEET
+                    </button>
+</div>
+</div>
+</main>
+<!-- Live Commentary Ticker -->
+<footer class="bg-background-dark border-t border-primary/10 py-3 px-6 lg:px-20 fixed bottom-0 w-full z-40">
+<div class="max-w-7xl mx-auto flex items-center gap-4">
+<div class="flex items-center gap-2 bg-primary/20 text-primary px-3 py-1 rounded-full text-[10px] font-black uppercase whitespace-nowrap">
+<span class="animate-pulse">●</span> LIVE TICKER
+                </div>
+<div class="flex-1 overflow-hidden">
+<p class="text-slate-300 text-sm truncate italic">"74' - Substitution for Persian Tigers: M. Tarami (22) subbed off for J. Moradi (18). The home side looking to lock down their defense for the final 15 minutes."</p>
+</div>
+<div class="flex items-center gap-4 ml-4">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:text-white transition-colors">volume_up</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:text-white transition-colors">fullscreen</span>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

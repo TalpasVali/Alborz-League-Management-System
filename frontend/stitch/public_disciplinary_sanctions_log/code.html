@@ -1,0 +1,352 @@
+<html class="dark"><head>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">multiline
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ec1313",
+            "background-light": "#f8f6f6",
+            "background-dark": "#221010",
+            "card-dark": "#2d1616",
+            "border-dark": "#482323",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-border-dark px-6 md:px-20 py-4 bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-10">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">sports_soccer</span>
+</div>
+<h2 class="text-xl font-black uppercase tracking-tighter">Alborz League</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-slate-400 hover:text-primary text-sm font-semibold transition-colors uppercase tracking-wider" href="#">Home</a>
+<a class="text-slate-400 hover:text-primary text-sm font-semibold transition-colors uppercase tracking-wider" href="#">Standings</a>
+<a class="text-slate-400 hover:text-primary text-sm font-semibold transition-colors uppercase tracking-wider" href="#">Schedule</a>
+<a class="text-primary text-sm font-semibold uppercase tracking-wider border-b-2 border-primary pb-1" href="#">Disciplinary</a>
+<a class="text-slate-400 hover:text-primary text-sm font-semibold transition-colors uppercase tracking-wider" href="#">Teams</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-card-dark rounded-lg px-3 py-1.5 border border-border-dark focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-slate-400 text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder:text-slate-500" placeholder="Search players/teams..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-red-700 text-white text-xs font-bold uppercase py-2.5 px-6 rounded-lg transition-all shadow-lg shadow-primary/20">
+          Fan Portal
+        </button>
+<div class="size-10 rounded-full border-2 border-primary/30 p-0.5">
+<div class="h-full w-full rounded-full bg-cover bg-center bg-slate-800" data-alt="User profile avatar placeholder" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAiJewRaVLW9fRncsII5_9TzCavRIqxDFM6EejPTSCaAsSR0yJi4pjUmvehJh5_ZWYUffxg5KF27I8dHT8rEG8F0-7PjqZRptbBQamzSd8YB52umfAlCHaTW5Zv8tuCqyePfgKCBXlPA_baJ63nCRcDE4bX4c3vCkQa6GpJfeKB3nV26snFldeDA0lRH1CwHWbTls0KVHyC5r2AHzwkYVJxGy-lczsBn7aHlufnKL5G6abXbAInwPtH9d4h-McPBRNcHLiSbYQwIydx')"></div>
+</div>
+</div>
+</header>
+<main class="flex-1 px-6 md:px-20 py-10 max-w-7xl mx-auto w-full">
+<!-- Hero Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-l-4 border-primary pl-6">
+<div>
+<h1 class="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-2">
+            Disciplinary <span class="text-primary">&amp;</span> Sanctions
+          </h1>
+<p class="text-slate-400 text-lg max-w-2xl font-light">
+            Official public record of match sanctions, integrity decisions, and player conduct reports for the current championship season.
+          </p>
+</div>
+<button class="flex items-center gap-2 bg-card-dark hover:bg-border-dark border border-border-dark px-5 py-3 rounded-lg text-sm font-bold uppercase transition-all">
+<span class="material-symbols-outlined text-lg">download</span>
+          Seasonal Report
+        </button>
+</div>
+<!-- Navigation Breadcrumb & Tabs -->
+<div class="flex flex-col gap-6 mb-8">
+<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-slate-300">Sanctions Log</span>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide border-b border-border-dark">
+<button class="px-6 py-3 text-sm font-bold uppercase tracking-tighter border-b-2 border-primary text-white bg-primary/10 rounded-t-lg">All Divisions</button>
+<button class="px-6 py-3 text-sm font-bold uppercase tracking-tighter text-slate-400 hover:text-white transition-colors">Premier Division</button>
+<button class="px-6 py-3 text-sm font-bold uppercase tracking-tighter text-slate-400 hover:text-white transition-colors">Championship</button>
+<button class="px-6 py-3 text-sm font-bold uppercase tracking-tighter text-slate-400 hover:text-white transition-colors">Youth Elite</button>
+<button class="px-6 py-3 text-sm font-bold uppercase tracking-tighter text-slate-400 hover:text-white transition-colors">Corporate Cup</button>
+</div>
+</div>
+<!-- Live Notification Banner -->
+<div class="mb-8 p-4 bg-primary/10 border border-primary/20 rounded-xl flex items-center gap-4">
+<div class="bg-primary p-2 rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">gavel</span>
+</div>
+<div>
+<span class="text-xs font-bold uppercase text-primary tracking-widest">Recent Decision</span>
+<p class="text-sm text-slate-200">New disciplinary ruling issued for <span class="font-bold text-white">Match #412</span>. Decisions effective immediately.</p>
+</div>
+</div>
+<!-- Main Sanctions Table Container -->
+<div class="bg-card-dark rounded-xl border border-border-dark overflow-hidden shadow-2xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-dark/50 border-b border-border-dark">
+<th class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500">Player / Official</th>
+<th class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500">Team Badge</th>
+<th class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500">Violation Type</th>
+<th class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500 text-center">Sanction Duration</th>
+<th class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500">Effective Date</th>
+<th class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-dark/50">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-slate-800 flex items-center justify-center border border-border-dark">
+<span class="material-symbols-outlined text-slate-500 text-sm">person</span>
+</div>
+<div>
+<p class="font-bold text-slate-100 uppercase tracking-tight">Amir Hassan</p>
+<p class="text-[10px] text-slate-500 font-bold uppercase">ID: #AX-2044</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-10 rounded-full border border-border-dark bg-cover bg-center shadow-inner" data-alt="Team shield with red and white patterns" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCtIDw9ogxDi6XAU4Ye9mEA5XPhAMOqsOyopPi8ptTuq7IrFSeIXOtaGEfItHi0qqRmhD3kf5LbKkNgUR5_mXBbS9Pe3KdSqx4D_m0Eypbqbz585-rucoRweYa4f43ytxw4qM8Z8N8M6xCpnK0M015stB8lIKbFmPE0h0a-Y4uQmJDa_Tp_I9VpRatLALRYIoRCWOdGuZeGU-gSKKoswLw4wkcTeA5YBNIdAD08767SCwC7zMYooK5vYrEkZY3wcM-4DqUzhm5Ffxpm')"></div>
+<span class="text-sm font-medium uppercase text-slate-300">Tehran FC</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-primary/20 text-primary border border-primary/30">
+<div class="w-3 h-4 bg-primary rounded-sm shadow-sm shadow-primary/50"></div>
+<span class="text-xs font-black uppercase italic tracking-tighter">Direct Red Card</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-lg font-black text-white italic">2 <span class="text-xs uppercase text-slate-500 not-italic ml-1">Matches</span></span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-300 uppercase">Oct 24, 2023</span>
+<span class="text-[10px] text-slate-500 uppercase">Match Week 14</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-slate-800 flex items-center justify-center border border-border-dark">
+<span class="material-symbols-outlined text-slate-500 text-sm">person</span>
+</div>
+<div>
+<p class="font-bold text-slate-100 uppercase tracking-tight">Reza Karimi</p>
+<p class="text-[10px] text-slate-500 font-bold uppercase">ID: #AX-1992</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-10 rounded-full border border-border-dark bg-cover bg-center shadow-inner" data-alt="Team shield with blue and yellow patterns" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4w7EtQDlv1GFV9sIA0StPdqdICeEuv8tAeARHpc0Jl3UPHwaLjB0ibFE6ffNatvZ34fAvj1c9geR9ojNMh5CDF1kN-zdnY3nUkXgfJ39vzwnvYWx4_A3lDdp3jiB8a2HHejGqXGGagQ2Sc3GyXX6xOBYu_FADVdKdgt8C6ipddsanSpEIfuNCc48HDzNoVKKCkeX0Cr3Kvj2JWTspt3a-29JEk8-7v7PIwmALgeu-EQDDjN_gba4qmGNU4NTsxH7jU3FEclFwm4Wr')"></div>
+<span class="text-sm font-medium uppercase text-slate-300">Blue Hawks</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-slate-700/50 text-slate-300 border border-slate-600">
+<span class="material-symbols-outlined text-sm">block</span>
+<span class="text-xs font-black uppercase italic tracking-tighter">Disciplinary Suspension</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-lg font-black text-white italic">30 <span class="text-xs uppercase text-slate-500 not-italic ml-1">Days</span></span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-300 uppercase">Oct 22, 2023</span>
+<span class="text-[10px] text-slate-500 uppercase">Executive Order</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-slate-800 flex items-center justify-center border border-border-dark">
+<span class="material-symbols-outlined text-slate-500 text-sm">person</span>
+</div>
+<div>
+<p class="font-bold text-slate-100 uppercase tracking-tight">Sina Moradi</p>
+<p class="text-[10px] text-slate-500 font-bold uppercase">ID: #AX-2012</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-10 rounded-full border border-border-dark bg-cover bg-center shadow-inner" data-alt="Team shield with black and gold patterns" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBE6cy63i-k7cPbqhHMKIRcx8TCMcTYy7WGdWO753GZ0ljSDaYxF4iIscKtcaC1NmWwbiLfGirGyEMI8dIyMe1G1rP3X0Js-8Y93JKCGG_nhxca242rh9Rd0jWSAs0fn9P26-f4a-vrkVDm56Jifg34CAFLDcAcayaw5FovVeD_uG-qcjeYdaI1n3Mw83EV2KKM7-zDT8mYU7zvkwB8KoAFOBnkz3kEQEFjeG-dnaOcXeGAaDRXA8p2vSa1XOSRHpHzVqRKvrxVZcPf')"></div>
+<span class="text-sm font-medium uppercase text-slate-300">Alborz Lions</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-amber-500/20 text-amber-500 border border-amber-500/30">
+<div class="w-3 h-4 bg-amber-500 rounded-sm shadow-sm shadow-amber-500/50"></div>
+<span class="text-xs font-black uppercase italic tracking-tighter">Second Yellow</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-lg font-black text-white italic">1 <span class="text-xs uppercase text-slate-500 not-italic ml-1">Match</span></span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-300 uppercase">Oct 22, 2023</span>
+<span class="text-[10px] text-slate-500 uppercase">Match Week 14</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-slate-800 flex items-center justify-center border border-border-dark">
+<span class="material-symbols-outlined text-slate-500 text-sm">person</span>
+</div>
+<div>
+<p class="font-bold text-slate-100 uppercase tracking-tight">Mehdi Jafari</p>
+<p class="text-[10px] text-slate-500 font-bold uppercase">Coach ID: #CO-102</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-10 rounded-full border border-border-dark bg-cover bg-center shadow-inner" data-alt="Team shield with green and white stripes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC6USl4qkeM1Ra_bCNnWJBmthWuVZPl48m5CnRCnbniVYznyEWlOD3ntort-6CiqnO4P3l5gi2C32B0lNCH0YMOzl3YBjZin8g9xNdBx6amfPEmtAvuVL7KLAX0EXnOtO4L6dBxcZu1QJFJWAFTjobAega8om4Pr7VdMraAyqbraatU5EC3GZRJ3LAKEy5cnsqIEwDke7DfWbb0RqUhq8ZfjO83_plmd9Nbv5sFNKaKFg-1yfnjEMptWm0yiRen1pJ9ez9804HS0VkJ')"></div>
+<span class="text-sm font-medium uppercase text-slate-300">Caspian Utd</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-red-900/40 text-red-500 border border-red-500/20">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-xs font-black uppercase italic tracking-tighter">Indefinite Ban</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-lg font-black text-primary italic">SEASON <span class="text-xs uppercase text-slate-500 not-italic ml-1">Termination</span></span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-300 uppercase">Oct 15, 2023</span>
+<span class="text-[10px] text-slate-500 uppercase">Disciplinary Board</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination/Footer -->
+<div class="px-6 py-4 border-t border-border-dark flex items-center justify-between bg-background-dark/20">
+<p class="text-xs font-bold uppercase text-slate-500 tracking-wider">Showing <span class="text-white">1-15</span> of 48 decisions</p>
+<div class="flex items-center gap-2">
+<button class="size-8 rounded border border-border-dark flex items-center justify-center hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="size-8 rounded bg-primary text-white text-xs font-black">1</button>
+<button class="size-8 rounded border border-border-dark text-slate-400 text-xs font-black hover:text-white transition-colors">2</button>
+<button class="size-8 rounded border border-border-dark text-slate-400 text-xs font-black hover:text-white transition-colors">3</button>
+<button class="size-8 rounded border border-border-dark flex items-center justify-center hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Official Notes Section -->
+<section class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="p-8 border border-border-dark rounded-xl bg-card-dark">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">description</span>
+<h3 class="text-lg font-black uppercase tracking-tight">Official Guidance</h3>
+</div>
+<div class="space-y-4 text-slate-400 text-sm leading-relaxed">
+<p>
+              Under <span class="text-slate-200 font-semibold">Article 4.2</span> of the Alborz League Disciplinary Code, all automatic red card suspensions must be served in the next immediate competitive fixture(s) across any division.
+            </p>
+<p>
+              Appeals must be submitted within 48 hours of match completion to the Disciplinary Review Committee (DRC) along with the required administrative processing fee.
+            </p>
+<ul class="list-disc pl-5 space-y-2 mt-2">
+<li>Direct Red Card: Minimum 2-match ban</li>
+<li>Violent Conduct: 3-5 matches + financial penalty</li>
+<li>Dissent/Misconduct: Variable pending report</li>
+</ul>
+</div>
+</div>
+<div class="p-8 border border-border-dark rounded-xl bg-gradient-to-br from-card-dark to-background-dark flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">policy</span>
+<h3 class="text-lg font-black uppercase tracking-tight">Integrity Hotline</h3>
+</div>
+<p class="text-slate-400 text-sm leading-relaxed mb-6">
+              To maintain the highest standards of the Alborz League, officials, players, and fans can anonymously report violations of the Code of Ethics or match-fixing concerns directly to the league integrity unit.
+            </p>
+</div>
+<button class="w-full py-4 bg-transparent hover:bg-primary/5 border-2 border-primary text-primary font-black uppercase italic tracking-widest transition-all rounded-lg">
+            Report Misconduct Anonymously
+          </button>
+</div>
+</section>
+</main>
+<!-- Simple Footer -->
+<footer class="mt-auto px-6 md:px-20 py-10 border-t border-border-dark bg-background-dark/50">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-3 opacity-50 grayscale hover:grayscale-0 transition-all duration-500 cursor-pointer">
+<span class="material-symbols-outlined text-2xl">sports_soccer</span>
+<span class="text-sm font-black uppercase">Alborz Professional League</span>
+</div>
+<div class="flex gap-10 text-[10px] font-black uppercase tracking-widest text-slate-500">
+<a class="hover:text-primary" href="#">Legal Notice</a>
+<a class="hover:text-primary" href="#">Terms of Play</a>
+<a class="hover:text-primary" href="#">Referee Portal</a>
+<a class="hover:text-primary" href="#">Press Kit</a>
+</div>
+<div class="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
+          © 2024 Alborz League Operations. All Rights Reserved.
+        </div>
+</div>
+</footer>
+</div>
+</body></html>

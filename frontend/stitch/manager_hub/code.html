@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Premium Team Manager Dashboard V1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0df259",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#0a110c",
+                        "surface": "#142118",
+                        "surface-accent": "#1c3224",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(13, 242, 89, 0.3);
+        }
+        .glass-panel {
+            background: rgba(20, 33, 24, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(13, 242, 89, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-72 bg-surface dark:bg-surface border-r border-primary/10 flex flex-col fixed h-full z-50">
+<div class="p-8">
+<div class="flex items-center gap-3 mb-10">
+<div class="size-10 rounded-lg bg-primary flex items-center justify-center neon-glow">
+<span class="material-symbols-outlined text-background-dark font-bold">sports_soccer</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-100">Alborz League</h1>
+<p class="text-primary text-xs font-semibold tracking-widest uppercase opacity-80">Premium Manager</p>
+</div>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-primary bg-primary/10 rounded-xl" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-medium">Squad</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">strategy</span>
+<span class="font-medium">Tactics</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-medium">Fixtures</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium">Statistics</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-8">
+<div class="bg-surface-accent rounded-xl p-4 border border-primary/5">
+<div class="flex items-center gap-3 mb-3">
+<div class="size-8 rounded-full bg-slate-700 overflow-hidden" data-alt="Manager profile avatar photo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCvgQv_EH6JT2oj1trKt8KNNsi1hv22zu4ICQTl5dQA8pvP3SbJS0EyBHUvoAWq2kUhNUHuwRrZmgIhnTuOk1ajK84yrFgjpj9kM0qpWyht0x4iSHh7FMIb-JbmPTS_76lG_-YmawXMKOC3ACIH3fm1Bho4ldisqW81fCDAx3TyeeAT1-OBlv0XrX3t1LvxHWCr0A7lLwuhcaI07IQMbnwBSTqN_xIa7Xwi0TFvNm6k2jqpouGNRdOJ9fE5y15XMJdshgiHpqAAbmGh')"></div>
+<div>
+<p class="text-sm font-semibold text-slate-100">Ali Rezai</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-tighter">Head Coach</p>
+</div>
+</div>
+<button class="w-full text-xs text-slate-400 border border-slate-600 rounded-lg py-2 hover:bg-slate-700 transition-all">Sign Out</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-72 p-10">
+<!-- Header Section -->
+<header class="flex justify-between items-center mb-10">
+<div>
+<h2 class="text-4xl font-black tracking-tight text-slate-100">My Squad</h2>
+<p class="text-slate-400 mt-1">Manage your professional roster and player status.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 bg-surface-accent border border-primary/20 px-4 py-2 rounded-xl text-slate-200 hover:bg-surface transition-all">
+<span class="material-symbols-outlined text-xl">filter_list</span>
+<span class="text-sm font-medium">Filter</span>
+</button>
+<button class="flex items-center gap-2 bg-primary text-background-dark font-bold px-6 py-3 rounded-xl neon-glow hover:scale-[1.02] transition-transform active:scale-95">
+<span class="material-symbols-outlined">person_add</span>
+<span class="text-sm uppercase tracking-wide">Register Player</span>
+</button>
+</div>
+</header>
+<!-- Stats Overview -->
+<div class="grid grid-cols-4 gap-6 mb-10">
+<div class="glass-panel p-6 rounded-2xl">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<span class="text-primary text-xs font-bold font-mono">+2 New</span>
+</div>
+<p class="text-slate-400 text-sm font-medium">Total Players</p>
+<p class="text-3xl font-black text-slate-100 mt-1">24</p>
+</div>
+<div class="glass-panel p-6 rounded-2xl">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+</div>
+<span class="text-slate-400 text-xs font-bold font-mono">Stable</span>
+</div>
+<p class="text-slate-400 text-sm font-medium">Avg. Age</p>
+<p class="text-3xl font-black text-slate-100 mt-1">26.4</p>
+</div>
+<div class="glass-panel p-6 rounded-2xl">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<span class="text-red-400 text-xs font-bold font-mono">-1.2%</span>
+</div>
+<p class="text-slate-400 text-sm font-medium">Squad Value</p>
+<p class="text-3xl font-black text-slate-100 mt-1">$14.2M</p>
+</div>
+<div class="glass-panel p-6 rounded-2xl border-primary/40 bg-primary/5">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<span class="text-primary text-xs font-bold font-mono">100% Verified</span>
+</div>
+<p class="text-slate-400 text-sm font-medium">Active Status</p>
+<p class="text-3xl font-black text-primary mt-1">21/24</p>
+</div>
+</div>
+<!-- Roster Table Container -->
+<div class="glass-panel rounded-2xl overflow-hidden">
+<div class="p-6 border-b border-primary/10 flex justify-between items-center bg-surface/50">
+<h3 class="font-bold text-lg text-slate-100">Team Roster</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-xl">search</span>
+<input class="bg-surface-accent border border-primary/10 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-primary/50 text-slate-200 w-64" placeholder="Search players..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-slate-400 text-xs uppercase tracking-widest bg-surface/30">
+<th class="px-6 py-4 font-semibold">Player</th>
+<th class="px-6 py-4 font-semibold">Number</th>
+<th class="px-6 py-4 font-semibold">Position</th>
+<th class="px-6 py-4 font-semibold">Legitimation ID</th>
+<th class="px-6 py-4 font-semibold">Status</th>
+<th class="px-6 py-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<!-- Player Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 border-2 border-primary/20 p-0.5 overflow-hidden">
+<div class="w-full h-full rounded-full bg-center bg-cover" data-alt="Action shot of player 1 profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgZT4op2cmdq7EY9LkrKkZXV0uDTnpDybwur_MG3129vF08CK9Dt-wwBfOwodHSvqWRzg4hEUWxlqtNTKUEsxyBHfFO8TQDGwA9DM8QZtgvmIle-jUCNq9W8BzQtDQE1jWnebqhb7eG84TTAIwZRpMmVSO9IXzZ9QJ3Bm5B9k6ff5M6zSDrKAo802m7Hgukzgr_7_LgBttv5QLhuqmKAwND8x_FLaxrDuEDXzJ5QRfekj2vgIQyS8DH0PVyJATEypdB0cL9lKwNsZ1')"></div>
+</div>
+<div>
+<p class="font-bold text-slate-100">Aria Samadi</p>
+<p class="text-xs text-slate-500">National Team</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-primary font-bold text-lg">09</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-md bg-surface-accent border border-primary/30 text-primary text-xs font-black">FWD</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">badge</span>
+<span class="text-xs font-medium text-slate-300">ID-8821</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary neon-glow"></div>
+<span class="text-sm font-semibold text-slate-200">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Player Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 border-2 border-primary/20 p-0.5 overflow-hidden">
+<div class="w-full h-full rounded-full bg-center bg-cover" data-alt="Action shot of player 2 profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA6kzJnbwemXmoNOadX9aJakZpn-0jxWDLyq64wqV1_JQpyH4u3Hza9olSja95o8xypivp9RsjtbZD3D0pyVl5XDtCycaOIULgiCS56ldeivOEK5HbFOBi_oGl4ux-3qyCXY4d3fZ622i-KVlsQdfLKz2jWHEhyCfUUfo6FmUSoy_i7EXPiYKj52g4tuwsQtaWGoeaxGAkjEsWALYWxKZ0lr_34btkLPTHigGHsyr5-4MP1M212VFw2fNL0BY3MgBYe3Z3pXAdolaYZ')"></div>
+</div>
+<div>
+<p class="font-bold text-slate-100">Navid Karimi</p>
+<p class="text-xs text-slate-500">Under-23 Elite</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-primary font-bold text-lg">10</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-md bg-surface-accent border border-primary/30 text-primary text-xs font-black">MID</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">badge</span>
+<span class="text-xs font-medium text-slate-300">ID-9932</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary neon-glow"></div>
+<span class="text-sm font-semibold text-slate-200">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Player Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 border-2 border-primary/20 p-0.5 overflow-hidden">
+<div class="w-full h-full rounded-full bg-center bg-cover" data-alt="Action shot of player 3 profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCHHJyBL4LYpyhLBn5s55_vpVFZTTnV_0yB2YzvPqYR4_zuk0VcyZQ50tztHN49Vic_DpbwXA8ob3R2I-Gp_9mapQJlcBmcchCUasyL4PnRhIzYeNg5-pHg0xSgKEVjJZSFKZuA-PPlReG-CDNp7HG2X93BFk-JrrC9K9eLXZWuDSsntQEH1EE3YZBZQqwU_KH-XbUOjg5inKRMFcPcZV3XbUd3uPRg-zdn2REn41CJ_gOKwSrho9HxAhmrd3rL8nydc5Pv0dlh6YLA')"></div>
+</div>
+<div>
+<p class="font-bold text-slate-100">Sina Ebadi</p>
+<p class="text-xs text-slate-500">Veteran Core</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-primary font-bold text-lg">04</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-md bg-surface-accent border border-primary/30 text-primary text-xs font-black">DEF</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">badge</span>
+<span class="text-xs font-medium text-slate-300">ID-1104</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary neon-glow"></div>
+<span class="text-sm font-semibold text-slate-200">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Player Row 4 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 border-2 border-primary/20 p-0.5 overflow-hidden">
+<div class="w-full h-full rounded-full bg-center bg-cover" data-alt="Action shot of player 4 profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDFc3Wf2kjJhkTXkyRoU3xNmUxJ2fcZxvboXcWTtwPQ-chTYL3_cJBKeKmUqi9tHgsTPyR28kw7yNvIY5AW05klTCEOwVGzcjNHZEhfrQLaWiW80Uo2El98_IREZQUatu_SJwRsnQl9ErYDLJgzFNP0IDqWP2u1vGn29QHi3cbdW-f8lxPdLrsqho9mxgww_L2hKE7BseS3yMgyeDKZwzPOYsJz5jDalOQUgiFmCnYB6aMim3Ah_y-JMGyDKMa8bPwP-_cZL0Z7KUK')"></div>
+</div>
+<div>
+<p class="font-bold text-slate-100">Mehrdad Rad</p>
+<p class="text-xs text-slate-500">Primary Starter</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-primary font-bold text-lg">01</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-md bg-surface-accent border border-primary/30 text-primary text-xs font-black">GK</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">badge</span>
+<span class="text-xs font-medium text-slate-300">ID-5542</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary neon-glow"></div>
+<span class="text-sm font-semibold text-slate-200">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Player Row 5 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 border-2 border-primary/20 p-0.5 overflow-hidden">
+<div class="w-full h-full rounded-full bg-center bg-cover" data-alt="Action shot of player 5 profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAwtdDTLgb5CO7ghqYrpxFgjMPNr6BnhrV1VXQBDr43AMJykt5g7QwohggiSC4PzdxF-vIpIhwV_QLAokeK8Wn_41V-2HHtiirb-Xk2ADA9Jk9avvW8lnLF_uog5A4Ig5CpIJCbfYWgUSYg09LsLIUMPqXqUCyCK28UAU77dDI02PWIf-quzHroMvE8R4gSngHk6Gy3prAsDsh796-7GEcmPx_MLjOy9GYVqaX8CnTiITKJvhGSNKq-5GtfexBP1EvXwbyFrAiWRWkQ')"></div>
+</div>
+<div>
+<p class="font-bold text-slate-100">Kaveh Azadi</p>
+<p class="text-xs text-slate-500">Benched</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-primary font-bold text-lg">07</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-md bg-surface-accent border border-primary/30 text-primary text-xs font-black">FWD</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">badge</span>
+<span class="text-xs font-medium text-slate-300">ID-2231</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
+<span class="text-sm font-semibold text-slate-200">Suspended</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 border-t border-primary/10 bg-surface/30 flex justify-between items-center">
+<p class="text-xs text-slate-400">Showing 5 of 24 players registered in the league database.</p>
+<div class="flex items-center gap-2">
+<button class="size-8 rounded bg-surface-accent border border-primary/10 flex items-center justify-center hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="size-8 rounded bg-primary text-background-dark font-bold text-xs">1</button>
+<button class="size-8 rounded bg-surface-accent border border-primary/10 text-xs text-slate-400 hover:text-primary transition-colors">2</button>
+<button class="size-8 rounded bg-surface-accent border border-primary/10 text-xs text-slate-400 hover:text-primary transition-colors">3</button>
+<button class="size-8 rounded bg-surface-accent border border-primary/10 flex items-center justify-center hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Action Floating Button (Optional but Premium touch) -->
+<div class="fixed bottom-10 right-10">
+<button class="size-16 rounded-full bg-primary text-background-dark flex items-center justify-center neon-glow shadow-2xl hover:rotate-90 transition-transform duration-300 active:scale-90">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+</div>
+</main>
+</div>
+</body></html>

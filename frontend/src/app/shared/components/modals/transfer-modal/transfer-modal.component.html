@@ -1,0 +1,84 @@
+<div class="p-6 space-y-8">
+    <!-- Player Summary -->
+    <div
+        class="flex items-center gap-4 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-700">
+        <div
+            class="size-16 rounded-xl overflow-hidden shrink-0 border-2 border-white dark:border-slate-700 shadow-sm bg-slate-200 dark:bg-slate-700 flex items-center justify-center">
+            <app-avatar [imageUrl]="request?.player?.photoUrl" [name]="(request?.player?.firstName || '') + ' ' + (request?.player?.lastName || '')" fontSize="1.25rem" />
+        </div>
+        <div class="flex-1">
+            <div class="flex justify-between items-start">
+                <h4 class="text-xl font-black tracking-tight uppercase">{{ request.player?.firstName }} {{
+                    request.player?.lastName }}</h4>
+                <span
+                    class="text-[10px] font-black px-2 py-0.5 bg-slate-200 dark:bg-slate-700 rounded text-slate-600 dark:text-slate-300 uppercase tracking-widest">
+                    {{ request.player?.position || 'PLAYER' }}
+                </span>
+            </div>
+            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mt-1">ID: #{{
+                request.player?.registrationNumber || 'AL-0000' }}</p>
+        </div>
+    </div>
+
+    <!-- Transfer Flow -->
+    <div class="relative flex items-center justify-between px-4">
+        <!-- Team A -->
+        <div class="flex flex-col items-center gap-2 z-10 w-32">
+            <div
+                class="size-16 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center border-2 border-slate-100 dark:border-slate-700 shadow-sm">
+                <app-avatar [imageUrl]="request.fromTeam?.logoUrl" [name]="request.fromTeam?.name || ''" fontSize="1.1rem" objectFit="contain" />
+            </div>
+            <span class="text-[10px] font-black text-slate-400 text-center uppercase tracking-widest">Current
+                Team</span>
+            <span class="text-xs font-black truncate w-full text-center uppercase">{{ request.fromTeam?.name }}</span>
+        </div>
+
+        <!-- Connection -->
+        <div
+            class="absolute left-1/2 -translate-x-1/2 top-8 h-[2px] w-full max-w-[120px] bg-slate-100 dark:bg-slate-800">
+            <div class="h-full bg-primary w-1/2 animate-pulse"></div>
+        </div>
+
+        <!-- Arrow Icon -->
+        <div
+            class="size-10 bg-primary rounded-full flex items-center justify-center text-slate-900 shadow-lg shadow-primary/20 z-20">
+            <span class="material-symbols-outlined text-lg font-black">trending_flat</span>
+        </div>
+
+        <!-- Team B -->
+        <div class="flex flex-col items-center gap-2 z-10 w-32">
+            <div
+                class="size-16 rounded-full bg-primary/5 flex items-center justify-center border-2 border-primary/20 shadow-sm">
+                <span class="material-symbols-outlined text-primary text-3xl">token</span>
+            </div>
+            <span class="text-[10px] font-black text-primary text-center uppercase tracking-widest">Target Team</span>
+            <span class="text-xs font-black truncate w-full text-center uppercase">{{ request.toTeam?.name }}</span>
+        </div>
+    </div>
+
+    <!-- Market Conditions -->
+    <div class="space-y-3">
+        <div
+            class="flex items-center justify-between p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Requested on</span>
+            <span class="text-sm font-black">{{ request.requestedDate | date:'mediumDate' }}</span>
+        </div>
+        <div class="flex items-center justify-between p-4 rounded-xl border border-primary/10 bg-primary/5">
+            <span class="text-xs font-bold text-primary uppercase tracking-widest">Transfer Fee</span>
+            <span class="text-sm font-black text-primary uppercase">Standard Procedure</span>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="p-6 bg-slate-50 dark:bg-slate-800/20 flex gap-4">
+    <button (click)="onCancel()"
+        class="flex-1 px-6 py-4 rounded-2xl border border-slate-200 dark:border-slate-700 font-black text-[11px] uppercase tracking-widest text-slate-500 hover:bg-white dark:hover:bg-slate-800 transition-all">
+        Cancel Action
+    </button>
+    <button (click)="onConfirm()"
+        class="flex-[2] px-6 py-4 rounded-2xl bg-primary text-slate-900 font-black text-[11px] uppercase tracking-widest hover:brightness-105 active:scale-[0.98] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2">
+        <span>Confirm Transfer</span>
+        <span class="material-symbols-outlined text-lg">check_circle</span>
+    </button>
+</div>

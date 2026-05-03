@@ -1,0 +1,220 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+        Competition Structure
+      </h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Manage leagues, seasons and series divisions.
+      </p>
+    </div>
+    <button
+      (click)="openCreateLeagueModal()"
+      class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl font-bold hover:bg-primary/90 transition-colors"
+    >
+      <span class="material-symbols-outlined text-sm">add</span>
+      New League
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <div class="grid gap-4">
+      @for (i of [1, 2, 3]; track i) {
+        <div class="h-20 bg-slate-100 dark:bg-slate-800/50 rounded-xl animate-pulse"></div>
+      }
+    </div>
+  } @else {
+
+    <!-- Leagues Row -->
+    <div class="flex flex-wrap gap-3">
+      @for (league of leagues(); track league.id) {
+        <button
+          (click)="selectLeague(league.id)"
+          [class]="selectedLeagueId() === league.id
+            ? 'px-5 py-3 rounded-xl font-bold text-sm border-2 border-primary bg-primary/10 text-primary transition-all'
+            : 'px-5 py-3 rounded-xl font-bold text-sm border-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-primary/50 transition-all'"
+        >
+          {{ league.name }}
+        </button>
+      }
+      @if (leagues().length === 0) {
+        <p class="text-sm text-slate-500 dark:text-slate-400">No leagues yet. Create one to get started.</p>
+      }
+    </div>
+
+    <!-- Selected League Detail -->
+    @if (selectedLeague(); as league) {
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-6">
+
+        <!-- League Header -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-black text-slate-900 dark:text-white">{{ league.name }}</h3>
+            @if (league.description) {
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">{{ league.description }}</p>
+            }
+          </div>
+          <div class="flex items-center gap-2">
+            <button (click)="openEditLeagueModal(league)" class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit League">
+              <span class="material-symbols-outlined text-[20px]">edit</span>
+            </button>
+            <button (click)="deleteLeague(league)" class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete League">
+              <span class="material-symbols-outlined text-[20px]">delete</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Seasons Row -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Seasons</h4>
+            <button (click)="openCreateSeasonModal()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary/10 rounded-lg transition-colors">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              Add Season
+            </button>
+          </div>
+
+          @if (seasons().length === 0) {
+            <p class="text-sm text-slate-400 dark:text-slate-600">No seasons configured for this league.</p>
+          } @else {
+            <div class="flex flex-wrap gap-2">
+              @for (season of seasons(); track season.id) {
+                <button
+                  (click)="selectSeason(season.id)"
+                  [class]="selectedSeasonId() === season.id
+                    ? 'relative px-4 py-2 rounded-lg text-xs font-bold border-2 border-primary bg-primary/10 text-primary transition-all'
+                    : 'relative px-4 py-2 rounded-lg text-xs font-bold border-2 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-primary/50 transition-all'"
+                >
+                  {{ season.name }}
+                  @if (season.isActive) {
+                    <span class="ml-1.5 inline-block size-2 rounded-full bg-green-500 align-middle"></span>
+                  }
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Selected Season Detail -->
+        @if (selectedSeason(); as season) {
+          <div class="border-t border-slate-200 dark:border-slate-800 pt-6 space-y-4">
+
+            <!-- Season Header -->
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <h4 class="text-sm font-black text-slate-900 dark:text-white">{{ season.name }}</h4>
+                <span [class]="season.isActive
+                  ? 'inline-flex px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                  : 'inline-flex px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'">
+                  {{ season.isActive ? 'Active' : 'Inactive' }}
+                </span>
+                <span class="text-xs text-slate-400">Max Squad: {{ season.maxSquadSize }}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button (click)="toggleSeasonActive(season)"
+                  [class]="season.isActive
+                    ? 'p-2 text-green-500 hover:bg-green-500/10 rounded-lg transition-colors'
+                    : 'p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors'"
+                  [title]="season.isActive ? 'Deactivate Season' : 'Activate Season'">
+                  <span class="material-symbols-outlined text-[20px]">{{ season.isActive ? 'toggle_on' : 'toggle_off' }}</span>
+                </button>
+                <button (click)="openEditSeasonModal(season)" class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit Season">
+                  <span class="material-symbols-outlined text-[20px]">edit</span>
+                </button>
+                <button (click)="deleteSeason(season)" class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete Season">
+                  <span class="material-symbols-outlined text-[20px]">delete</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Series Table -->
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Series / Divisions</h4>
+              <button (click)="openCreateSeriesModal()"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary/10 rounded-lg transition-colors">
+                <span class="material-symbols-outlined text-[16px]">add</span>
+                Add Series
+              </button>
+            </div>
+
+            @if (seriesList().length === 0) {
+              <div class="text-center py-8">
+                <div class="inline-flex items-center justify-center size-12 rounded-full bg-slate-100 dark:bg-slate-800 mb-3">
+                  <span class="material-symbols-outlined text-slate-400">format_list_numbered</span>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">No series created for this season.</p>
+              </div>
+            } @else {
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/50 border-y border-slate-200 dark:border-slate-700">
+                      <th class="px-4 py-3 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Name</th>
+                      <th class="px-4 py-3 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Tier</th>
+                      <th class="px-4 py-3 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Teams</th>
+                      <th class="px-4 py-3 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Prom.</th>
+                      <th class="px-4 py-3 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Releg.</th>
+                      <th class="px-4 py-3 text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Playoff</th>
+                      <th class="px-4 py-3 text-right text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                    @for (series of seriesList(); track series.id) {
+                      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/25 transition-colors group">
+                        <td class="px-4 py-3">
+                          <span class="font-medium text-slate-900 dark:text-white">{{ series.name }}</span>
+                        </td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center justify-center size-6 rounded-md bg-primary/10 text-primary text-xs font-black">
+                            {{ series.level }}
+                          </span>
+                        </td>
+                        <td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400">
+                          {{ series.teams?.length || 0 }}
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                          @if (series.promotionCount > 0) {
+                            <span class="text-green-600 dark:text-green-400 font-bold">{{ series.promotionCount }}</span>
+                          } @else {
+                            <span class="text-slate-400">-</span>
+                          }
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                          @if (series.relegationCount > 0) {
+                            <span class="text-red-500 dark:text-red-400 font-bold">{{ series.relegationCount }}</span>
+                          } @else {
+                            <span class="text-slate-400">-</span>
+                          }
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                          @if (series.playoffCount > 0) {
+                            <span class="text-amber-500 dark:text-amber-400 font-bold">{{ series.playoffCount }}</span>
+                          } @else {
+                            <span class="text-slate-400">-</span>
+                          }
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                          <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button (click)="openEditSeriesModal(series)" class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit Series">
+                              <span class="material-symbols-outlined text-[18px]">edit</span>
+                            </button>
+                            <button (click)="deleteSeries(series)" class="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete Series">
+                              <span class="material-symbols-outlined text-[18px]">delete</span>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

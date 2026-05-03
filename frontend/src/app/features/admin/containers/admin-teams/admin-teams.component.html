@@ -1,0 +1,120 @@
+<div class="p-8">
+  <!-- <pre class="text-[8px] bg-slate-900 text-green-400 p-4 rounded-xl overflow-auto max-h-48 mb-6 border border-primary/20">{{ vm().leagues | json }}</pre> -->
+  <div class="mb-8 flex items-center justify-between">
+    <div>
+      <h2
+        class="text-3xl font-black text-slate-900 dark:text-white tracking-tight"
+      >
+        Teams & Players
+      </h2>
+      <p class="text-slate-500 dark:text-primary/60 font-medium">
+        Manage league clubs and player registrations.
+      </p>
+    </div>
+    <div class="flex gap-4">
+      <button
+        (click)="addTeam()"
+        class="px-4 py-2 bg-primary text-slate-900 font-bold text-sm rounded-xl hover:shadow-[0_0_15px_rgba(13,242,89,0.4)] transition-all"
+      >
+        New Team
+      </button>
+    </div>
+  </div>
+
+  <div class="space-y-12">
+    @for (league of vm().leagues; track league.id) {
+      <section>
+        <div class="mb-6 pb-2 border-b border-slate-200 dark:border-primary/20">
+          <h3
+            class="text-2xl font-black uppercase tracking-tighter text-slate-800 dark:text-primary"
+          >
+            {{ league.name }}
+          </h3>
+        </div>
+
+        @for (season of league.seasons; track season.id) {
+          @for (series of season.series; track series.id) {
+            <div class="mb-8 last:mb-0">
+              <div class="flex items-center gap-3 mb-4">
+                <span
+                  class="px-2 py-0.5 bg-primary text-slate-900 text-[10px] font-black rounded uppercase"
+                >
+                  {{ season.name }}
+                </span>
+                <h4
+                  class="text-sm font-black uppercase tracking-widest text-slate-500 dark:text-slate-400"
+                >
+                  {{ series.name }}
+                </h4>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @for (team of series.teams; track team.id) {
+                  <div
+                    class="bg-white dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-primary/10 p-6 hover:border-primary transition-all group shadow-sm"
+                  >
+                    <div class="flex items-center gap-4 mb-4">
+                      <div
+                        class="size-16 rounded-xl bg-slate-100 dark:bg-slate-800 p-2 flex items-center justify-center border border-slate-200 dark:border-primary/10"
+                      >
+                        <app-avatar [imageUrl]="team.logoUrl" [name]="team.name" fontSize="1.1rem" objectFit="contain" />
+                      </div>
+                      <div>
+                        <h3 class="font-black text-lg uppercase tracking-tight">
+                          {{ team.name }}
+                        </h3>
+                        <p
+                          class="text-[10px] text-slate-400 font-black uppercase tracking-widest"
+                        >
+                          {{ team.equipmentColor || "Elite Club" }}
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-primary/5"
+                    >
+                      <div class="flex flex-col">
+                        <span
+                          class="text-[10px] text-slate-500 uppercase font-black"
+                          >Capacity</span
+                        >
+                        <span class="font-bold text-sm">24 Players</span>
+                      </div>
+                      <button
+                        (click)="teamDetails(team)"
+                        class="text-primary text-[10px] font-black tracking-widest group-hover:translate-x-1 transition-transform uppercase"
+                      >
+                        DETAILS
+                      </button>
+                    </div>
+                  </div>
+                } @empty {
+                  <div
+                    class="col-span-full py-12 text-center text-slate-400 bg-slate-50 dark:bg-slate-800/20 rounded-2xl border border-dashed border-slate-200 dark:border-primary/5"
+                  >
+                    <p class="font-bold uppercase tracking-widest text-[10px]">
+                      No teams in this series.
+                    </p>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        }
+      </section>
+    } @empty {
+      @if (!vm().isLoading) {
+        <div
+          class="py-24 text-center text-slate-400 bg-white dark:bg-slate-900/50 rounded-2xl border border-dashed border-slate-300 dark:border-primary/10"
+        >
+          <span class="material-symbols-outlined text-5xl mb-3 opacity-20"
+            >inventory</span
+          >
+          <p class="font-bold uppercase tracking-widest text-xs">
+            No leagues or series registered.
+          </p>
+        </div>
+      }
+    }
+  </div>
+</div>

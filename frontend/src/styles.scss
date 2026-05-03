@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap");
+
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --scrollbar-thumb: rgba(13, 242, 89, 0.5);
+  --scrollbar-thumb-hover: rgba(13, 242, 89, 0.9);
+}
+
+body {
+  font-family: "Lexend", sans-serif;
+}
+
+.neon-glow {
+  box-shadow: 0 0 15px rgba(13, 242, 89, 0.3);
+}
+
+.glass-panel {
+  background: rgba(20, 33, 24, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(13, 242, 89, 0.1);
+}
+
+*,
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar,
+html::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+*::-webkit-scrollbar-track,
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb,
+html::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

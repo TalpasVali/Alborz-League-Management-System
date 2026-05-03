@@ -1,0 +1,367 @@
+<div class="min-h-screen bg-[#221010]">
+<div class="max-w-7xl mx-auto px-6 py-10">
+  <!-- Hero Header Section -->
+  <div
+    class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-l-4 border-[#ec1313] pl-6"
+  >
+    <div>
+      <h1
+        class="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-2"
+      >
+        Disciplinary <span class="text-[#ec1313]">&</span> Sanctions
+      </h1>
+      <p class="text-slate-400 text-lg max-w-2xl font-light">
+        Official public record of match sanctions, integrity decisions, and
+        player conduct reports for the current championship season.
+      </p>
+    </div>
+    <button
+      class="flex items-center gap-2 bg-[#2d1616] hover:bg-[#482323] border border-[#482323] px-5 py-3 rounded-lg text-sm font-bold uppercase transition-all"
+    >
+      <span class="material-symbols-outlined text-lg">download</span>
+      Seasonal Report
+    </button>
+  </div>
+
+  <!-- Navigation Breadcrumb & Tabs -->
+  <div class="flex flex-col gap-6 mb-8">
+    <div
+      class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500"
+    >
+      <a
+        class="hover:text-[#ec1313] transition-colors cursor-pointer"
+        routerLink="/fan/home"
+        >Home</a
+      >
+      <span class="material-symbols-outlined text-sm">chevron_right</span>
+      <span class="text-slate-300">Sanctions Log</span>
+    </div>
+    <!-- Leagues Row -->
+    <div
+      class="flex gap-2 overflow-x-auto pb-2 mb-2 scrollbar-hide border-b border-[#482323]"
+    >
+      @for (group of vm().seriesGroups; track group.level) {
+        <button
+          (click)="facade.selectSeriesGroup(group.level)"
+          class="px-6 py-3 text-sm font-bold uppercase tracking-tighter transition-colors"
+          [ngClass]="{
+            'border-b-2 border-[#ec1313] text-white bg-[#ec1313]/10 rounded-t-lg':
+              vm().selectedSeriesGroupId === group.level,
+            'text-slate-500 hover:text-white':
+              vm().selectedSeriesGroupId !== group.level,
+          }"
+        >
+          {{ group.name }}
+        </button>
+      }
+    </div>
+
+    <!-- Series Row -->
+    <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+      @for (series of vm().series; track series.id) {
+        <button
+          (click)="facade.selectSeries(series.id)"
+          class="px-4 py-2 text-xs font-bold uppercase tracking-tighter transition-all rounded-lg"
+          [ngClass]="{
+            'bg-[#2d1616] border border-[#ec1313] text-[#ec1313]':
+              vm().selectedSeriesId === series.id,
+            'bg-[#221010] border border-[#482323] text-slate-500 hover:text-white':
+              vm().selectedSeriesId !== series.id,
+          }"
+        >
+          {{ series.name }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Main Sanctions Table Container -->
+  <div
+    class="bg-[#2d1616] rounded-xl border border-[#482323] overflow-hidden shadow-2xl"
+  >
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-[#221010]/50 border-b border-[#482323]">
+            <th
+              class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500"
+            >
+              Player / Official
+            </th>
+            <th
+              class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500"
+            >
+              Team Badge
+            </th>
+            <th
+              class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500"
+            >
+              Violation Type
+            </th>
+            <th
+              class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500 text-center"
+            >
+              Sanction Duration
+            </th>
+            <th
+              class="px-6 py-5 text-xs font-black uppercase tracking-widest text-slate-500"
+            >
+              Effective Date
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#482323]/50">
+          @if (vm().suspensionsLoading) {
+            @for (i of [1, 2, 3, 4, 5]; track i) {
+              <tr class="border-b border-[#482323]">
+                <td colspan="5" class="px-6 py-4">
+                  <div
+                    class="h-6 bg-border-dark/50 rounded animate-pulse"
+                  ></div>
+                </td>
+              </tr>
+            }
+          } @else if (vm().filteredSuspensions.length === 0) {
+            <tr>
+              <td colspan="5" class="text-center py-16 text-slate-600">
+                <div
+                  class="size-16 bg-[#221010] rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[#482323]"
+                >
+                  <span class="material-symbols-outlined text-3xl"
+                    >check_circle</span
+                  >
+                </div>
+                <h3
+                  class="font-black text-white text-lg mb-1 uppercase tracking-tight"
+                >
+                  All Clear
+                </h3>
+                <p class="font-bold text-sm text-slate-500">
+                  No active suspensions at this time.
+                </p>
+              </td>
+            </tr>
+          } @else {
+            @for (s of paginatedSuspensions(); track s.id) {
+              <tr class="hover:bg-[#ec1313]/5 transition-colors group">
+                <!-- Player -->
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="size-9 rounded bg-[#221010] flex items-center justify-center border border-[#482323] shrink-0"
+                    >
+                      <span class="text-slate-400 font-black text-[12px]">
+                        {{
+                          getInitials(s.player?.firstName, s.player?.lastName)
+                        }}
+                      </span>
+                    </div>
+                    <div>
+                      <p
+                        class="font-bold text-slate-100 uppercase tracking-tight"
+                      >
+                        {{ s.player?.firstName ?? "" }}
+                        {{ s.player?.lastName ?? "Unknown" }}
+                      </p>
+                      <p
+                        class="text-[10px] text-slate-500 font-bold uppercase tracking-wider"
+                      >
+                        ID: #{{ s.player?.registrationNumber ?? "N/A" }}
+                      </p>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Team -->
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="size-9 rounded-full border border-[#482323] bg-[#221010] flex items-center justify-center shrink-0"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-slate-600"
+                        >shield</span
+                      >
+                    </div>
+                    <span class="text-sm font-medium uppercase text-slate-300">
+                      {{ s.player?.team?.name ?? "No Team" }}
+                    </span>
+                  </div>
+                </td>
+
+                <!-- Reason -->
+                <td class="px-6 py-4">
+                  <div
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded border"
+                    [ngClass]="
+                      getCardBadgeClass(
+                        s.reason.includes('roșu')
+                          ? 'RED_CARD'
+                          : s.reason.includes('galbene')
+                            ? 'YELLOW_CARD'
+                            : 'OTHER'
+                      )
+                    "
+                  >
+                    @if (s.reason.includes("roșu")) {
+                      <div
+                        class="w-3 h-4 bg-red-600 rounded-sm shadow-sm shadow-red-600/50"
+                      ></div>
+                    } @else if (s.reason.includes("galbene")) {
+                      <div
+                        class="w-3 h-4 bg-amber-500 rounded-sm shadow-sm shadow-amber-500/50"
+                      ></div>
+                    } @else {
+                      <span class="material-symbols-outlined text-[14px]"
+                        >warning</span
+                      >
+                    }
+                    <span
+                      class="text-xs font-black uppercase italic tracking-tighter"
+                    >
+                      {{ s.reason }}
+                    </span>
+                  </div>
+                </td>
+
+                <!-- Sanction -->
+                <td class="px-6 py-4 text-center">
+                  <span
+                    class="text-lg font-black italic"
+                    [ngClass]="!s.isServed ? 'text-[#ec1313]' : 'text-slate-500'"
+                  >
+                    {{ getSanctionDuration(s) }}
+                    <span
+                      class="text-xs uppercase text-slate-500 not-italic ml-0.5"
+                    >
+                      {{ getSanctionUnits(s) }}
+                    </span>
+                  </span>
+                </td>
+
+                <!-- Effective/Status -->
+                <td class="px-6 py-4">
+                  <div class="flex flex-col">
+                    <span class="text-sm font-bold text-slate-300 uppercase">
+                      Active
+                    </span>
+                    <span
+                      class="text-[10px] text-[#ec1313] uppercase flex items-center gap-1 mt-0.5"
+                    >
+                      <div
+                        class="size-1.5 bg-[#ec1313] rounded-full animate-pulse"
+                      ></div>
+                      Status
+                    </span>
+                  </div>
+                </td>
+
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (vm().filteredSuspensions.length > 0) {
+      <!-- Pagination/Footer -->
+      <div
+        class="px-6 py-4 border-t border-[#482323] flex items-center justify-between bg-[#221010]/20"
+      >
+      <p class="text-xs font-bold uppercase text-slate-500 tracking-wider">
+        Showing
+        <span class="text-white">{{ (currentPage() - 1) * pageSize() + 1 }}-{{ (currentPage() - 1) * pageSize() + paginatedSuspensions().length }}</span> of
+        {{ vm().filteredSuspensions.length }} decisions
+      </p>
+      
+      @if (totalPages() > 1) {
+        <div class="flex items-center gap-2">
+          <button
+            (click)="prevPage()"
+            [disabled]="currentPage() === 1"
+            class="size-8 rounded border border-[#482323] flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            [ngClass]="currentPage() !== 1 ? 'hover:bg-[#482323] text-white' : 'text-slate-600'"
+          >
+            <span class="material-symbols-outlined text-sm">chevron_left</span>
+          </button>
+          
+          @for (p of pagesArray(); track p) {
+            <button
+              (click)="goToPage(p)"
+              class="size-8 rounded text-xs font-black transition-colors"
+              [ngClass]="currentPage() === p 
+                ? 'bg-[#ec1313] text-[#221010]' 
+                : 'border border-[#482323] text-slate-500 hover:text-white'"
+            >
+              {{ p }}
+            </button>
+          }
+          
+          <button
+            (click)="nextPage()"
+            [disabled]="currentPage() === totalPages()"
+            class="size-8 rounded border border-[#482323] flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            [ngClass]="currentPage() !== totalPages() ? 'hover:bg-[#482323] text-white' : 'text-slate-600'"
+          >
+            <span class="material-symbols-outlined text-sm">chevron_right</span>
+          </button>
+        </div>
+      }
+    </div>
+  }
+  </div>
+
+  <!-- Official Notes Section -->
+  <section class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="p-8 border border-[#482323] rounded-xl bg-[#2d1616]">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="material-symbols-outlined text-[#ec1313]">description</span>
+        <h3 class="text-lg font-black uppercase tracking-tight text-white">
+          Official Guidance
+        </h3>
+      </div>
+      <div class="space-y-4 text-slate-400 text-sm leading-relaxed">
+        <p>
+          Under <span class="text-slate-200 font-semibold">Article 4.2</span> of
+          the Alborz League Disciplinary Code, all automatic red card
+          suspensions must be served in the next immediate competitive
+          fixture(s) across any division.
+        </p>
+        <p>
+          Appeals must be submitted within 48 hours of match completion to the
+          Disciplinary Review Committee (DRC) along with the required
+          administrative processing fee.
+        </p>
+        <ul class="list-disc pl-5 space-y-2 mt-2 font-medium">
+          <li>Direct Red Card: Minimum 2-match ban</li>
+          <li>Violent Conduct: 3-5 matches + financial penalty</li>
+          <li>Dissent/Misconduct: Variable pending report</li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="p-8 border border-[#482323] rounded-xl bg-gradient-to-br from-[#2d1616] to-[#221010] flex flex-col justify-between"
+    >
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <span class="material-symbols-outlined text-[#ec1313]">policy</span>
+          <h3 class="text-lg font-black uppercase tracking-tight text-white">
+            Integrity Hotline
+          </h3>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+          To maintain the highest standards of the Alborz League, officials,
+          players, and fans can anonymously report violations of the Code of
+          Ethics or match-fixing concerns directly to the league integrity unit.
+        </p>
+      </div>
+      <button
+        class="w-full py-4 bg-transparent hover:bg-[#ec1313]/5 border-2 border-[#ec1313] text-[#ec1313] font-black uppercase italic tracking-widest transition-all rounded-lg"
+      >
+        Report Misconduct Anonymously
+      </button>
+    </div>
+  </section>
+</div>
+</div>

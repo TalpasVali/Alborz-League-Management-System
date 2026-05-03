@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alborz League | Transfer System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0df259",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-blur {
+            backdrop-filter: blur(12px);
+            background-color: rgba(245, 248, 246, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased min-h-screen">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3 sticky top-0 z-40">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-8 flex items-center justify-center bg-primary rounded-lg">
+<span class="material-symbols-outlined text-background-dark">sports_soccer</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight">Alborz League</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-medium" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-medium" href="#">Teams</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-medium" href="#">Players</a>
+<a class="text-primary text-sm font-bold" href="#">Transfers</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm font-medium" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<label class="hidden sm:flex items-stretch rounded-xl h-10 bg-slate-100 dark:bg-slate-800 px-3">
+<span class="material-symbols-outlined flex items-center text-slate-400">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search markets..."/>
+</label>
+<div class="flex gap-2">
+<button class="size-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-10 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar male" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcl07dwwHYKuI6lTU4kB4q4FrXX-gwzrbjVpypd15NWiqaAW5iNik5DOHI0zz8EGxWH3kqEgW1T4_QPMAM0oXvoJ8pI3brKXCniUeo51hf_5xvXpbbRhRwrUozH_DHCDIQVeFBufwWroEQd10wkmfJEKRyuj1K6YYn_wChYEyjZ0yE8Qse-6u-KvooqYcaY40Qyx5RWKQNO-n3yYAnqKAI4MssEkUEt-uiCl8ADXpnnBWAYVxIzAblR7Zw-yfeuSH-pvmBQAddV-2X"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content (Blurred Background) -->
+<main class="flex-1 p-8 relative">
+<!-- Background Decorative Elements -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+<div class="absolute -top-24 -left-24 size-96 bg-primary rounded-full blur-[120px]"></div>
+<div class="absolute bottom-24 right-24 size-96 bg-primary rounded-full blur-[120px]"></div>
+</div>
+<!-- Dashboard Content Placeholder -->
+<div class="max-w-6xl mx-auto space-y-8">
+<div class="flex items-end justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="text-primary font-bold tracking-widest text-xs uppercase">Management Portal</span>
+</div>
+<h1 class="text-4xl font-bold tracking-tight">Transfer Center</h1>
+</div>
+<div class="flex gap-2">
+<span class="flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                            WINDOW OPEN
+                        </span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 opacity-40 grayscale pointer-events-none">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-slate-500 text-sm font-medium">Active Listings</p>
+<h3 class="text-3xl font-bold mt-1">1,284</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-slate-500 text-sm font-medium">Market Valuation</p>
+<h3 class="text-3xl font-bold mt-1">$450.2M</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-slate-500 text-sm font-medium">Negotiations</p>
+<h3 class="text-3xl font-bold mt-1">12</h3>
+</div>
+</div>
+</div>
+<!-- MODAL OVERLAY -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+<!-- Modal Container -->
+<div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 transform scale-100">
+<!-- Modal Header -->
+<div class="px-6 py-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">published_with_changes</span>
+</div>
+<div>
+<h3 class="text-lg font-bold">Transfer Modal</h3>
+<p class="text-xs text-slate-500 font-medium">Initiate Player Move</p>
+</div>
+</div>
+<button class="text-slate-400 hover:text-slate-600 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-6">
+<!-- Player Summary -->
+<div class="flex items-center gap-4 mb-8 bg-background-light dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700">
+<div class="size-16 rounded-lg overflow-hidden shrink-0 border-2 border-white dark:border-slate-700 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Professional athlete profile portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnoPfscD5V7SpGh668sSMlft6KcRqMhSIjtC2CWTmPup95Eg07jx4CeHz0DWY5U5-wwjDnTIGSUBQYLkW7aIejcn86gwIeanGMJxOFVIJDcdOajxxoDWyP_S9iCVGajXZoQ1eakyrpc24MKp2KivANLkZcH7q-hi3K4Yruc17HvwaA7Eu9gwZCeO8rsstW5rKwcd1XO8N0fiQxzMZlKn9b3Rj7c9hWafeoUZSWvSk3V0mPZbLYJz4LBrtRhIQHXgbJ4sAsuBeSPXnI"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-xl font-bold">Arash Mansouri</h4>
+<span class="text-xs font-bold px-2 py-0.5 bg-slate-200 dark:bg-slate-700 rounded text-slate-600 dark:text-slate-300">FWD</span>
+</div>
+<p class="text-sm text-slate-500">Valuation: <span class="text-slate-900 dark:text-slate-200 font-semibold">$12.5M</span></p>
+</div>
+</div>
+<!-- Transfer Flow -->
+<div class="relative flex items-center justify-between mb-8">
+<!-- Team A -->
+<div class="flex flex-col items-center gap-2 z-10 w-32">
+<div class="size-14 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center border-2 border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-slate-400 text-3xl">shield</span>
+</div>
+<span class="text-xs font-bold text-slate-500 text-center uppercase tracking-wider">Current Team</span>
+<span class="text-sm font-semibold truncate w-full text-center">Tehran Tigers</span>
+</div>
+<!-- Connection Line -->
+<div class="absolute left-1/2 -translate-x-1/2 top-7 h-[2px] w-full max-w-[200px] bg-slate-200 dark:bg-slate-800 overflow-hidden">
+<div class="h-full bg-primary w-1/2 animate-pulse"></div>
+</div>
+<!-- Arrow Icon -->
+<div class="size-8 bg-primary rounded-full flex items-center justify-center text-background-dark shadow-lg shadow-primary/20 z-20">
+<span class="material-symbols-outlined text-sm font-bold">trending_flat</span>
+</div>
+<!-- Team B -->
+<div class="flex flex-col items-center gap-2 z-10 w-32">
+<div class="size-14 rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/50">
+<span class="material-symbols-outlined text-primary text-3xl">token</span>
+</div>
+<span class="text-xs font-bold text-primary text-center uppercase tracking-wider">New Team</span>
+<span class="text-sm font-semibold truncate w-full text-center">Alborz Elite</span>
+</div>
+</div>
+<!-- Market Conditions -->
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 text-sm">
+<span class="text-slate-500">Contract Duration</span>
+<span class="font-bold">3 Years (2027)</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 text-sm">
+<span class="text-slate-500">Release Clause</span>
+<span class="font-bold text-primary">$18,000,000</span>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-6 bg-slate-50 dark:bg-slate-800/20 flex gap-3">
+<button class="flex-1 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                            Cancel
+                        </button>
+<button class="flex-[2] px-4 py-3 rounded-xl bg-primary text-background-dark font-bold hover:brightness-105 active:scale-[0.98] transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span>Confirm Transfer</span>
+<span class="material-symbols-outlined text-xl">check</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Sidebar (Simplified/Collapsed) -->
+<aside class="fixed left-0 top-[65px] bottom-0 w-16 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col items-center py-6 gap-8">
+<div class="size-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+</div>
+<div class="size-10 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<div class="size-10 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div class="size-10 text-primary bg-primary/5 rounded-xl flex items-center justify-center cursor-pointer border-l-2 border-primary -mr-0.5">
+<span class="material-symbols-outlined">swap_horiz</span>
+</div>
+<div class="mt-auto size-10 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</div>
+</aside>
+</div>
+</body></html>

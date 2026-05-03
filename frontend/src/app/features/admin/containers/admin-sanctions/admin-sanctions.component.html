@@ -1,0 +1,133 @@
+<div class="p-8">
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-3xl font-black text-slate-900 dark:text-white">Sanctions</h1>
+            <p class="text-slate-500 dark:text-slate-400 mt-1">Manage disciplinary actions and sanctions</p>
+        </div>
+        <button
+            (click)="addSanction()"
+            class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-bold hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+            <span class="material-symbols-outlined">add</span>
+            <span>Add Sanction</span>
+        </button>
+    </div>
+
+    <div>
+        <!-- Sanctions List -->
+        <div class="space-y-4">
+            <div
+                class="bg-white dark:bg-background-dark rounded-2xl shadow-sm border border-slate-200 dark:border-primary/10 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead
+                            class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-primary/10">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Player</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Team</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Matches</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Reason</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-4 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-primary/10">
+                            @if (isLoading()) {
+                                <tr>
+                                    <td colspan="6" class="px-6 py-8 text-center text-slate-500 font-medium">
+                                        Se încarcă suspendările...
+                                    </td>
+                                </tr>
+                            } @else if (suspensions().length === 0) {
+                                <tr>
+                                    <td colspan="6" class="px-6 py-8 text-center text-slate-500 font-medium">
+                                        Nu există nicio suspendare înregistrată.
+                                    </td>
+                                </tr>
+                            } @else {
+                                @for (suspension of suspensions(); track suspension.id) {
+                                    <tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="size-10 rounded-full overflow-hidden shrink-0 bg-slate-100 flex items-center justify-center">
+                                                    <app-avatar [name]="suspension.player?.firstName + ' ' + suspension.player?.lastName" [imageUrl]="suspension.player?.photoUrl" fontSize="0.75rem" />
+                                                </div>
+                                                <div>
+                                                    <p class="font-bold text-slate-900 dark:text-white">{{ suspension.player?.firstName }} {{ suspension.player?.lastName }}</p>
+                                                    <p class="text-xs text-slate-500 dark:text-slate-400">#{{ suspension.player?.jerseyNumber || 'N/A' }}</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-2">
+                                                <div class="size-6 rounded-full overflow-hidden shrink-0 bg-slate-100 flex items-center justify-center">
+                                                    <app-avatar [name]="suspension.player?.team?.name" [imageUrl]="suspension.player?.team?.logoUrl" fontSize="0.5rem" />
+                                                </div>
+                                                <span class="font-medium text-slate-900 dark:text-white">{{ suspension.player?.team?.name || 'Fără echipă' }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span class="font-bold text-slate-900 dark:text-white">{{ suspension.matchesCount }}</span>
+                                            <span class="text-xs text-slate-500 ml-1">meciuri</span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300">{{ suspension.reason }}</p>
+                                            @if (suspension.matchId) {
+                                                <p class="text-[10px] text-slate-400">Meci ID: {{ suspension.matchId }}</p>
+                                            }
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            @if (suspension.isServed) {
+                                                <span class="inline-flex items-center gap-1 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                                    Efectuată
+                                                </span>
+                                            } @else {
+                                                <span class="inline-flex items-center gap-1 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                                                    <span class="material-symbols-outlined text-sm">schedule</span>
+                                                    Activă
+                                                </span>
+                                            }
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center justify-end gap-2">
+                                                <button (click)="editSanction(suspension)" class="p-2 text-slate-400 hover:text-primary transition-colors hover:bg-primary/10 rounded-lg" title="Editare">
+                                                    <span class="material-symbols-outlined text-base">edit</span>
+                                                </button>
+                                                <button (click)="deleteSanction(suspension.id)" class="p-2 text-slate-400 hover:text-red-500 transition-colors hover:bg-red-500/10 rounded-lg" title="Ștergere">
+                                                    <span class="material-symbols-outlined text-base">delete</span>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                @if (total() > limit) {
+                    <div class="p-4 border-t border-slate-200 dark:border-primary/10 flex items-center justify-between">
+                        <span class="text-sm text-slate-500 font-medium">
+                            Afișare {{ (page() - 1) * limit + 1 }} - {{ page() * limit > total() ? total() : page() * limit }} din {{ total() }}
+                        </span>
+                        <div class="flex gap-2">
+                            <button 
+                                [disabled]="page() === 1"
+                                (click)="loadSuspensions(page() - 1)"
+                                class="px-4 py-2 text-sm font-bold bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 transition-colors">
+                                Înapoi
+                            </button>
+                            <button 
+                                [disabled]="page() * limit >= total()"
+                                (click)="loadSuspensions(page() + 1)"
+                                class="px-4 py-2 text-sm font-bold bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 transition-colors">
+                                Înainte
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

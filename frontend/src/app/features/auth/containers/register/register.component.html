@@ -1,0 +1,96 @@
+<div class="space-y-8">
+    <!-- Header -->
+    <div class="space-y-1">
+        <h2 class="text-3xl font-black text-white tracking-tight">Create account.</h2>
+        <p class="text-slate-400 text-sm font-medium">Join the Alborz League platform.</p>
+    </div>
+
+    <!-- Error Alert -->
+    @if (vm().error) {
+    <div class="flex items-center gap-3 bg-red-500/10 border border-red-500/20 rounded-2xl px-4 py-3">
+        <span class="material-symbols-outlined text-red-500 text-base">error</span>
+        <p class="text-red-400 text-sm font-bold">{{ vm().error }}</p>
+    </div>
+    }
+
+    <!-- Form -->
+    <form (ngSubmit)="onSubmit()" #f="ngForm" class="space-y-4">
+        <!-- Name Row -->
+        <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-1">First Name</label>
+                <input type="text" name="firstName" [(ngModel)]="formData.firstName" required placeholder="Ion"
+                    class="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-4 text-sm font-bold text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all" />
+            </div>
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-1">Last Name</label>
+                <input type="text" name="lastName" [(ngModel)]="formData.lastName" required placeholder="Popescu"
+                    class="w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-4 text-sm font-bold text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all" />
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="space-y-1.5">
+            <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-1">Email</label>
+            <div class="relative">
+                <span
+                    class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 text-base">mail</span>
+                <input type="email" name="email" [(ngModel)]="formData.email" required
+                    placeholder="manager&#64;echipa.com"
+                    class="w-full bg-slate-900 border border-slate-800 rounded-2xl pl-11 pr-4 py-4 text-sm font-bold text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all" />
+            </div>
+        </div>
+
+        <!-- Password -->
+        <div class="space-y-1.5">
+            <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-1">Password</label>
+            <div class="relative">
+                <span
+                    class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 text-base">lock</span>
+                <input [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="formData.password"
+                    required minlength="8" placeholder="Min. 8 characters"
+                    class="w-full bg-slate-900 border border-slate-800 rounded-2xl pl-11 pr-12 py-4 text-sm font-bold text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all" />
+                <button type="button" (click)="showPassword = !showPassword"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-400 transition-colors">
+                    <span class="material-symbols-outlined text-base">{{ showPassword ? 'visibility_off' : 'visibility'
+                        }}</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="space-y-1.5">
+            <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-1">Confirm Password</label>
+            <div class="relative">
+                <span
+                    class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 text-base">lock_check</span>
+                <input type="password" name="confirmPassword" [(ngModel)]="formData.confirmPassword" required
+                    placeholder="Repeat password"
+                    class="w-full bg-slate-900 border border-slate-800 rounded-2xl pl-11 pr-4 py-4 text-sm font-bold text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
+                    [class.border-red-500]="formData.confirmPassword && !passwordsMatch"
+                    [class.border-primary]="formData.confirmPassword && passwordsMatch" />
+            </div>
+            @if (formData.confirmPassword && !passwordsMatch) {
+            <p class="text-red-500 text-[10px] font-bold pl-1">Passwords do not match</p>
+            }
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" [disabled]="vm().isLoading || f.invalid || !passwordsMatch"
+            class="w-full bg-primary text-slate-950 font-black text-[11px] uppercase tracking-widest py-4 rounded-2xl hover:brightness-110 active:scale-[0.98] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 mt-2">
+            @if (vm().isLoading) {
+            <span class="material-symbols-outlined text-base animate-spin">progress_activity</span>
+            <span>Creating account...</span>
+            } @else {
+            <span>Create Account</span>
+            <span class="material-symbols-outlined text-base">person_add</span>
+            }
+        </button>
+    </form>
+
+    <!-- Login Link -->
+    <p class="text-center text-sm text-slate-500 font-medium">
+        Already have an account?
+        <a routerLink="/auth/login" class="text-primary font-black ml-1 hover:underline underline-offset-2">Sign in</a>
+    </p>
+</div>
